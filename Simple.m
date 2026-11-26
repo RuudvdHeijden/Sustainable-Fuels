@@ -87,8 +87,8 @@ dataIn_diesel_4point5bar_14          = table2array(readtable(Diesel_4point5bar_1
 [Nrows_diesel_4point5bar_14,Ncols_diesel_4point5bar_14]   = size(dataIn_diesel_4point5bar_14);                    % Determine size of array
 NdatapointsperCycle_diesel_4point5bar_14 = 720/0.2;                     % Nrows is a multitude of NdatapointsperCycle
 Ncycles_diesel_4point5bar_14         = Nrows_diesel_4point5bar_14/NdatapointsperCycle_diesel_4point5bar_14;       % This must be an integer. If not checkwhat is going on
-Ca_diesel_4point5bar_14              = reshape(dataIn(:,1),[],Ncycles_diesel_4point5bar_14); % Both p and Ca are now matrices of size (NCa,Ncycles)
-p_diesel_4point5bar_14               = reshape(dataIn(:,2),[],Ncycles_diesel_4point5bar_14)*bara;
+Ca_diesel_4point5bar_14              = reshape(dataIn_diesel_4point5bar_14(:,1),[],Ncycles_diesel_4point5bar_14); % Both p and Ca are now matrices of size (NCa,Ncycles)
+p_diesel_4point5bar_14               = reshape(dataIn_diesel_4point5bar_14(:,2),[],Ncycles_diesel_4point5bar_14)*bara;
 
 %To plot PV diagram
 V_diesel_4point5bar_14 = CylinderVolume(Ca_diesel_4point5bar_14(:,iselect),Cyl);
@@ -137,8 +137,8 @@ dataIn_diesel_3bar_14          = table2array(readtable(Diesel_3bar_14));
 [Nrows_diesel_3bar_14,Ncols_diesel_3bar_14]   = size(dataIn_diesel_3bar_14);                    % Determine size of array
 NdatapointsperCycle_diesel_3bar_14 = 720/0.2;                     % Nrows is a multitude of NdatapointsperCycle
 Ncycles_diesel_3bar_14         = Nrows_diesel_3bar_14/NdatapointsperCycle_diesel_3bar_14;       % This must be an integer. If not checkwhat is going on
-Ca_diesel_3bar_14              = reshape(dataIn(:,1),[],Ncycles_diesel_3bar_14); % Both p and Ca are now matrices of size (NCa,Ncycles)
-p_diesel_3bar_14               = reshape(dataIn(:,2),[],Ncycles_diesel_3bar_14)*bara;
+Ca_diesel_3bar_14              = reshape(dataIn_diesel_3bar_14(:,1),[],Ncycles_diesel_3bar_14); % Both p and Ca are now matrices of size (NCa,Ncycles)
+p_diesel_3bar_14               = reshape(dataIn_diesel_3bar_14(:,2),[],Ncycles_diesel_3bar_14)*bara;
 
 %To plot PV diagram
 V_diesel_3bar_14 = CylinderVolume(Ca_diesel_3bar_14(:,iselect),Cyl);
@@ -184,8 +184,8 @@ dataIn_diesel_3bar_16          = table2array(readtable(Diesel_3bar_16));
 [Nrows_diesel_3bar_16,Ncols_diesel_3bar_16]   = size(dataIn_diesel_3bar_16);                    % Determine size of array
 NdatapointsperCycle_diesel_3bar_16 = 720/0.2;                     % Nrows is a multitude of NdatapointsperCycle
 Ncycles_diesel_3bar_16         = Nrows_diesel_3bar_16/NdatapointsperCycle_diesel_3bar_16;       % This must be an integer. If not checkwhat is going on
-Ca_diesel_3bar_16              = reshape(dataIn(:,1),[],Ncycles_diesel_3bar_16); % Both p and Ca are now matrices of size (NCa,Ncycles)
-p_diesel_3bar_16               = reshape(dataIn(:,2),[],Ncycles_diesel_3bar_16)*bara;
+Ca_diesel_3bar_16              = reshape(dataIn_diesel_3bar_16(:,1),[],Ncycles_diesel_3bar_16); % Both p and Ca are now matrices of size (NCa,Ncycles)
+p_diesel_3bar_16               = reshape(dataIn_diesel_3bar_16(:,2),[],Ncycles_diesel_3bar_16)*bara;
 
 %To plot PV diagram
 V_diesel_3bar_16 = CylinderVolume(Ca_diesel_3bar_16(:,iselect),Cyl);
@@ -232,8 +232,8 @@ dataIn_diesel_3bar_18          = table2array(readtable(Diesel_3bar_18));
 [Nrows_diesel_3bar_18,Ncols_diesel_3bar_18]   = size(dataIn_diesel_3bar_18);                    % Determine size of array
 NdatapointsperCycle_diesel_3bar_18 = 720/0.2;                     % Nrows is a multitude of NdatapointsperCycle
 Ncycles_diesel_3bar_18         = Nrows_diesel_3bar_18/NdatapointsperCycle_diesel_3bar_18;       % This must be an integer. If not checkwhat is going on
-Ca_diesel_3bar_18              = reshape(dataIn(:,1),[],Ncycles_diesel_3bar_18); % Both p and Ca are now matrices of size (NCa,Ncycles)
-p_diesel_3bar_18               = reshape(dataIn(:,2),[],Ncycles_diesel_3bar_18)*bara;
+Ca_diesel_3bar_18              = reshape(dataIn_diesel_3bar_18(:,1),[],Ncycles_diesel_3bar_18); % Both p and Ca are now matrices of size (NCa,Ncycles)
+p_diesel_3bar_18               = reshape(dataIn_diesel_3bar_18(:,2),[],Ncycles_diesel_3bar_18)*bara;
 
 %To plot PV diagram
 V_diesel_3bar_18 = CylinderVolume(Ca_diesel_3bar_18(:,iselect),Cyl);
@@ -280,8 +280,8 @@ dataIn_diesel_1point5bar_14          = table2array(readtable(Diesel_1point5bar_1
 [Nrows_diesel_1point5bar_14,Ncols_diesel_1point5bar_14]   = size(dataIn_diesel_1point5bar_14);                    % Determine size of array
 NdatapointsperCycle_diesel_1point5bar_14 = 720/0.2;                     % Nrows is a multitude of NdatapointsperCycle
 Ncycles_diesel_1point5bar_14         = Nrows_diesel_1point5bar_14/NdatapointsperCycle_diesel_1point5bar_14;       % This must be an integer. If not checkwhat is going on
-Ca_diesel_1point5bar_14              = reshape(dataIn(:,1),[],Ncycles_diesel_1point5bar_14); % Both p and Ca are now matrices of size (NCa,Ncycles)
-p_diesel_1point5bar_14               = reshape(dataIn(:,2),[],Ncycles_diesel_1point5bar_14)*bara;
+Ca_diesel_1point5bar_14              = reshape(dataIn_diesel_1point5bar_14(:,1),[],Ncycles_diesel_1point5bar_14); % Both p and Ca are now matrices of size (NCa,Ncycles)
+p_diesel_1point5bar_14               = reshape(dataIn_diesel_1point5bar_14(:,2),[],Ncycles_diesel_1point5bar_14)*bara;
 
 %To plot PV diagram
 V_diesel_1point5bar_14 = CylinderVolume(Ca_diesel_1point5bar_14(:,iselect),Cyl);
@@ -328,8 +328,8 @@ dataIn_diesel_1point5bar_17          = table2array(readtable(Diesel_1point5bar_1
 [Nrows_diesel_1point5bar_17,Ncols_diesel_1point5bar_17]   = size(dataIn_diesel_1point5bar_17);                    % Determine size of array
 NdatapointsperCycle_diesel_1point5bar_17 = 720/0.2;                     % Nrows is a multitude of NdatapointsperCycle
 Ncycles_diesel_1point5bar_17         = Nrows_diesel_1point5bar_17/NdatapointsperCycle_diesel_1point5bar_17;       % This must be an integer. If not checkwhat is going on
-Ca_diesel_1point5bar_17              = reshape(dataIn(:,1),[],Ncycles_diesel_1point5bar_17); % Both p and Ca are now matrices of size (NCa,Ncycles)
-p_diesel_1point5bar_17               = reshape(dataIn(:,2),[],Ncycles_diesel_1point5bar_17)*bara;
+Ca_diesel_1point5bar_17              = reshape(dataIn_diesel_1point5bar_17(:,1),[],Ncycles_diesel_1point5bar_17); % Both p and Ca are now matrices of size (NCa,Ncycles)
+p_diesel_1point5bar_17               = reshape(dataIn_diesel_1point5bar_17(:,2),[],Ncycles_diesel_1point5bar_17)*bara;
 
 %To plot PV diagram
 V_diesel_1point5bar_17 = CylinderVolume(Ca_diesel_1point5bar_17(:,iselect),Cyl);
@@ -376,8 +376,8 @@ dataIn_diesel_1point5bar_19          = table2array(readtable(Diesel_1point5bar_1
 [Nrows_diesel_1point5bar_19,Ncols_diesel_1point5bar_19]   = size(dataIn_diesel_1point5bar_19);                    % Determine size of array
 NdatapointsperCycle_diesel_1point5bar_19 = 720/0.2;                     % Nrows is a multitude of NdatapointsperCycle
 Ncycles_diesel_1point5bar_19         = Nrows_diesel_1point5bar_19/NdatapointsperCycle_diesel_1point5bar_19;       % This must be an integer. If not checkwhat is going on
-Ca_diesel_1point5bar_19              = reshape(dataIn(:,1),[],Ncycles_diesel_1point5bar_19); % Both p and Ca are now matrices of size (NCa,Ncycles)
-p_diesel_1point5bar_19               = reshape(dataIn(:,2),[],Ncycles_diesel_1point5bar_19)*bara;
+Ca_diesel_1point5bar_19              = reshape(dataIn_diesel_1point5bar_19(:,1),[],Ncycles_diesel_1point5bar_19); % Both p and Ca are now matrices of size (NCa,Ncycles)
+p_diesel_1point5bar_19               = reshape(dataIn_diesel_1point5bar_19(:,2),[],Ncycles_diesel_1point5bar_19)*bara;
 
 %To plot PV diagram
 V_diesel_1point5bar_19 = CylinderVolume(Ca_diesel_1point5bar_19(:,iselect),Cyl);
@@ -424,8 +424,8 @@ dataIn_diesel_1point5bar_21          = table2array(readtable(Diesel_1point5bar_2
 [Nrows_diesel_1point5bar_21,Ncols_diesel_1point5bar_21]   = size(dataIn_diesel_1point5bar_21);                    % Determine size of array
 NdatapointsperCycle_diesel_1point5bar_21 = 720/0.2;                     % Nrows is a multitude of NdatapointsperCycle
 Ncycles_diesel_1point5bar_21         = Nrows_diesel_1point5bar_21/NdatapointsperCycle_diesel_1point5bar_21;       % This must be an integer. If not checkwhat is going on
-Ca_diesel_1point5bar_21              = reshape(dataIn(:,1),[],Ncycles_diesel_1point5bar_21); % Both p and Ca are now matrices of size (NCa,Ncycles)
-p_diesel_1point5bar_21               = reshape(dataIn(:,2),[],Ncycles_diesel_1point5bar_21)*bara;
+Ca_diesel_1point5bar_21              = reshape(dataIn_diesel_1point5bar_21(:,1),[],Ncycles_diesel_1point5bar_21); % Both p and Ca are now matrices of size (NCa,Ncycles)
+p_diesel_1point5bar_21               = reshape(dataIn_diesel_1point5bar_21(:,2),[],Ncycles_diesel_1point5bar_21)*bara;
 
 %To plot PV diagram
 V_diesel_1point5bar_21 = CylinderVolume(Ca_diesel_1point5bar_19(:,iselect),Cyl);
