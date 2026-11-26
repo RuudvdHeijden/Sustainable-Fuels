@@ -2,7 +2,7 @@
 % Makes 5 figures: (1) pressure + injector current vs crank angle,
 % (2) pV diagram linear, (3) pV diagram log-log, (4) efficiency vs SOI,
 % (5) NOx vs soot.
-% Only edit USER SETTINGS. To overlay a second fuel, fill in ds(2).
+% Only edit SETTINGS. To overlay a second fuel, fill in ds(2).
 
 clear; clc; close all;
 
@@ -17,7 +17,7 @@ rpm              = 1500;
 
 % Datasets: one folder with fdaq/sdaq files + one emissions CSV each
 ds(1).name         = 'B7 diesel';
-ds(1).folder       = fullfile('Data', 'Our group');
+ds(1).folder       = 'Data';
 ds(1).LHV_J_per_kg = 43e6;
 ds(1).emis         = 'emissions_diesel.csv';
 ds(1).style        = '-';
