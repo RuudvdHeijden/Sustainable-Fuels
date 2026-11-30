@@ -1,10 +1,11 @@
 %% main_plots.m
-% Makes 5 figures: (1) pressure + injector current vs crank angle,
-% (2) pV diagram linear, (3) pV diagram log-log, (4) efficiency vs SOI,
-% (5) NOx vs soot.
+% Makes 4 figures: (1) pressure + injector current vs crank angle,
+% (2) pV diagram log-log, (3) efficiency vs SOI, (4) NOx vs soot.
+% Helper functions are in the Helpers folder.
 % Only edit SETTINGS. To overlay a second fuel, fill in ds(2).
 
 clear; clc; close all;
+addpath('Helpers');
 
 %% SETTINGS
 
@@ -17,7 +18,7 @@ rpm              = 1500;
 
 % Datasets: one folder with fdaq/sdaq files + one emissions CSV each
 ds(1).name         = 'B7 diesel';
-ds(1).folder       = 'Data';
+ds(1).folder       = fullfile('Data', 'Our group');
 ds(1).LHV_J_per_kg = 43e6;
 ds(1).emis         = 'emissions_diesel.csv';
 ds(1).style        = '-';
@@ -29,10 +30,10 @@ ds(1).style        = '-';
 % ds(2).emis         = 'emissions_blend.csv';
 % ds(2).style        = '--';
 
-% Load shown in Figures 1, 2 and 3 [bar]
+% Load shown in Figures 1 and 2 [bar]
 plotLoad_bar = 3.0;
 
-% Loads and their colours in Figures 4 and 5 (blue, orange, green)
+% Loads and their colours in Figures 3 and 4 (blue, orange, green)
 loads_bar  = [1.5, 3.0, 4.5];
 loadColors = [0.00 0.45 0.74;
               0.85 0.33 0.10;
@@ -75,7 +76,7 @@ for k = 1:length(ds)
 end
 fprintf('\n');
 
-%% Runs shown in Figures 1, 2 and 3
+%% Runs shown in Figures 1 and 2
 
 selectedRuns = {};
 for k = 1:length(ds)
@@ -121,24 +122,9 @@ title(sprintf('Cylinder pressure and injector current, load = %.1f bar', plotLoa
 legend('show', 'Location', 'best');
 grid on;
 
-%% Figure 2: pV diagram, linear axes
+%% Figure 2: pV diagram, log-log axes
 
 figure(2);
-hold on;
-for m = 1:length(selectedRuns)
-    r = selectedRuns{m};
-    plot(r.V_m3 * 1000, r.p_bar, 'LineStyle', r.style, 'Color', lineColors(m,:), ...
-        'LineWidth', 1.5, 'DisplayName', sprintf('%s, SOI = %g deg', r.datasetName, r.SOI_deg));
-end
-xlabel('Volume [dm^3]');
-ylabel('Pressure [bar]');
-title(sprintf('pV diagram (linear axes), load = %.1f bar', plotLoad_bar));
-legend('show', 'Location', 'best');
-grid on;
-
-%% Figure 3: pV diagram, log-log axes
-
-figure(3);
 set(gca, 'XScale', 'log', 'YScale', 'log');
 hold on;
 for m = 1:length(selectedRuns)
@@ -152,9 +138,9 @@ title(sprintf('pV diagram (log-log axes), load = %.1f bar', plotLoad_bar));
 legend('show', 'Location', 'best');
 grid on;
 
-%% Figure 4: efficiency vs SOI
+%% Figure 3: efficiency vs SOI
 
-figure(4);
+figure(3);
 hold on;
 for k = 1:length(ds)
     for L = 1:length(loads_bar)
@@ -187,9 +173,9 @@ title('Indicated efficiency vs start of injection');
 legend('show', 'Location', 'best');
 grid on;
 
-%% Figure 5: NOx vs soot (labels = SOI)
+%% Figure 4: NOx vs soot (labels = SOI)
 
-figure(5);
+figure(4);
 hold on;
 for k = 1:length(ds)
 
@@ -217,59 +203,3 @@ ylabel('NOx [ppm]');
 title('NOx vs soot trade-off (labels = SOI in deg bTDC)');
 legend('show', 'Location', 'best');
 grid on;
-
-
-%% Helper functions
-
-function run = loadRun(fdaqPath, sdaqPath)
-[~, nameOnly] = fileparts(fdaqPath);
-tokens = strsplit(nameOnly, '_');
-run.load_bar = str2double(tokens{end-2});
-run.SOI_deg  = str2double(tokens{end-1});
-
-fdaq = readmatrix(fdaqPath);
-nPoints = 3600;
-nCycles = size(fdaq, 1) / nPoints;
-
-CA_mat = reshape(fdaq(:,1), nPoints, nCycles);
-p_mat  = reshape(fdaq(:,2), nPoints, nCycles);
-i_mat  = reshape(fdaq(:,3), nPoints, nCycles);
-
-run.CA_deg    = CA_mat(:,1);
-run.p_bar_raw = mean(p_mat, 2);
-run.i_A       = mean(i_mat, 2);
-
-sdaq = readmatrix(sdaqPath);
-run.mdot_fuel_gps = mean(sdaq(21:end, 1));
-run.p_intake_bar  = mean(sdaq(21:end, 4));
-end
-
-
-function p_bar = pegPressure(CA_deg, p_bar_raw, p_intake_bar)
-inWindow = CA_deg >= -185 & CA_deg <= -175;
-offset   = p_intake_bar - mean(p_bar_raw(inWindow));
-p_bar    = p_bar_raw + offset;
-end
-
-
-function V_m3 = cylinderVolume(CA_deg, bore_m, stroke_m, conrod_m, compressionRatio)
-r_m   = stroke_m / 2;
-Ap_m2 = pi/4 * bore_m^2;
-Vd_m3 = Ap_m2 * stroke_m;
-Vc_m3 = Vd_m3 / (compressionRatio - 1);
-
-V_m3 = Vc_m3 + Ap_m2 * ( r_m*(1 - cosd(CA_deg)) + conrod_m ...
-                         - sqrt(conrod_m^2 - (r_m*sind(CA_deg)).^2) );
-end
-
-
-function eta_i_percent = indicatedEfficiency(p_bar, V_m3, rpm, mdot_fuel_gps, LHV_J_per_kg)
-p_Pa = [p_bar(:); p_bar(1)] * 1e5;
-V    = [V_m3(:);  V_m3(1)];
-W_J  = trapz(V, p_Pa);
-
-P_W         = W_J * rpm / 120;
-fuelPower_W = (mdot_fuel_gps / 1000) * LHV_J_per_kg;
-
-eta_i_percent = 100 * P_W / fuelPower_W;
-end

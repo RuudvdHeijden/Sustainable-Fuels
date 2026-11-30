@@ -1,28 +1,11 @@
-function [V] = CylinderVolume(Ca,Cyl)
-% This function provides the cylinder volume as function of 
-% Ca : Crankangle [degrees]
-% Cyl :  a struct containing
-%   Cyl.S : Stroke
-%   Cyl.B                   : Bore
-%   Cyl.ConRod              : Connecting Rod length
-%   Cyl.CompressionRatio    : Compession Ratio
-%   Cyl.TDCangle            : Angle associated with the Top Dead Center
-%----------------------------------------------------------------------
-fprintf('WARNING------------------------------------------------------------------\n');
-fprintf(' Modify this function to yours. Now it is just a sinusoidal expression\n');
-fprintf(' This function is %s\n',mfilename('fullpath'));
-fprintf('END OF WARNING ----------------------------------------------------------\n');
-B   = Cyl.Bore;
-S   = Cyl.Stroke;
-cr  = Cyl.CompressionRatio;
-r   = S/2;
-l   = Cyl.ConRod;
-%-------------------------------------------------------------------------------------------------------
-CAl     = Ca-Cyl.TDCangle;
-Vd      = pi*(B/2)^2*S;
-Vc      = Vd/(cr-1);
-Vold   = Vc + Vd*(sind(CAl+90)+1)/2; % 'sind' is the sine function taking arguments in degrees instead of radians NOT USED!!!
-V    = Vc + 0.25*pi*B^2 .* (r + l - (r*cosd(Ca) + (l^2 - r^2 * sind(Ca).^2).^0.5) ); %The new implemented volume function
+function V_m3 = cylinderVolume(CA_deg, bore_m, stroke_m, conrod_m, compressionRatio)
+% Cylinder volume [m^3] at each crank angle,
+% from the slider-crank geometry (bore, stroke, conrod, compression ratio).
+r_m   = stroke_m / 2;
+Ap_m2 = pi/4 * bore_m^2;
+Vd_m3 = Ap_m2 * stroke_m;
+Vc_m3 = Vd_m3 / (compressionRatio - 1);
 
-
-
+V_m3 = Vc_m3 + Ap_m2 * ( r_m*(1 - cosd(CA_deg)) + conrod_m ...
+                         - sqrt(conrod_m^2 - (r_m*sind(CA_deg)).^2) );
+end
