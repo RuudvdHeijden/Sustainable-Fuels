@@ -558,9 +558,10 @@ mflow_all = {
     mflow_diesel_1point5bar_21
 };
 
-% Constants for B7
+% Constants for B7 diesel
 AFRst_B7 = 14.42;
 u_NOx_B7 = 0.001586;
+
 
 % Resultvectors
 mdot_fuel_kg_s = NaN(8,1);
