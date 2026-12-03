@@ -794,14 +794,17 @@ grid on; title('Crankshaft angle 1.5 bar 21');
 %% Gas analyser readings
 % Enter the average readings from the analyser during stable engine operation.
 
-% 1 = Diesel 4.5 bar, 14 SOI
-% 2 = Diesel 3.0 bar, 14 SOI
-% 3 = Diesel 3.0 bar, 16 SOI
-% 4 = Diesel 3.0 bar, 18 SOI
-% 5 = Diesel 1.5 bar, 14 SOI
-% 6 = Diesel 1.5 bar, 17 SOI
-% 7 = Diesel 1.5 bar, 19 SOI
-% 8 = Diesel 1.5 bar, 21 SOI
+% 1 = HVO 4.5 bar, 14 SOI
+% 2 = HVO 4.5 bar, 17 SOI
+% 3 = HVO 4.5 bar, 19 SOI
+% 4 = HVO 3.0 bar, 14 SOI
+% 5 = HVO 3.0 bar, 17 SOI
+% 6 = HVO 3.0 bar, 19 SOI
+% 7 = HVO 3.0 bar, 21 SOI
+% 8 = HVO 1.5 bar, 14 SOI
+% 9 = HVO 1.5 bar, 17 SOI
+% 10 = HVO 1.5 bar, 19 SOI
+% 11 = HVO 1.5 bar, 21 SOI
 
 lambda_measured = [2.768; 4.107; 4.234; 4.436; 7.98; 8.039; 7.686; 7.689];           % Measured excess-air ratio [-]
 CO2_measured_vol_pct = [5.07; 3.42; 3.3; 3.14; 1.73; 1.72; 1.81; 1.80];              % Measured CO concentration [vol-%]
@@ -813,14 +816,17 @@ NOx_measured_ppm = [553; 358; 400; 433; 141; 168; 221; 266];                    
 %% THEORETICAL EMISSION CALCULATIONS
 
 mflow_all = {
-    mflow_diesel_4point5bar_14
-    mflow_diesel_3bar_14
-    mflow_diesel_3bar_16
-    mflow_diesel_3bar_18
-    mflow_diesel_1point5bar_14
-    mflow_diesel_1point5bar_17
-    mflow_diesel_1point5bar_19
-    mflow_diesel_1point5bar_21
+    mflow_HVO_4point5bar_14
+    mflow_HVO_4point5bar_17    
+    mflow_HVO_4point5bar_19
+    mflow_HVO_3bar_14
+    mflow_HVO_3bar_17
+    mflow_HVO_3bar_19
+    mflow_HVO_3bar_21
+    mflow_HVO_1point5bar_14
+    mflow_HVO_1point5bar_17
+    mflow_HVO_1point5bar_19
+    mflow_HVO_1point5bar_21
 };
 
 % Constants for B7
