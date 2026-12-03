@@ -101,6 +101,7 @@ p_diesel_4point5bar_14_mean  = p_diesel_4point5bar_14_mean + (p_intake_diesel_4p
 
 %To plot PV diagram
 V_diesel_4point5bar_14 = CylinderVolume(Ca_diesel_4point5bar_14_mean,Cyl);
+
 f3 = figure(3);
 set(f3,'Position',[ 200 400 600 800]);              % Just a size I like. Your choice
 subplot(3,1,1)
@@ -122,7 +123,6 @@ title({'pV-diagram'})
 %Work done 
 W_diesel_4point5bar_14 = trapz(V_diesel_4point5bar_14,p_diesel_4point5bar_14_mean); %Work per cycle [J] (p in Pa, V in m^3)
 
-disp(W_diesel_4point5bar_14);
 
 
 %Load the slow data file 
@@ -133,7 +133,6 @@ m_diesel_4point5bar_14 = mean(mflow_diesel_4point5bar_14(21:end))/1000/(rpm/120)
 
 eta_diesel_4point5bar_14 = efficiency(m_diesel_4point5bar_14, 42.5e6, W_diesel_4point5bar_14);
 
-disp(eta_diesel_4point5bar_14);
 
 
 
@@ -178,7 +177,6 @@ title({'pV-diagram'})
 %Work done 
 W_diesel_3bar_14 = trapz(V_diesel_3bar_14,p_diesel_3bar_14_mean); %Work per cycle [J] (p in Pa, V in m^3)
 
-disp(W_diesel_3bar_14);
 
 
 %Load the slow data file 
@@ -189,7 +187,6 @@ m_diesel_3bar_14 = mean(mflow_diesel_3bar_14(21:end))/1000/(rpm/120); %Fuel per 
 
 eta_diesel_3bar_14 = efficiency(m_diesel_3bar_14, 42.5e6, W_diesel_3bar_14);
 
-disp(eta_diesel_3bar_14);
 
 
 %% PV diagram Diesel 3.0 bar 16 
@@ -234,7 +231,6 @@ title({'pV-diagram'})
 %Work done 
 W_diesel_3bar_16 = trapz(V_diesel_3bar_16,p_diesel_3bar_16_mean); %Work per cycle [J] (p in Pa, V in m^3)
 
-disp(W_diesel_3bar_16);
 
 
 %Load the slow data file 
@@ -245,7 +241,6 @@ m_diesel_3bar_16 = mean(mflow_diesel_3bar_16(21:end))/1000/(rpm/120); %Fuel per 
 
 eta_diesel_3bar_16 = efficiency(m_diesel_3bar_16, 42.5e6, W_diesel_3bar_16);
 
-disp(eta_diesel_3bar_16);
 
 
 %% PV diagram Diesel 3.0 bar 18 
@@ -290,7 +285,6 @@ title({'pV-diagram'})
 %Work done 
 W_diesel_3bar_18 = trapz(V_diesel_3bar_18,p_diesel_3bar_18_mean); %Work per cycle [J] (p in Pa, V in m^3)
 
-disp(W_diesel_3bar_18);
 
 
 %Load the slow data file 
@@ -301,7 +295,6 @@ m_diesel_3bar_18 = mean(mflow_diesel_3bar_18(21:end))/1000/(rpm/120); %Fuel per 
 
 eta_diesel_3bar_18 = efficiency(m_diesel_3bar_18, 42.5e6, W_diesel_3bar_18);
 
-disp(eta_diesel_3bar_18);
 
 
 %% PV diagram Diesel 1.5 bar 14 
@@ -346,7 +339,6 @@ title({'pV-diagram'})
 %Work done 
 W_diesel_1point5bar_14 = trapz(V_diesel_1point5bar_14,p_diesel_1point5bar_14_mean); %Work per cycle [J] (p in Pa, V in m^3)
 
-disp(W_diesel_1point5bar_14);
 
 
 %Load the slow data file 
@@ -357,7 +349,6 @@ m_diesel_1point5bar_14 = mean(mflow_diesel_1point5bar_14(21:end))/1000/(rpm/120)
 
 eta_diesel_1point5bar_14 = efficiency(m_diesel_1point5bar_14, 42.5e6, W_diesel_1point5bar_14);
 
-disp(eta_diesel_1point5bar_14);
 
 
 %% PV diagram Diesel 1.5 bar 17 
@@ -402,7 +393,6 @@ title({'pV-diagram'})
 %Work done 
 W_diesel_1point5bar_17 = trapz(V_diesel_1point5bar_17,p_diesel_1point5bar_17_mean); %Work per cycle [J] (p in Pa, V in m^3)
 
-disp(W_diesel_1point5bar_17);
 
 
 %Load the slow data file 
@@ -413,7 +403,6 @@ m_diesel_1point5bar_17 = mean(mflow_diesel_1point5bar_17(21:end))/1000/(rpm/120)
 
 eta_diesel_1point5bar_17 = efficiency(m_diesel_1point5bar_17, 42.5e6, W_diesel_1point5bar_17);
 
-disp(eta_diesel_1point5bar_17);
 
 
 %% PV diagram Diesel 1.5 bar 19
@@ -458,7 +447,6 @@ title({'pV-diagram'})
 %Work done 
 W_diesel_1point5bar_19 = trapz(V_diesel_1point5bar_19,p_diesel_1point5bar_19_mean); %Work per cycle [J] (p in Pa, V in m^3)
 
-disp(W_diesel_1point5bar_19);
 
 
 %Load the slow data file 
@@ -469,7 +457,6 @@ m_diesel_1point5bar_19 = mean(mflow_diesel_1point5bar_19(21:end))/1000/(rpm/120)
 
 eta_diesel_1point5bar_19 = efficiency(m_diesel_1point5bar_19, 42.5e6, W_diesel_1point5bar_19);
 
-disp(eta_diesel_1point5bar_19);
 
 
 
@@ -514,7 +501,6 @@ title({'pV-diagram'})
 %Work done 
 W_diesel_1point5bar_21 = trapz(V_diesel_1point5bar_21,p_diesel_1point5bar_21_mean); %Work per cycle [J] (p in Pa, V in m^3)
 
-disp(W_diesel_1point5bar_21);
 
 
 %Load the slow data file 
@@ -525,7 +511,34 @@ m_diesel_1point5bar_21 = mean(mflow_diesel_1point5bar_21(21:end))/1000/(rpm/120)
 
 eta_diesel_1point5bar_21 = efficiency(m_diesel_1point5bar_21, 42.5e6, W_diesel_1point5bar_21);
 
-disp(eta_diesel_1point5bar_21);
+
+%% Outputs
+
+
+fprintf("Work done: \n");
+fprintf("4.5 bar, 14 CA: " + W_diesel_4point5bar_14 + "\n");
+fprintf("3.0 bar, 14 CA: " + W_diesel_3bar_14 + "\n");
+fprintf("3.0 bar, 16 CA: " + W_diesel_3bar_16 + "\n");
+fprintf("3.0 bar, 18 CA: " + W_diesel_3bar_18 + "\n");
+fprintf("1.5 bar, 14 CA: " + W_diesel_1point5bar_14 + "\n");
+fprintf("1.5 bar, 17 CA: " + W_diesel_1point5bar_17 + "\n");
+fprintf("1.5 bar, 19 CA: " + W_diesel_1point5bar_19 + "\n");
+fprintf("1.5 bar, 21 CA: " + W_diesel_1point5bar_21 + "\n");
+
+fprintf("Efficiencies: \n");
+fprintf("4.5 bar, 14 CA: " + eta_diesel_4point5bar_14 + "\n");
+fprintf("3.0 bar, 14 CA: " + eta_diesel_3bar_14 + "\n");
+fprintf("3.0 bar, 16 CA: " + eta_diesel_3bar_16 + "\n");
+fprintf("3.0 bar, 18 CA: " + eta_diesel_3bar_18 + "\n");
+fprintf("1.5 bar, 14 CA: " + eta_diesel_1point5bar_14 + "\n");
+fprintf("1.5 bar, 17 CA: " + eta_diesel_1point5bar_17 + "\n");
+fprintf("1.5 bar, 19 CA: " + eta_diesel_1point5bar_19 + "\n");
+fprintf("1.5 bar, 21 CA: " + eta_diesel_1point5bar_21 + "\n");
+
+
+
+
+
 
 
 %% Crankshaft angle diagrams
@@ -591,7 +604,7 @@ xlabel('Crank angle [deg]'); ylabel('Pressure [bar]');
 grid on; title('Crankshaft angle 1.5 bar 21');
 
 %% Efficiency function
-function eta = efficiency(m_fuel, QLHV, W) %Work and LHV in joules, m_fuel in kg
+function eta = efficiency(m_fuel, QLHV, W) %Work in J, and LHV in J/kg, m_fuel in kg
     
     Q_in = m_fuel*QLHV;
     
