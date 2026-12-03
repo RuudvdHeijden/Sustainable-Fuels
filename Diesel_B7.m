@@ -82,6 +82,8 @@ title({'pV-diagram'})
 
 %% Diesel 4.5 bar 14 
 
+iselect=200;
+
 %load data for diesel 4.5 bar, 14
 Diesel_4point5bar_14        = fullfile('Data','20261124_0000017_group41_diesel_4.5_14_fdaq.txt'); 
 dataIn_diesel_4point5bar_14          = table2array(readtable(Diesel_4point5bar_14));
@@ -91,18 +93,33 @@ Ncycles_diesel_4point5bar_14         = Nrows_diesel_4point5bar_14/Ndatapointsper
 Ca_diesel_4point5bar_14              = reshape(dataIn_diesel_4point5bar_14(:,1),[],Ncycles_diesel_4point5bar_14); % Both p and Ca are now matrices of size (NCa,Ncycles)
 p_diesel_4point5bar_14               = reshape(dataIn_diesel_4point5bar_14(:,2),[],Ncycles_diesel_4point5bar_14)*bara;
 
+
+
+
+
 %To plot PV diagram
 V_diesel_4point5bar_14 = CylinderVolume(Ca_diesel_4point5bar_14(:,iselect),Cyl);
+
+Ca_plot = Ca_diesel_4point5bar_14(:,iselect);   %I believe all Ca plots are the same size so this can be generalised from 1 of the files
+
+p_plot_4point5bar_14 = p_diesel_4point5bar_14(:,iselect)/bara;
+
+V_plot_4point5bar_14 = V_diesel_4point5bar_14/dm^3;
+
+idx = (Ca_plot >= -180) & (Ca_plot <= 180);  %Filter for the cycle. 
+
+
+
 f3 = figure(3);
 set(f3,'Position',[ 200 400 600 800]);              % Just a size I like. Your choice
 subplot(3,1,1)
-plot(V_diesel_4point5bar_14/dm^3,p_diesel_4point5bar_14(:,iselect)/bara);
+plot(V_plot_4point5bar_14(idx),p_plot_4point5bar_14(idx));
 xlabel('V [dm^3]');ylabel('p [bar]');               % Always add axis labels
 xlim([0 0.8]);ylim([0.5 50]);                      % Matter of taste
 set(gca,'XTick',[0:0.1:0.8],'XGrid','on','YGrid','on');        % I like specific axis labels. Matter of taste
 title({'pV-diagram'})
 subplot(3,1,2)
-loglog(V_diesel_4point5bar_14/dm^3,p_diesel_4point5bar_14(:,iselect)/bara);
+loglog(V_plot_4point5bar_14(idx),p_plot_4point5bar_14(idx));
 xlabel('V [dm^3]');ylabel('p [bar]');               % Always add axis labels
 xlim([0.02 0.8]);ylim([0 50]);                      % Matter of taste
 set(gca,'XTick',[0.02 0.05 0.1 0.2 0.5 0.8],...
@@ -112,20 +129,22 @@ title({'pV-diagram'})
 
 
 %Work done 
-W_diesel_4point5bar_14 = trapz(V_diesel_4point5bar_14,p_diesel_4point5bar_14(:,iselect))*100; %Basically integration, in Joules units I think
 
-disp(W_diesel_4point5bar_14);
+W_diesel_4point5bar_14 = trapz(V_diesel_4point5bar_14,p_diesel_4point5bar_14(:,iselect))*200;  %trapz function is integrating area under graph, *100 for joules and *2 for 720 degrees, *200 for 200 cycles
+
+
+
+
 
 
 %Load the slow data file 
 Diesel_4point5bar_14_slow        = fullfile('Data','20261124_0000017_group41_diesel_4.5_14_sdaq.txt'); 
 dataIn_diesel_4point5bar_14_slow          = table2array(readtable(Diesel_4point5bar_14_slow));
 mflow_diesel_4point5bar_14               = dataIn_diesel_4point5bar_14_slow(:,1);
-m_diesel_4point5bar_14 = sum(mflow_diesel_4point5bar_14)*1000;
+m_diesel_4point5bar_14 = sum(mflow_diesel_4point5bar_14)*0.08/1000;
 
 eta_diesel_4point5bar_14 = efficiency(m_diesel_4point5bar_14, 42.5e6, W_diesel_4point5bar_14);
 
-disp(eta_diesel_4point5bar_14);
 
 
 
@@ -143,16 +162,21 @@ p_diesel_3bar_14               = reshape(dataIn_diesel_3bar_14(:,2),[],Ncycles_d
 
 %To plot PV diagram
 V_diesel_3bar_14 = CylinderVolume(Ca_diesel_3bar_14(:,iselect),Cyl);
+
+p_plot_3bar_14 = p_diesel_3bar_14(:,iselect)/bara;
+
+V_plot_3bar_14 = V_diesel_3bar_14/dm^3;
+
 f4 = figure(4);
 set(f4,'Position',[ 200 400 600 800]);              % Just a size I like. Your choice
 subplot(4,1,1)
-plot(V_diesel_3bar_14/dm^3,p_diesel_3bar_14(:,iselect)/bara);
+plot(V_plot_3bar_14(idx),p_plot_3bar_14(idx));
 xlabel('V [dm^3]');ylabel('p [bar]');               % Always add axis labels
 xlim([0 0.8]);ylim([0.5 50]);                      % Matter of taste
 set(gca,'XTick',[0:0.1:0.8],'XGrid','on','YGrid','on');        % I like specific axis labels. Matter of taste
 title({'pV-diagram'})
 subplot(4,1,2)
-loglog(V_diesel_3bar_14/dm^3,p_diesel_3bar_14(:,iselect)/bara);
+loglog(V_plot_3bar_14(idx),p_plot_3bar_14(idx));
 xlabel('V [dm^3]');ylabel('p [bar]');               % Always add axis labels
 xlim([0.02 0.8]);ylim([0 50]);                      % Matter of taste
 set(gca,'XTick',[0.02 0.05 0.1 0.2 0.5 0.8],...
@@ -160,20 +184,18 @@ set(gca,'XTick',[0.02 0.05 0.1 0.2 0.5 0.8],...
 title({'pV-diagram'})
 
 %Work done 
-W_diesel_3bar_14 = trapz(V_diesel_3bar_14,p_diesel_3bar_14(:,iselect))*100; %Basically integration, in Joules units I think
+W_diesel_3bar_14 = trapz(V_diesel_3bar_14,p_diesel_3bar_14(:,iselect))*200; %Basically integration, units in J
 
-disp(W_diesel_3bar_14);
 
 
 %Load the slow data file 
 Diesel_3bar_14_slow        = fullfile('Data','20261124_0000018_group41_diesel_3.0_14_sdaq.txt'); 
 dataIn_diesel_3bar_14_slow          = table2array(readtable(Diesel_3bar_14_slow));
 mflow_diesel_3bar_14               = dataIn_diesel_3bar_14_slow(:,1);
-m_diesel_3bar_14 = sum(mflow_diesel_3bar_14)*1000;
+m_diesel_3bar_14 = sum(mflow_diesel_3bar_14)*0.08/1000;
 
 eta_diesel_3bar_14 = efficiency(m_diesel_3bar_14, 42.5e6, W_diesel_3bar_14);
 
-disp(eta_diesel_3bar_14);
 
 
 %% PV diagram Diesel 3.0 bar 16 
@@ -186,20 +208,26 @@ dataIn_diesel_3bar_16          = table2array(readtable(Diesel_3bar_16));
 NdatapointsperCycle_diesel_3bar_16 = 720/0.2;                     % Nrows is a multitude of NdatapointsperCycle
 Ncycles_diesel_3bar_16         = Nrows_diesel_3bar_16/NdatapointsperCycle_diesel_3bar_16;       % This must be an integer. If not checkwhat is going on
 Ca_diesel_3bar_16              = reshape(dataIn_diesel_3bar_16(:,1),[],Ncycles_diesel_3bar_16); % Both p and Ca are now matrices of size (NCa,Ncycles)
-p_diesel_3bar_16               = reshape(dataIn_diesel_3bar_16(:,2),[],Ncycles_diesel_3bar_16)*bara;
+p_diesel_3bar_16               = reshape(dataIn_diesel_3bar_16(:,2),[],Ncycles_diesel_3bar_16)*bara; %Pascals
 
 %To plot PV diagram
 V_diesel_3bar_16 = CylinderVolume(Ca_diesel_3bar_16(:,iselect),Cyl);
+
+p_plot_3bar_16 = p_diesel_3bar_16(:,iselect)/bara;
+
+V_plot_3bar_16 = V_diesel_3bar_16/dm^3;
+
+
 f5 = figure(5);
 set(f5,'Position',[ 200 400 600 800]);              % Just a size I like. Your choice
 subplot(5,1,1)
-plot(V_diesel_3bar_16/dm^3,p_diesel_3bar_16(:,iselect)/bara);
+plot(V_plot_3bar_16(idx),p_plot_3bar_16(idx));
 xlabel('V [dm^3]');ylabel('p [bar]');               % Always add axis labels
 xlim([0 0.8]);ylim([0.5 50]);                      % Matter of taste
 set(gca,'XTick',[0:0.1:0.8],'XGrid','on','YGrid','on');        % I like specific axis labels. Matter of taste
 title({'pV-diagram'})
 subplot(5,1,2)
-loglog(V_diesel_3bar_16/dm^3,p_diesel_3bar_16(:,iselect)/bara);
+loglog(V_plot_3bar_16(idx),p_plot_3bar_16(idx));
 xlabel('V [dm^3]');ylabel('p [bar]');               % Always add axis labels
 xlim([0.02 0.8]);ylim([0 50]);                      % Matter of taste
 set(gca,'XTick',[0.02 0.05 0.1 0.2 0.5 0.8],...
@@ -208,20 +236,17 @@ title({'pV-diagram'})
 
 
 %Work done 
-W_diesel_3bar_16 = trapz(V_diesel_3bar_16,p_diesel_3bar_16(:,iselect))*100; %Basically integration, in Joules units I think
-
-disp(W_diesel_3bar_16);
+W_diesel_3bar_16 = trapz(V_diesel_3bar_16,p_diesel_3bar_16(:,iselect))*200; %Basically integration, in Joules units I think
 
 
 %Load the slow data file 
 Diesel_3bar_16_slow        = fullfile('Data','20261124_0000019_group41_diesel_3.0_16_sdaq.txt'); 
 dataIn_diesel_3bar_16_slow          = table2array(readtable(Diesel_3bar_16_slow));
 mflow_diesel_3bar_16               = dataIn_diesel_3bar_16_slow(:,1);
-m_diesel_3bar_16 = sum(mflow_diesel_3bar_16)*1000;
+m_diesel_3bar_16 = sum(mflow_diesel_3bar_16)*0.08/1000;
 
 eta_diesel_3bar_16 = efficiency(m_diesel_3bar_16, 42.5e6, W_diesel_3bar_16);
 
-disp(eta_diesel_3bar_16);
 
 
 %% PV diagram Diesel 3.0 bar 18 
@@ -238,16 +263,23 @@ p_diesel_3bar_18               = reshape(dataIn_diesel_3bar_18(:,2),[],Ncycles_d
 
 %To plot PV diagram
 V_diesel_3bar_18 = CylinderVolume(Ca_diesel_3bar_18(:,iselect),Cyl);
+
+
+p_plot_3bar_18 = p_diesel_3bar_18(:,iselect)/bara;
+
+V_plot_3bar_18 = V_diesel_3bar_18/dm^3;
+
+
 f6 = figure(6);
 set(f6,'Position',[ 200 400 600 800]);              % Just a size I like. Your choice
 subplot(6,1,1)
-plot(V_diesel_3bar_18/dm^3,p_diesel_3bar_18(:,iselect)/bara);
+plot(V_plot_3bar_18(idx),p_plot_3bar_18(idx));
 xlabel('V [dm^3]');ylabel('p [bar]');               % Always add axis labels
 xlim([0 0.8]);ylim([0.5 50]);                      % Matter of taste
 set(gca,'XTick',[0:0.1:0.8],'XGrid','on','YGrid','on');        % I like specific axis labels. Matter of taste
 title({'pV-diagram'})
 subplot(6,1,2)
-loglog(V_diesel_3bar_18/dm^3,p_diesel_3bar_18(:,iselect)/bara);
+loglog(V_plot_3bar_18(idx),p_plot_3bar_18(idx));
 xlabel('V [dm^3]');ylabel('p [bar]');               % Always add axis labels
 xlim([0.02 0.8]);ylim([0 50]);                      % Matter of taste
 set(gca,'XTick',[0.02 0.05 0.1 0.2 0.5 0.8],...
@@ -256,20 +288,18 @@ title({'pV-diagram'})
 
 
 %Work done 
-W_diesel_3bar_18 = trapz(V_diesel_3bar_18,p_diesel_3bar_18(:,iselect))*100; %Basically integration, in Joules units I think
+W_diesel_3bar_18 = trapz(V_diesel_3bar_18,p_diesel_3bar_18(:,iselect))*200; %Basically integration, in Joules units I think
 
-disp(W_diesel_3bar_18);
 
 
 %Load the slow data file 
 Diesel_3bar_18_slow        = fullfile('Data','20261124_0000020_group41_diesel_3.0_18_sdaq.txt'); 
 dataIn_diesel_3bar_18_slow          = table2array(readtable(Diesel_3bar_18_slow));
 mflow_diesel_3bar_18               = dataIn_diesel_3bar_18_slow(:,1);
-m_diesel_3bar_18 = sum(mflow_diesel_3bar_18)*1000;
+m_diesel_3bar_18 = sum(mflow_diesel_3bar_18)*0.08/1000;
 
 eta_diesel_3bar_18 = efficiency(m_diesel_3bar_18, 42.5e6, W_diesel_3bar_18);
 
-disp(eta_diesel_3bar_18);
 
 
 %% PV diagram Diesel 1.5 bar 14 
@@ -286,16 +316,22 @@ p_diesel_1point5bar_14               = reshape(dataIn_diesel_1point5bar_14(:,2),
 
 %To plot PV diagram
 V_diesel_1point5bar_14 = CylinderVolume(Ca_diesel_1point5bar_14(:,iselect),Cyl);
+
+p_plot_1point5bar_14 = p_diesel_1point5bar_14(:,iselect)/bara;
+
+V_plot_1point5bar_14 = V_diesel_1point5bar_14/dm^3;
+
+
 f7 = figure(7);
 set(f7,'Position',[ 200 400 600 800]);              % Just a size I like. Your choice
 subplot(7,1,1)
-plot(V_diesel_1point5bar_14/dm^3,p_diesel_1point5bar_14(:,iselect)/bara);
+plot(V_plot_1point5bar_14(idx),p_plot_1point5bar_14(idx));
 xlabel('V [dm^3]');ylabel('p [bar]');               % Always add axis labels
 xlim([0 0.8]);ylim([0.5 50]);                      % Matter of taste
 set(gca,'XTick',[0:0.1:0.8],'XGrid','on','YGrid','on');        % I like specific axis labels. Matter of taste
 title({'pV-diagram'})
 subplot(7,1,2)
-loglog(V_diesel_1point5bar_14/dm^3,p_diesel_1point5bar_14(:,iselect)/bara);
+loglog(V_plot_1point5bar_14(idx),p_plot_1point5bar_14(idx));
 xlabel('V [dm^3]');ylabel('p [bar]');               % Always add axis labels
 xlim([0.02 0.8]);ylim([0 50]);                      % Matter of taste
 set(gca,'XTick',[0.02 0.05 0.1 0.2 0.5 0.8],...
@@ -304,20 +340,18 @@ title({'pV-diagram'})
 
 
 %Work done 
-W_diesel_1point5bar_14 = trapz(V_diesel_1point5bar_14,p_diesel_1point5bar_14(:,iselect))*100; %Basically integration, in Joules units I think
+W_diesel_1point5bar_14 = trapz(V_diesel_1point5bar_14,p_diesel_1point5bar_14(:,iselect))*200; %Basically integration, in Joules units I think
 
-disp(W_diesel_1point5bar_14);
 
 
 %Load the slow data file 
 Diesel_1point5bar_14_slow        = fullfile('Data','20261124_0000021_group41_diesel_1.5_14_sdaq.txt'); 
 dataIn_diesel_1point5bar_14_slow          = table2array(readtable(Diesel_1point5bar_14_slow));
 mflow_diesel_1point5bar_14               = dataIn_diesel_1point5bar_14_slow(:,1);
-m_diesel_1point5bar_14 = sum(mflow_diesel_1point5bar_14)*1000;
+m_diesel_1point5bar_14 = sum(mflow_diesel_1point5bar_14)*0.08/1000;
 
 eta_diesel_1point5bar_14 = efficiency(m_diesel_1point5bar_14, 42.5e6, W_diesel_1point5bar_14);
 
-disp(eta_diesel_1point5bar_14);
 
 
 %% PV diagram Diesel 1.5 bar 17 
@@ -334,16 +368,22 @@ p_diesel_1point5bar_17               = reshape(dataIn_diesel_1point5bar_17(:,2),
 
 %To plot PV diagram
 V_diesel_1point5bar_17 = CylinderVolume(Ca_diesel_1point5bar_17(:,iselect),Cyl);
+
+p_plot_1point5bar_17 = p_diesel_1point5bar_17(:,iselect)/bara;
+
+V_plot_1point5bar_17 = V_diesel_1point5bar_17/dm^3;
+
+
 f8 = figure(8);
 set(f8,'Position',[ 200 400 600 800]);              % Just a size I like. Your choice
 subplot(8,1,1)
-plot(V_diesel_1point5bar_17/dm^3,p_diesel_1point5bar_17(:,iselect)/bara);
+plot(V_plot_1point5bar_17(idx),p_plot_1point5bar_17(idx));
 xlabel('V [dm^3]');ylabel('p [bar]');               % Always add axis labels
 xlim([0 0.8]);ylim([0.5 50]);                      % Matter of taste
 set(gca,'XTick',[0:0.1:0.8],'XGrid','on','YGrid','on');        % I like specific axis labels. Matter of taste
 title({'pV-diagram'})
 subplot(8,1,2)
-loglog(V_diesel_1point5bar_17/dm^3,p_diesel_1point5bar_17(:,iselect)/bara);
+loglog(V_plot_1point5bar_17(idx),p_plot_1point5bar_17(idx));
 xlabel('V [dm^3]');ylabel('p [bar]');               % Always add axis labels
 xlim([0.02 0.8]);ylim([0 50]);                      % Matter of taste
 set(gca,'XTick',[0.02 0.05 0.1 0.2 0.5 0.8],...
@@ -352,20 +392,18 @@ title({'pV-diagram'})
 
 
 %Work done 
-W_diesel_1point5bar_17 = trapz(V_diesel_1point5bar_17,p_diesel_1point5bar_17(:,iselect))*100; %Basically integration, in Joules units I think
+W_diesel_1point5bar_17 = trapz(V_diesel_1point5bar_17,p_diesel_1point5bar_17(:,iselect))*200; %Basically integration, in Joules units I think
 
-disp(W_diesel_1point5bar_17);
 
 
 %Load the slow data file 
 Diesel_1point5bar_17_slow        = fullfile('Data','20261124_0000022_group41_diesel_1.5_17_sdaq.txt'); 
 dataIn_diesel_1point5bar_17_slow          = table2array(readtable(Diesel_1point5bar_17_slow));
 mflow_diesel_1point5bar_17               = dataIn_diesel_1point5bar_17_slow(:,1);
-m_diesel_1point5bar_17 = sum(mflow_diesel_1point5bar_17)*1000;
+m_diesel_1point5bar_17 = sum(mflow_diesel_1point5bar_17)*0.08/1000;
 
 eta_diesel_1point5bar_17 = efficiency(m_diesel_1point5bar_17, 42.5e6, W_diesel_1point5bar_17);
 
-disp(eta_diesel_1point5bar_17);
 
 
 %% PV diagram Diesel 1.5 bar 19
@@ -382,16 +420,21 @@ p_diesel_1point5bar_19               = reshape(dataIn_diesel_1point5bar_19(:,2),
 
 %To plot PV diagram
 V_diesel_1point5bar_19 = CylinderVolume(Ca_diesel_1point5bar_19(:,iselect),Cyl);
+
+p_plot_1point5bar_19 = p_diesel_1point5bar_19(:,iselect)/bara;
+
+V_plot_1point5bar_19 = V_diesel_1point5bar_19/dm^3;
+
 f9 = figure(9);
 set(f9,'Position',[ 200 400 600 800]);              % Just a size I like. Your choice
 subplot(9,1,1)
-plot(V_diesel_1point5bar_19/dm^3,p_diesel_1point5bar_19(:,iselect)/bara);
+plot(V_plot_1point5bar_19(idx),p_plot_1point5bar_19(idx));
 xlabel('V [dm^3]');ylabel('p [bar]');               % Always add axis labels
 xlim([0 0.8]);ylim([0.5 50]);                      % Matter of taste
 set(gca,'XTick',[0:0.1:0.8],'XGrid','on','YGrid','on');        % I like specific axis labels. Matter of taste
 title({'pV-diagram'})
 subplot(9,1,2)
-loglog(V_diesel_1point5bar_19/dm^3,p_diesel_1point5bar_19(:,iselect)/bara);
+loglog(V_plot_1point5bar_19(idx),p_plot_1point5bar_19(idx));
 xlabel('V [dm^3]');ylabel('p [bar]');               % Always add axis labels
 xlim([0.02 0.8]);ylim([0 50]);                      % Matter of taste
 set(gca,'XTick',[0.02 0.05 0.1 0.2 0.5 0.8],...
@@ -400,20 +443,18 @@ title({'pV-diagram'})
 
 
 %Work done 
-W_diesel_1point5bar_19 = trapz(V_diesel_1point5bar_19,p_diesel_1point5bar_19(:,iselect))*100; %Basically integration, in Joules units I think
+W_diesel_1point5bar_19 = trapz(V_diesel_1point5bar_19,p_diesel_1point5bar_19(:,iselect))*200; %Basically integration, in Joules units I think
 
-disp(W_diesel_1point5bar_19);
 
 
 %Load the slow data file 
 Diesel_1point5bar_19_slow        = fullfile('Data','20261124_0000023_group41_diesel_1.5_19_sdaq.txt'); 
 dataIn_diesel_1point5bar_19_slow          = table2array(readtable(Diesel_1point5bar_19_slow));
 mflow_diesel_1point5bar_19               = dataIn_diesel_1point5bar_19_slow(:,1);
-m_diesel_1point5bar_19 = sum(mflow_diesel_1point5bar_19)*1000;
+m_diesel_1point5bar_19 = (sum(mflow_diesel_1point5bar_19))*0.08/1000;
 
 eta_diesel_1point5bar_19 = efficiency(m_diesel_1point5bar_19, 42.5e6, W_diesel_1point5bar_19);
 
-disp(eta_diesel_1point5bar_19);
 
 
 
@@ -430,16 +471,22 @@ p_diesel_1point5bar_21               = reshape(dataIn_diesel_1point5bar_21(:,2),
 
 %To plot PV diagram
 V_diesel_1point5bar_21 = CylinderVolume(Ca_diesel_1point5bar_19(:,iselect),Cyl);
+
+p_plot_1point5bar_21 = p_diesel_1point5bar_21(:,iselect)/bara;
+
+V_plot_1point5bar_21 = V_diesel_1point5bar_21/dm^3;
+
+
 f10 = figure(10);
 set(f10,'Position',[ 200 400 600 800]);              % Just a size I like. Your choice
 subplot(10,1,1)
-plot(V_diesel_1point5bar_21/dm^3,p_diesel_1point5bar_21(:,iselect)/bara);
+plot(V_plot_1point5bar_21(idx),p_plot_1point5bar_21(idx));
 xlabel('V [dm^3]');ylabel('p [bar]');               % Always add axis labels
 xlim([0 0.8]);ylim([0.5 50]);                      % Matter of taste
 set(gca,'XTick',[0:0.1:0.8],'XGrid','on','YGrid','on');        % I like specific axis labels. Matter of taste
 title({'pV-diagram'})
 subplot(10,1,2)
-loglog(V_diesel_1point5bar_21/dm^3,p_diesel_1point5bar_21(:,iselect)/bara);
+loglog(V_plot_1point5bar_21(idx),p_plot_1point5bar_21(idx));
 xlabel('V [dm^3]');ylabel('p [bar]');               % Always add axis labels
 xlim([0.02 0.8]);ylim([0 50]);                      % Matter of taste
 set(gca,'XTick',[0.02 0.05 0.1 0.2 0.5 0.8],...
@@ -448,20 +495,43 @@ title({'pV-diagram'})
 
 
 %Work done 
-W_diesel_1point5bar_21 = trapz(V_diesel_1point5bar_21,p_diesel_1point5bar_21(:,iselect))*100; %Basically integration, in Joules units I think
+W_diesel_1point5bar_21 = trapz(V_diesel_1point5bar_21,p_diesel_1point5bar_21(:,iselect))*200; %Basically integration, in Joules units I think
 
-disp(W_diesel_1point5bar_21);
 
 
 %Load the slow data file 
-Diesel_1point5bar_21_slow        = fullfile('Data','20261124_0000023_group41_diesel_1.5_19_sdaq.txt'); 
+Diesel_1point5bar_21_slow        = fullfile('Data','20261124_0000024_group41_diesel_1.5_21_sdaq.txt'); 
 dataIn_diesel_1point5bar_21_slow          = table2array(readtable(Diesel_1point5bar_21_slow));
 mflow_diesel_1point5bar_21               = dataIn_diesel_1point5bar_21_slow(:,1);
-m_diesel_1point5bar_21 = sum(mflow_diesel_1point5bar_21)*1000;
+m_diesel_1point5bar_21 = (sum(mflow_diesel_1point5bar_21))*0.08/1000; %divide by 1000 for kg per second, %times 0.08 for total time. 
 
 eta_diesel_1point5bar_21 = efficiency(m_diesel_1point5bar_21, 42.5e6, W_diesel_1point5bar_21);
 
-disp(eta_diesel_1point5bar_21);
+
+
+%% Work done and efficiency outputs: 
+
+fprintf("Work done: \n");
+fprintf("4.5 bar, 14 CA: " + W_diesel_4point5bar_14 + "\n");
+fprintf("3.0 bar, 14 CA: " + W_diesel_3bar_14 + "\n");
+fprintf("3.0 bar, 16 CA: " + W_diesel_3bar_16 + "\n");
+fprintf("3.0 bar, 18 CA: " + W_diesel_3bar_18 + "\n");
+fprintf("1.5 bar, 14 CA: " + W_diesel_1point5bar_14 + "\n");
+fprintf("1.5 bar, 17 CA: " + W_diesel_1point5bar_17 + "\n");
+fprintf("1.5 bar, 19 CA: " + W_diesel_1point5bar_19 + "\n");
+fprintf("1.5 bar, 21 CA: " + W_diesel_1point5bar_21 + "\n");
+
+fprintf("Efficiencies: \n");
+fprintf("4.5 bar, 14 CA: " + eta_diesel_4point5bar_14 + "\n");
+fprintf("3.0 bar, 14 CA: " + eta_diesel_3bar_14 + "\n");
+fprintf("3.0 bar, 16 CA: " + eta_diesel_3bar_16 + "\n");
+fprintf("3.0 bar, 18 CA: " + eta_diesel_3bar_18 + "\n");
+fprintf("1.5 bar, 14 CA: " + eta_diesel_1point5bar_14 + "\n");
+fprintf("1.5 bar, 17 CA: " + eta_diesel_1point5bar_17 + "\n");
+fprintf("1.5 bar, 19 CA: " + eta_diesel_1point5bar_19 + "\n");
+fprintf("1.5 bar, 21 CA: " + eta_diesel_1point5bar_21 + "\n");
+
+
 
 
 %% Crankshaft angle diagrams
@@ -688,12 +758,10 @@ disp(EmissieTabel);
 writetable(EmissieTabel, 'Emission_Overview.xlsx');
 
 %% Efficiency function
-function eta = efficiency(m_fuel, QLHV, W) %Work and LHV in joules, m_fuel in kg
+function eta = efficiency(m_fuel, QLHV, W) %Work in j and LHV in j/kg, m_fuel in kg
     
     Q_in = m_fuel*QLHV;
     
     eta=abs(W/Q_in); %efficiency
-
-    disp(eta)
 
 end
