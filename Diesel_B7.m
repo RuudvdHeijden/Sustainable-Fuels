@@ -6,7 +6,7 @@
 % 
 %% init
 clear all; clc;close all;
-set(0,'DefaultFigureVisible','off');
+set(0,'DefaultFigureVisible','on');
 addpath( "Functions","Nasa");
 %% Units
 mm      = 1e-3;dm=0.1;
