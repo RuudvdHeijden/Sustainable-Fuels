@@ -895,6 +895,40 @@ end
 CO_theoretical_vol_pct = zeros(11,1);
 
 
+ %% BSCO2 and BSNOx
+
+X_NOx = 1 - CO2_measured_vol_pct - O2_measured_vol_pct;
+
+M_exhaust=CO2_measured_vol_pct*44.01 + O2_measured_vol_pct*32.00 + X_NOx*28.01; %Based on NO2 
+
+w_CO2 = 44.01*CO2_measured_vol_pct/M_exhaust;
+
+% Convert CO2 mass fraction and fuel flow to CO2 mass flow
+m_CO2 = w_CO2 * mdot_exhaust_g_s;
+
+% CO2 mass emitted during 200 cycles (g)
+m_CO2 = m_CO2 * 0.08 * 200;
+
+W=[ W_HVO_4point5bar_14;
+    W_HVO_4point5bar_17;
+    W_HVO_4point5bar_19;
+    W_HVO_3bar_14;
+    W_HVO_3bar_17;
+    W_HVO_3bar_19;
+    W_HVO_3bar_21;
+    W_HVO_1point5bar_14;
+    W_HVO_1point5bar_17;
+    W_HVO_1point5bar_19;
+    W_HVO_1point5bar_21];  %Work done is for 200 cycles. 
+
+m_NOx=mdot_NOx_mg_s*0.08*200/1000; %total mass of NOx used (g) (200 cycles). 
+
+BSNOx = m_NOx/W
+
+
+BSCO2 = m_CO2/W  
+
+
 %% Emission overview table
 
 Experiment = (1:11)';
