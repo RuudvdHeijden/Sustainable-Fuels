@@ -2,12 +2,12 @@
 % Makes 6 figures, each in its own window: (1) pressure + injector current vs crank angle,
 % (2) pV diagram log-log, (3) efficiency vs SOI, (4) NOx vs soot,
 % (5) rate of heat release and (6) cumulative heat release (gamma from the NASA polynomials).
-% Helper functions are in the Helpers folder.
+% Helper functions are in the Functions folder.
 % Only edit SETTINGS. Three fuels are set up: B7 (ds 1), OME12.5 (ds 2), HVO25 (ds 3).
 % Choose the fuels with fuelsToPlot and how to show them with plotMode.
 
 clear; clc; close all;
-addpath('Helpers', 'Nasa');
+addpath('Functions', 'Nasa');
 
 global Runiv            % used by the NASA functions
 Runiv = 8.314;          % universal gas constant [J/mol/K]
@@ -21,6 +21,9 @@ conrod_m         = 136.5e-3;
 compressionRatio = 21.5;
 rpm              = 1500;
 
+% Same geometry as a struct, for Functions/CylinderVolume.m (also used by Diesel_B7.m)
+Cyl.Bore = bore_m; Cyl.Stroke = stroke_m; Cyl.ConRod = conrod_m; Cyl.CompressionRatio = compressionRatio;
+
 % Datasets: one folder + file pattern for the fdaq/sdaq files, and one emissions CSV each.
 % emis = '' when a fuel has no gas-analyser/soot data: then no heat release and no Figure 4.
 
@@ -30,8 +33,8 @@ LHV_B7 = 43e6;           % [J/kg]
 CHO_B7 = [10.8 18.7 0];  % fuel formula CxHyOz (Diesel in the NASA database)
 
 ds(1).name         = 'B7 diesel';
-ds(1).folder       = fullfile('Data', 'Our group');
-ds(1).pattern      = '*_fdaq.txt';
+ds(1).folder       = 'Data';
+ds(1).pattern      = '*group41_diesel*_fdaq.txt';
 ds(1).LHV_J_per_kg = LHV_B7;
 ds(1).emis         = 'emissions_diesel.csv';
 ds(1).style        = '-';
@@ -42,8 +45,8 @@ ds(1).CHO          = CHO_B7;
 % density 1030 kg/m3 (ASSUMED - replace with a sourced value)
 [LHV_OME, CHO_OME] = blendFuel(0.125, rho_B7, 1030, LHV_B7, 19.6e6, CHO_B7, [5 12 4]);
 ds(2).name         = 'Diesel/OME 12.5';
-ds(2).folder       = fullfile('Data', 'OME12.5');
-ds(2).pattern      = '*_fdaq.txt';
+ds(2).folder       = 'Data';
+ds(2).pattern      = '*OME12.5*_fdaq.txt';
 ds(2).LHV_J_per_kg = LHV_OME;
 ds(2).emis         = 'emissions_OME12.5.csv';
 ds(2).style        = '--';
@@ -54,8 +57,8 @@ ds(2).CHO          = CHO_OME;
 % (Neste spec 770-790), formula approx. C17H36 (paraffins)
 [LHV_HVO, CHO_HVO] = blendFuel(0.25, rho_B7, 780, LHV_B7, 43.3e6, CHO_B7, [17 36 0]);
 ds(3).name         = 'Diesel/HVO 25';
-ds(3).folder       = fullfile('Data', 'HVO25');
-ds(3).pattern      = '*_fdaq.txt';
+ds(3).folder       = 'Data';
+ds(3).pattern      = '*HVO*_fdaq.txt';
 ds(3).LHV_J_per_kg = LHV_HVO;
 ds(3).emis         = '';      % no gas-analyser or soot readings for HVO
 ds(3).style        = ':';
@@ -116,7 +119,7 @@ for k = 1:length(ds)
 
         run = loadRun(fdaqPath, sdaqPath);
         run.p_bar = pegPressure(run.CA_deg, run.p_bar_raw, run.p_intake_bar);
-        run.V_m3 = cylinderVolume(run.CA_deg, bore_m, stroke_m, conrod_m, compressionRatio);
+        run.V_m3 = CylinderVolume(run.CA_deg, Cyl);
         run.eta_i_percent = indicatedEfficiency(run.p_bar, run.V_m3, rpm, ...
                                                 run.mdot_fuel_gps, ds(k).LHV_J_per_kg);
         run.datasetName = ds(k).name;
