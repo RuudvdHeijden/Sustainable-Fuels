@@ -722,7 +722,7 @@ X_NOx = 1 - CO2_measured_vol_pct - O2_measured_vol_pct;
 
 M_exhaust=CO2_measured_vol_pct*44.01 + O2_measured_vol_pct*32.00 + X_NOx*28.01; %Based on NO2 
 
-w_CO2 = 44.01*CO2_difference_percentage_points/M_exhaust;
+w_CO2 = 44.01*CO2_measured_vol_pct/M_exhaust;
 
 % Convert CO2 mass fraction and fuel flow to CO2 mass flow
 m_CO2 = w_CO2 * mdot_exhaust_g_s;
