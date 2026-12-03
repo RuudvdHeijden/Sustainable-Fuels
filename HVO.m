@@ -806,12 +806,12 @@ grid on; title('Crankshaft angle 1.5 bar 21');
 % 10 = HVO 1.5 bar, 19 SOI
 % 11 = HVO 1.5 bar, 21 SOI
 
-lambda_measured = [2.768; 4.107; 4.234; 4.436; 7.98; 8.039; 7.686; 7.689];           % Measured excess-air ratio [-]
-CO2_measured_vol_pct = [5.07; 3.42; 3.3; 3.14; 1.73; 1.72; 1.81; 1.80];              % Measured CO concentration [vol-%]
-CO_measured_vol_pct = [0.01; 0.01; 0.01; 0.01; 0.02; 0.02; 0.01; 0.02];              % Measured CO2 concentration [vol-%]
-O2_measured_vol_pct = [13.31; 15.64; 15.71; 15.87; 17.95; 18.0; 17.86; 17.89];       % Measured O2 concentration [vol-%]
-HC_measured_ppm = [0.7; 0.7; 0.7; 0.3; 0.7; 0.7; 0.5; 0.7];                          % Value shown on the HC display
-NOx_measured_ppm = [553; 358; 400; 433; 141; 168; 221; 266];                         % Measured NOx concentration [ppm]
+lambda_measured =      [4.000; 4.056; 4.004; 6.090; 6.063; 6.034; 6.203; 0.0; 0.0; 0.0; 0.0];           % Measured excess-air ratio [-]
+CO2_measured_vol_pct = [3.53; 3.49; 3.52; 2.32; 2.32; 2.35; 2.28; 1.31; 1.29; 1.25; 1.24];              % Measured CO concentration [vol-%]
+CO_measured_vol_pct =  [0.00; 0.00; 0.00; 0.01; 0.01; 0.00; 0.00; 0.01; 0.01; 0.01; 0.01];              % Measured CO2 concentration [vol-%]
+O2_measured_vol_pct =  [15.52; 15.63; 15.50; 17.39; 17.30; 17.34; 17.39; 18.94; 18.93; 18.96; 19.06];       % Measured O2 concentration [vol-%]
+HC_measured_ppm =      [3.0; 3.0; 4.0; 3.0; 3.0; 3.0; 3.0; 3.0; 3.0; 4.0; 3.0];                          % Value shown on the HC display
+NOx_measured_ppm =     [254; 320; 374; 141; 196; 235; 278; 56; 69; 90; 103];                         % Measured NOx concentration [ppm]
 
 %% THEORETICAL EMISSION CALCULATIONS
 
@@ -829,20 +829,20 @@ mflow_all = {
     mflow_HVO_1point5bar_21
 };
 
-% Constants for B7
-AFRst_B7 = 14.42;
-u_NOx_B7 = 0.001586;
+% Constants for HVO
+AFRst_HVO = ;
+u_NOx_HVO = ;
 
 % Resultvectors
-mdot_fuel_kg_s = NaN(8,1);
-mdot_air_kg_s = NaN(8,1);
-mdot_exhaust_kg_s = NaN(8,1);
-mdot_NOx_g_s = NaN(8,1);
+mdot_fuel_kg_s = NaN(11,1);
+mdot_air_kg_s = NaN(11,1);
+mdot_exhaust_kg_s = NaN(11,1);
+mdot_NOx_g_s = NaN(11,1);
 
-% Fuel composition of B7 diesel
-wC = 0.858;
-wH = 0.136;
-wO = 0.006;
+% Fuel composition of HVO, I'm going to assume C16H34
+wC = 0.84865;
+wH = 0.15135;
+wO = 0.000;
 
 M_C = 12.011;
 M_H = 1.008;
@@ -856,10 +856,10 @@ nO = wO * 1000 / M_O;
 nO2_stoich = nC + nH/4 - nO/2;
 
 % Calculate theoretical CO2 and O2 for each experiment
-CO2_theoretical_dry_vol_pct = NaN(8,1);
-O2_theoretical_dry_vol_pct = NaN(8,1);
+CO2_theoretical_dry_vol_pct = NaN(11,1);
+O2_theoretical_dry_vol_pct = NaN(11,1);
 
-for i = 1:8
+for i = 1:11
 
     if ~isnan(lambda_measured(i))
 
@@ -877,14 +877,14 @@ for i = 1:8
 
         % Calculate air mass flow (g/s)
         mdot_air_g_s(i) = lambda_measured(i) * ...
-                          AFRst_B7 * mdot_fuel_g_s(i);
+                          AFRst_HVO * mdot_fuel_g_s(i);
 
         % Calculate exhaust gas mass flow (g/s)
         mdot_exhaust_g_s(i) = mdot_air_g_s(i) + ...
                               mdot_fuel_g_s(i);
 
         % Calculate NOx mass flow (mg/s)
-        mdot_NOx_mg_s(i) = u_NOx_B7 * ...
+        mdot_NOx_mg_s(i) = u_NOx_HVO * ...
                            NOx_measured_ppm(i) * ...
                            mdot_exhaust_g_s(i);
 
@@ -892,11 +892,12 @@ for i = 1:8
 end
 
 % Theoretical CO is assumed to be zero for complete combustion
-CO_theoretical_vol_pct = zeros(8,1);
+CO_theoretical_vol_pct = zeros(11,1);
+
 
 %% Emission overview table
 
-Experiment = (1:8)';
+Experiment = (1:11)';
 
 % Differences in percentage points
 CO2_difference_percentage_points = ...
@@ -956,7 +957,7 @@ disp(EmissieTabel);
 
 %% EXPORT TABLE TO EXCEL
 
-writetable(EmissieTabel, 'Emission_Overview.xlsx');
+writetable(EmissieTabel, 'Emission_Overview_HVO.xlsx');
 
 %% Efficiency function
 function eta = efficiency(m_fuel, QLHV, W) %Work in j and LHV in j/kg, m_fuel in kg

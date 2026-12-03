@@ -693,6 +693,8 @@ end
 % Theoretical CO is assumed to be zero for complete combustion
 CO_theoretical_vol_pct = zeros(8,1);
 
+
+
 %% Emission overview table
 
 Experiment = (1:8)';
@@ -713,7 +715,41 @@ mdot_air_g_s = mdot_air_g_s(:);
 mdot_exhaust_g_s = mdot_exhaust_g_s(:);
 mdot_NOx_mg_s = mdot_NOx_mg_s(:);
 
-% Create emission overview table
+
+ %% BSCO2 and BSNOx
+
+X_NOx = 1 - CO2_measured_vol_pct - O2_measured_vol_pct;
+
+M_exhaust=CO2_measured_vol_pct*44.01 + O2_measured_vol_pct*32.00 + X_NOx*28.01; %Based on NO2 
+
+w_CO2 = 44.01*CO2_difference_percentage_points/M_exhaust;
+
+% Convert CO2 mass fraction and fuel flow to CO2 mass flow
+m_CO2 = w_CO2 * mdot_exhaust_g_s;
+
+% CO2 mass emitted during 200 cycles (g)
+m_CO2 = m_CO2 * 0.08 * 200;
+
+W=[ W_diesel_4point5bar_14;
+    W_diesel_3bar_14;
+    W_diesel_3bar_16;
+    W_diesel_3bar_18;
+    W_diesel_1point5bar_14;
+    W_diesel_1point5bar_17;
+    W_diesel_1point5bar_19;
+    W_diesel_1point5bar_21];  %Work done is for 200 cycles. 
+
+m_NOx=mdot_NOx_mg_s*0.08*200/1000; %total mass of NOx used (g) (200 cycles). 
+
+BSNOx = m_NOx/W
+
+
+BSCO2 = m_CO2/W  
+
+
+
+
+%% Create emission overview table
 EmissieTabel = table( ...
     Experiment, ...
     lambda_measured, ...
@@ -765,3 +801,4 @@ function eta = efficiency(m_fuel, QLHV, W) %Work in j and LHV in j/kg, m_fuel in
     eta=abs(W/Q_in); %efficiency
 
 end
+

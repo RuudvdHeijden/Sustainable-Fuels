@@ -6,7 +6,7 @@
 % 
 %% init
 clear all; clc;close all;
-set(0,'DefaultFigureVisible','off');
+set(0,'DefaultFigureVisible','on');
 addpath( "Functions","Nasa");
 %% Units
 mm      = 1e-3;dm=0.1;
@@ -680,6 +680,8 @@ eta_HVO_1point5bar_21 = efficiency(m_HVO_1point5bar_21, 44e6, W_HVO_1point5bar_2
 
 fprintf("Work done: \n");
 fprintf("4.5 bar, 14 CA: " + W_HVO_4point5bar_14 + "\n");
+fprintf("4.5 bar, 17 CA: " + W_HVO_4point5bar_17 + "\n");
+fprintf("4.5 bar, 19 CA: " + W_HVO_4point5bar_19 + "\n");
 fprintf("3.0 bar, 14 CA: " + W_HVO_3bar_14 + "\n");
 fprintf("3.0 bar, 17 CA: " + W_HVO_3bar_17 + "\n");
 fprintf("3.0 bar, 19 CA: " + W_HVO_3bar_19 + "\n");
@@ -691,6 +693,8 @@ fprintf("1.5 bar, 21 CA: " + W_HVO_1point5bar_21 + "\n");
 
 fprintf("Efficiencies: \n");
 fprintf("4.5 bar, 14 CA: " + eta_HVO_4point5bar_14 + "\n");
+fprintf("4.5 bar, 17 CA: " + eta_HVO_4point5bar_17 + "\n");
+fprintf("4.5 bar, 19 CA: " + eta_HVO_4point5bar_19 + "\n");
 fprintf("3.0 bar, 14 CA: " + eta_HVO_3bar_14 + "\n");
 fprintf("3.0 bar, 17 CA: " + eta_HVO_3bar_17 + "\n");
 fprintf("3.0 bar, 19 CA: " + eta_HVO_3bar_19 + "\n");
@@ -708,38 +712,60 @@ fprintf("1.5 bar, 21 CA: " + eta_HVO_1point5bar_21 + "\n");
 %4.5 bar, 14
 
 figure;
-plot(Ca_diesel_4point5bar_14(:,iselect),p_diesel_4point5bar_14(:,iselect)/bara);
+plot(Ca_HVO_4point5bar_14(:,iselect),p_HVO_4point5bar_14(:,iselect)/bara);
 xlabel('Crank angle [deg]'); ylabel('Pressure [bar]');
 grid on; title('Crankshaft angle 4.5 bar 14');
+
+%4.5 bar, 17
+
+figure;
+plot(Ca_HVO_4point5bar_17(:,iselect),p_HVO_4point5bar_17(:,iselect)/bara);
+xlabel('Crank angle [deg]'); ylabel('Pressure [bar]');
+grid on; title('Crankshaft angle 4.5 bar 17');
+
+%4.5 bar, 19
+
+figure;
+plot(Ca_HVO_4point5bar_19(:,iselect),p_HVO_4point5bar_19(:,iselect)/bara);
+xlabel('Crank angle [deg]'); ylabel('Pressure [bar]');
+grid on; title('Crankshaft angle 4.5 bar 19');
+
 
 
 %3.0 bar, 14
 
 figure;
-plot(Ca_diesel_3bar_14(:,iselect),p_diesel_3bar_14(:,iselect)/bara);
+plot(Ca_HVO_3bar_14(:,iselect),p_HVO_3bar_14(:,iselect)/bara);
 xlabel('Crank angle [deg]'); ylabel('Pressure [bar]');
 grid on; title('Crankshaft angle 3 bar 14');
 
-%3.0 bar, 16
+%3.0 bar, 17
 
 figure;
-plot(Ca_diesel_3bar_16(:,iselect),p_diesel_3bar_16(:,iselect)/bara);
+plot(Ca_HVO_3bar_17(:,iselect),p_HVO_3bar_17(:,iselect)/bara);
 xlabel('Crank angle [deg]'); ylabel('Pressure [bar]');
-grid on; title('Crankshaft angle 3 bar 16');
+grid on; title('Crankshaft angle 3 bar 17');
 
 
-%3.0 bar, 18
+%3.0 bar, 19
 
 figure;
-plot(Ca_diesel_3bar_18(:,iselect),p_diesel_3bar_18(:,iselect)/bara);
+plot(Ca_HVO_3bar_19(:,iselect),p_HVO_3bar_19(:,iselect)/bara);
 xlabel('Crank angle [deg]'); ylabel('Pressure [bar]');
-grid on; title('Crankshaft angle 3 bar 18');
+grid on; title('Crankshaft angle 3 bar 19');
+
+%3.0 bar, 21
+
+figure;
+plot(Ca_HVO_3bar_21(:,iselect),p_HVO_3bar_21(:,iselect)/bara);
+xlabel('Crank angle [deg]'); ylabel('Pressure [bar]');
+grid on; title('Crankshaft angle 3 bar 21');
 
 
 %1.5 bar, 14
 
 figure;
-plot(Ca_diesel_1point5bar_14(:,iselect),p_diesel_1point5bar_14(:,iselect)/bara);
+plot(Ca_HVO_1point5bar_14(:,iselect),p_HVO_1point5bar_14(:,iselect)/bara);
 xlabel('Crank angle [deg]'); ylabel('Pressure [bar]');
 grid on; title('Crankshaft angle 1.5 bar 14');
 
@@ -747,67 +773,73 @@ grid on; title('Crankshaft angle 1.5 bar 14');
 %1.5 bar, 17
 
 figure;
-plot(Ca_diesel_1point5bar_17(:,iselect),p_diesel_1point5bar_17(:,iselect)/bara);
+plot(Ca_HVO_1point5bar_17(:,iselect),p_HVO_1point5bar_17(:,iselect)/bara);
 xlabel('Crank angle [deg]'); ylabel('Pressure [bar]');
 grid on; title('Crankshaft angle 1.5 bar 17');
 
 %1.5 bar, 19
 
 figure;
-plot(Ca_diesel_1point5bar_19(:,iselect),p_diesel_1point5bar_19(:,iselect)/bara);
+plot(Ca_HVO_1point5bar_19(:,iselect),p_HVO_1point5bar_19(:,iselect)/bara);
 xlabel('Crank angle [deg]'); ylabel('Pressure [bar]');
 grid on; title('Crankshaft angle 1.5 bar 19');
 
 %1.5 bar, 21
 
 figure;
-plot(Ca_diesel_1point5bar_21(:,iselect),p_diesel_1point5bar_21(:,iselect)/bara);
+plot(Ca_HVO_1point5bar_21(:,iselect),p_HVO_1point5bar_21(:,iselect)/bara);
 xlabel('Crank angle [deg]'); ylabel('Pressure [bar]');
 grid on; title('Crankshaft angle 1.5 bar 21');
 
 %% Gas analyser readings
 % Enter the average readings from the analyser during stable engine operation.
 
-% 1 = Diesel 4.5 bar, 14 SOI
-% 2 = Diesel 3.0 bar, 14 SOI
-% 3 = Diesel 3.0 bar, 16 SOI
-% 4 = Diesel 3.0 bar, 18 SOI
-% 5 = Diesel 1.5 bar, 14 SOI
-% 6 = Diesel 1.5 bar, 17 SOI
-% 7 = Diesel 1.5 bar, 19 SOI
-% 8 = Diesel 1.5 bar, 21 SOI
+% 1 = HVO 4.5 bar, 14 SOI
+% 2 = HVO 4.5 bar, 17 SOI
+% 3 = HVO 4.5 bar, 19 SOI
+% 4 = HVO 3.0 bar, 14 SOI
+% 5 = HVO 3.0 bar, 17 SOI
+% 6 = HVO 3.0 bar, 19 SOI
+% 7 = HVO 3.0 bar, 21 SOI
+% 8 = HVO 1.5 bar, 14 SOI
+% 9 = HVO 1.5 bar, 17 SOI
+% 10 = HVO 1.5 bar, 19 SOI
+% 11 = HVO 1.5 bar, 21 SOI
 
-lambda_measured = [2.768; 4.107; 4.234; 4.436; 7.98; 8.039; 7.686; 7.689];           % Measured excess-air ratio [-]
-CO2_measured_vol_pct = [5.07; 3.42; 3.3; 3.14; 1.73; 1.72; 1.81; 1.80];              % Measured CO concentration [vol-%]
-CO_measured_vol_pct = [0.01; 0.01; 0.01; 0.01; 0.02; 0.02; 0.01; 0.02];              % Measured CO2 concentration [vol-%]
-O2_measured_vol_pct = [13.31; 15.64; 15.71; 15.87; 17.95; 18.0; 17.86; 17.89];       % Measured O2 concentration [vol-%]
-HC_measured_ppm = [0.7; 0.7; 0.7; 0.3; 0.7; 0.7; 0.5; 0.7];                          % Value shown on the HC display
-NOx_measured_ppm = [553; 358; 400; 433; 141; 168; 221; 266];                         % Measured NOx concentration [ppm]
+lambda_measured =      [4.000; 4.056; 4.004; 4.436; 7.98; 8.039; 7.686; 7.689];           % Measured excess-air ratio [-]
+CO2_measured_vol_pct = [3.53; 3.49; 3.52; 2.32; 1.73; 1.72; 1.81; 1.80];              % Measured CO concentration [vol-%]
+CO_measured_vol_pct =  [0.00; 0.00; 0.00; 0.01; 0.02; 0.02; 0.01; 0.02];              % Measured CO2 concentration [vol-%]
+O2_measured_vol_pct =  [15.52; 15.63; 15.50; 1; 17.95; 18.0; 17.86; 17.89];       % Measured O2 concentration [vol-%]
+HC_measured_ppm =      [3.0; 3.0; 4.0; 3.0; 0.7; 0.7; 0.5; 0.7];                          % Value shown on the HC display
+NOx_measured_ppm =     [254; 320; 374; 141; 141; 168; 221; 266];                         % Measured NOx concentration [ppm]
 
 %% THEORETICAL EMISSION CALCULATIONS
 
 mflow_all = {
-    mflow_diesel_4point5bar_14
-    mflow_diesel_3bar_14
-    mflow_diesel_3bar_16
-    mflow_diesel_3bar_18
-    mflow_diesel_1point5bar_14
-    mflow_diesel_1point5bar_17
-    mflow_diesel_1point5bar_19
-    mflow_diesel_1point5bar_21
+    mflow_HVO_4point5bar_14
+    mflow_HVO_4point5bar_17    
+    mflow_HVO_4point5bar_19
+    mflow_HVO_3bar_14
+    mflow_HVO_3bar_17
+    mflow_HVO_3bar_19
+    mflow_HVO_3bar_21
+    mflow_HVO_1point5bar_14
+    mflow_HVO_1point5bar_17
+    mflow_HVO_1point5bar_19
+    mflow_HVO_1point5bar_21
 };
 
-% Constants for B7
-AFRst_B7 = 14.42;
-u_NOx_B7 = 0.001586;
+% Constants for HVO
+AFRst_HVO = ;
+u_NOx_HVO = ;
 
 % Resultvectors
-mdot_fuel_kg_s = NaN(8,1);
-mdot_air_kg_s = NaN(8,1);
-mdot_exhaust_kg_s = NaN(8,1);
-mdot_NOx_g_s = NaN(8,1);
+mdot_fuel_kg_s = NaN(11,1);
+mdot_air_kg_s = NaN(11,1);
+mdot_exhaust_kg_s = NaN(11,1);
+mdot_NOx_g_s = NaN(11,1);
 
-% Fuel composition of B7 diesel
+% Fuel composition of HVO
 wC = 0.858;
 wH = 0.136;
 wO = 0.006;
@@ -824,10 +856,10 @@ nO = wO * 1000 / M_O;
 nO2_stoich = nC + nH/4 - nO/2;
 
 % Calculate theoretical CO2 and O2 for each experiment
-CO2_theoretical_dry_vol_pct = NaN(8,1);
-O2_theoretical_dry_vol_pct = NaN(8,1);
+CO2_theoretical_dry_vol_pct = NaN(11,1);
+O2_theoretical_dry_vol_pct = NaN(11,1);
 
-for i = 1:8
+for i = 1:11
 
     if ~isnan(lambda_measured(i))
 
@@ -845,14 +877,14 @@ for i = 1:8
 
         % Calculate air mass flow (g/s)
         mdot_air_g_s(i) = lambda_measured(i) * ...
-                          AFRst_B7 * mdot_fuel_g_s(i);
+                          AFRst_HVO * mdot_fuel_g_s(i);
 
         % Calculate exhaust gas mass flow (g/s)
         mdot_exhaust_g_s(i) = mdot_air_g_s(i) + ...
                               mdot_fuel_g_s(i);
 
         % Calculate NOx mass flow (mg/s)
-        mdot_NOx_mg_s(i) = u_NOx_B7 * ...
+        mdot_NOx_mg_s(i) = u_NOx_HVO * ...
                            NOx_measured_ppm(i) * ...
                            mdot_exhaust_g_s(i);
 
@@ -860,11 +892,11 @@ for i = 1:8
 end
 
 % Theoretical CO is assumed to be zero for complete combustion
-CO_theoretical_vol_pct = zeros(8,1);
+CO_theoretical_vol_pct = zeros(11,1);
 
 %% Emission overview table
 
-Experiment = (1:8)';
+Experiment = (1:11)';
 
 % Differences in percentage points
 CO2_difference_percentage_points = ...
@@ -924,7 +956,7 @@ disp(EmissieTabel);
 
 %% EXPORT TABLE TO EXCEL
 
-writetable(EmissieTabel, 'Emission_Overview.xlsx');
+writetable(EmissieTabel, 'Emission_Overview_HVO.xlsx');
 
 %% Efficiency function
 function eta = efficiency(m_fuel, QLHV, W) %Work in j and LHV in j/kg, m_fuel in kg
