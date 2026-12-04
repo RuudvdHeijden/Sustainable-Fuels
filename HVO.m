@@ -6,7 +6,7 @@
 % 
 %% init
 clear all; clc;close all;
-set(0,'DefaultFigureVisible','on');
+set(0,'DefaultFigureVisible','off');
 addpath( "Functions","Nasa");
 %% Units
 mm      = 1e-3;dm=0.1;
@@ -830,8 +830,8 @@ mflow_all = {
 };
 
 % Constants for HVO
-AFRst_HVO = ;
-u_NOx_HVO = ;
+AFRst_HVO = 14.95;
+u_NOx_HVO = 0.00159;
 
 % Resultvectors
 mdot_fuel_kg_s = NaN(11,1);
