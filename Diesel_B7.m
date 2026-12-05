@@ -6,7 +6,7 @@
 % 
 %% init
 clear all; clc;close all;
-set(0,'DefaultFigureVisible','on');
+set(0,'DefaultFigureVisible','off');
 addpath( "Functions","Nasa");
 %% Units
 mm      = 1e-3;dm=0.1;
@@ -741,11 +741,14 @@ W=[ W_diesel_4point5bar_14;
 
 m_NOx=mdot_NOx_mg_s*0.08*200/1000; %total mass of NOx used (g) (200 cycles). 
 
-BSNOx = m_NOx/W
+BSNOx = m_NOx/W;
+
+BSNOx = BSNOx(:,1);
 
 
-BSCO2 = m_CO2/W  
+BSCO2 = m_CO2/W  ;
 
+BSCO2 = BSCO2(:,1);
 
 
 
