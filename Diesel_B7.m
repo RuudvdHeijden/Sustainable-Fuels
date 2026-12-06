@@ -6,6 +6,7 @@
 % 
 %% init
 clear all; clc;close all;
+
 set(0,'DefaultFigureVisible','off');
 addpath( "Functions","Nasa");
 %% Units
@@ -743,12 +744,12 @@ m_NOx=mdot_NOx_mg_s*0.08*200/1000; %total mass of NOx used (g) (200 cycles).
 
 BSNOx = m_NOx/W;
 
-BSNOx = BSNOx(:,1);
+BSNOx = BSNOx(:,1)
 
 
 BSCO2 = m_CO2/W  ;
 
-BSCO2 = BSCO2(:,1);
+BSCO2 = BSCO2(:,1)
 
 
 

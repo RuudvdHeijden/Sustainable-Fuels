@@ -80,29 +80,29 @@ title({'pV-diagram'})
 
 
 
-%% PV Diagram Diesel B7 (87,5%) - OME3 (12,5%) 4.5 bar 14 
+%% PV Diagram OME12point5 B7 (87,5%) - OME3 (12,5%) 4.5 bar 14 
 
 iselect=200;
 
-%load data for diesel 4.5 bar, 14
-Diesel_4point5bar_14        = fullfile('Data','20261201_0000008_OME12.5_1500RPM_IMEP4.5_SOI14_fdaq.txt'); 
-dataIn_diesel_4point5bar_14          = table2array(readtable(Diesel_4point5bar_14));
-[Nrows_diesel_4point5bar_14,Ncols_diesel_OME_4point5bar_14]   = size(dataIn_diesel_4point5bar_14);                    % Determine size of array
-NdatapointsperCycle_diesel_4point5bar_14 = 720/0.2;                     % Nrows is a multitude of NdatapointsperCycle
-Ncycles_diesel_4point5bar_14         = Nrows_diesel_4point5bar_14/NdatapointsperCycle_diesel_4point5bar_14;       % This must be an integer. If not checkwhat is going on
-Ca_diesel_4point5bar_14              = reshape(dataIn_diesel_4point5bar_14(:,1),[],Ncycles_diesel_4point5bar_14); % Both p and Ca are now matrices of size (NCa,Ncycles)
-p_diesel_4point5bar_14               = reshape(dataIn_diesel_4point5bar_14(:,2),[],Ncycles_diesel_4point5bar_14)*bara;
+%load data for OME12point5 4.5 bar, 14
+OME12point5_4point5bar_14        = fullfile('Data','20261201_0000008_OME12.5_1500RPM_IMEP4.5_SOI14_fdaq.txt'); 
+dataIn_OME12point5_4point5bar_14          = table2array(readtable(OME12point5_4point5bar_14));
+[Nrows_OME12point5_4point5bar_14,Ncols_OME12point5_OME_4point5bar_14]   = size(dataIn_OME12point5_4point5bar_14);                    % Determine size of array
+NdatapointsperCycle_OME12point5_4point5bar_14 = 720/0.2;                     % Nrows is a multitude of NdatapointsperCycle
+Ncycles_OME12point5_4point5bar_14         = Nrows_OME12point5_4point5bar_14/NdatapointsperCycle_OME12point5_4point5bar_14;       % This must be an integer. If not checkwhat is going on
+Ca_OME12point5_4point5bar_14              = reshape(dataIn_OME12point5_4point5bar_14(:,1),[],Ncycles_OME12point5_4point5bar_14); % Both p and Ca are now matrices of size (NCa,Ncycles)
+p_OME12point5_4point5bar_14               = reshape(dataIn_OME12point5_4point5bar_14(:,2),[],Ncycles_OME12point5_4point5bar_14)*bara;
 
 
 
 %To plot PV diagram
-V_diesel_4point5bar_14 = CylinderVolume(Ca_diesel_4point5bar_14(:,iselect),Cyl);
+V_OME12point5_4point5bar_14 = CylinderVolume(Ca_OME12point5_4point5bar_14(:,iselect),Cyl);
 
-Ca_plot = Ca_diesel_4point5bar_14(:,iselect);   %I believe all Ca plots are the same size so this can be generalised from 1 of the files
+Ca_plot = Ca_OME12point5_4point5bar_14(:,iselect);   %I believe all Ca plots are the same size so this can be generalised from 1 of the files
 
-p_plot_4point5bar_14 = p_diesel_4point5bar_14(:,iselect)/bara;
+p_plot_4point5bar_14 = p_OME12point5_4point5bar_14(:,iselect)/bara;
 
-V_plot_4point5bar_14 = V_diesel_4point5bar_14/dm^3;
+V_plot_4point5bar_14 = V_OME12point5_4point5bar_14/dm^3;
 
 idx = (Ca_plot >= -180) & (Ca_plot <= 180);  %Filter for the cycle. 
 
@@ -128,7 +128,7 @@ title({'pV-diagram'})
 
 %Work done 
 
-W_diesel_4point5bar_14 = trapz(V_diesel_4point5bar_14,p_diesel_4point5bar_14(:,iselect))*200;  %trapz function is integrating area under graph, *100 for joules and *2 for 720 degrees, *200 for 200 cycles
+W_OME12point5_4point5bar_14 = trapz(V_OME12point5_4point5bar_14,p_OME12point5_4point5bar_14(:,iselect))*200;  %trapz function is integrating area under graph, *100 for joules and *2 for 720 degrees, *200 for 200 cycles
 
 
 
@@ -136,34 +136,34 @@ W_diesel_4point5bar_14 = trapz(V_diesel_4point5bar_14,p_diesel_4point5bar_14(:,i
 
 
 %Load the slow data file 
-Diesel_4point5bar_14_slow        = fullfile('Data','20261201_0000008_OME12.5_1500RPM_IMEP4.5_SOI14_sdaq.txt'); 
-dataIn_diesel_4point5bar_14_slow          = table2array(readtable(Diesel_4point5bar_14_slow));
-mflow_diesel_4point5bar_14               = dataIn_diesel_4point5bar_14_slow(:,1);
-m_diesel_4point5bar_14 = sum(mflow_diesel_4point5bar_14)*0.08/1000;
+OME12point5_4point5bar_14_slow        = fullfile('Data','20261201_0000008_OME12.5_1500RPM_IMEP4.5_SOI14_sdaq.txt'); 
+dataIn_OME12point5_4point5bar_14_slow          = table2array(readtable(OME12point5_4point5bar_14_slow));
+mflow_OME12point5_4point5bar_14               = dataIn_OME12point5_4point5bar_14_slow(:,1);
+m_OME12point5_4point5bar_14 = sum(mflow_OME12point5_4point5bar_14)*0.08/1000;
 
-eta_diesel_4point5bar_14 = efficiency(m_diesel_4point5bar_14, 42.5e6, W_diesel_4point5bar_14);
-
-
+eta_OME12point5_4point5bar_14 = efficiency(m_OME12point5_4point5bar_14, 42.5e6, W_OME12point5_4point5bar_14);
 
 
-%% PV diagram Diesel B7 (87,5%) - OME3 (12,5%) 3.0 bar 14 
 
 
-%load data for diesel 3.0 bar, 14
-Diesel_3bar_14        = fullfile('Data','20261201_0000006_OME12.5_1500RPM_IMEP3_SOI14_fdaq.txt'); 
-dataIn_diesel_3bar_14          = table2array(readtable(Diesel_3bar_14));
-[Nrows_diesel_3bar_14,Ncols_diesel_3bar_14]   = size(dataIn_diesel_3bar_14);                    % Determine size of array
-NdatapointsperCycle_diesel_3bar_14 = 720/0.2;                     % Nrows is a multitude of NdatapointsperCycle
-Ncycles_diesel_3bar_14         = Nrows_diesel_3bar_14/NdatapointsperCycle_diesel_3bar_14;       % This must be an integer. If not checkwhat is going on
-Ca_diesel_3bar_14              = reshape(dataIn_diesel_3bar_14(:,1),[],Ncycles_diesel_3bar_14); % Both p and Ca are now matrices of size (NCa,Ncycles)
-p_diesel_3bar_14               = reshape(dataIn_diesel_3bar_14(:,2),[],Ncycles_diesel_3bar_14)*bara;
+%% PV diagram OME12point5 B7 (87,5%) - OME3 (12,5%) 3.0 bar 14 
+
+
+%load data for OME12point5 3.0 bar, 14
+OME12point5_3bar_14        = fullfile('Data','20261201_0000006_OME12.5_1500RPM_IMEP3_SOI14_fdaq.txt'); 
+dataIn_OME12point5_3bar_14          = table2array(readtable(OME12point5_3bar_14));
+[Nrows_OME12point5_3bar_14,Ncols_OME12point5_3bar_14]   = size(dataIn_OME12point5_3bar_14);                    % Determine size of array
+NdatapointsperCycle_OME12point5_3bar_14 = 720/0.2;                     % Nrows is a multitude of NdatapointsperCycle
+Ncycles_OME12point5_3bar_14         = Nrows_OME12point5_3bar_14/NdatapointsperCycle_OME12point5_3bar_14;       % This must be an integer. If not checkwhat is going on
+Ca_OME12point5_3bar_14              = reshape(dataIn_OME12point5_3bar_14(:,1),[],Ncycles_OME12point5_3bar_14); % Both p and Ca are now matrices of size (NCa,Ncycles)
+p_OME12point5_3bar_14               = reshape(dataIn_OME12point5_3bar_14(:,2),[],Ncycles_OME12point5_3bar_14)*bara;
 
 %To plot PV diagram
-V_diesel_3bar_14 = CylinderVolume(Ca_diesel_3bar_14(:,iselect),Cyl);
+V_OME12point5_3bar_14 = CylinderVolume(Ca_OME12point5_3bar_14(:,iselect),Cyl);
 
-p_plot_3bar_14 = p_diesel_3bar_14(:,iselect)/bara;
+p_plot_3bar_14 = p_OME12point5_3bar_14(:,iselect)/bara;
 
-V_plot_3bar_14 = V_diesel_3bar_14/dm^3;
+V_plot_3bar_14 = V_OME12point5_3bar_14/dm^3;
 
 f4 = figure(4);
 set(f4,'Position',[ 200 400 600 800]);              % Just a size I like. Your choice
@@ -182,38 +182,38 @@ set(gca,'XTick',[0.02 0.05 0.1 0.2 0.5 0.8],...
 title({'pV-diagram'})
 
 %Work done 
-W_diesel_3bar_14 = trapz(V_diesel_3bar_14,p_diesel_3bar_14(:,iselect))*200; %Basically integration, units in J
+W_OME12point5_3bar_14 = trapz(V_OME12point5_3bar_14,p_OME12point5_3bar_14(:,iselect))*200; %Basically integration, units in J
 
 
 
 %Load the slow data file 
-Diesel_3bar_14_slow        = fullfile('Data','20261201_0000006_OME12.5_1500RPM_IMEP3_SOI14_sdaq.txt'); 
-dataIn_diesel_3bar_14_slow          = table2array(readtable(Diesel_3bar_14_slow));
-mflow_diesel_3bar_14               = dataIn_diesel_3bar_14_slow(:,1);
-m_diesel_3bar_14 = sum(mflow_diesel_3bar_14)*0.08/1000;
+OME12point5_3bar_14_slow        = fullfile('Data','20261201_0000006_OME12.5_1500RPM_IMEP3_SOI14_sdaq.txt'); 
+dataIn_OME12point5_3bar_14_slow          = table2array(readtable(OME12point5_3bar_14_slow));
+mflow_OME12point5_3bar_14               = dataIn_OME12point5_3bar_14_slow(:,1);
+m_OME12point5_3bar_14 = sum(mflow_OME12point5_3bar_14)*0.08/1000;
 
-eta_diesel_3bar_14 = efficiency(m_diesel_3bar_14, 42.5e6, W_diesel_3bar_14);
-
-
-
-%% PV diagram Diesel B7 (87,5%) - OME3 (12,5%) 3.0 bar 17 
+eta_OME12point5_3bar_14 = efficiency(m_OME12point5_3bar_14, 42.5e6, W_OME12point5_3bar_14);
 
 
-%load data for diesel 3.0 bar, 17
-Diesel_3bar_17        = fullfile('Data','20261201_0000007_OME12.5_1500RPM_IMEP3_SOI17_fdaq.txt'); 
-dataIn_diesel_3bar_17          = table2array(readtable(Diesel_3bar_17));
-[Nrows_diesel_3bar_17,Ncols_diesel_3bar_17]   = size(dataIn_diesel_3bar_17);                    % Determine size of array
-NdatapointsperCycle_diesel_3bar_17 = 720/0.2;                     % Nrows is a multitude of NdatapointsperCycle
-Ncycles_diesel_3bar_17         = Nrows_diesel_3bar_17/NdatapointsperCycle_diesel_3bar_17;       % This must be an integer. If not checkwhat is going on
-Ca_diesel_3bar_17              = reshape(dataIn_diesel_3bar_17(:,1),[],Ncycles_diesel_3bar_17); % Both p and Ca are now matrices of size (NCa,Ncycles)
-p_diesel_3bar_17               = reshape(dataIn_diesel_3bar_17(:,2),[],Ncycles_diesel_3bar_17)*bara; %Pascals
+
+%% PV diagram OME12point5 B7 (87,5%) - OME3 (12,5%) 3.0 bar 17 
+
+
+%load data for OME12point5 3.0 bar, 17
+OME12point5_3bar_17        = fullfile('Data','20261201_0000007_OME12.5_1500RPM_IMEP3_SOI17_fdaq.txt'); 
+dataIn_OME12point5_3bar_17          = table2array(readtable(OME12point5_3bar_17));
+[Nrows_OME12point5_3bar_17,Ncols_OME12point5_3bar_17]   = size(dataIn_OME12point5_3bar_17);                    % Determine size of array
+NdatapointsperCycle_OME12point5_3bar_17 = 720/0.2;                     % Nrows is a multitude of NdatapointsperCycle
+Ncycles_OME12point5_3bar_17         = Nrows_OME12point5_3bar_17/NdatapointsperCycle_OME12point5_3bar_17;       % This must be an integer. If not checkwhat is going on
+Ca_OME12point5_3bar_17              = reshape(dataIn_OME12point5_3bar_17(:,1),[],Ncycles_OME12point5_3bar_17); % Both p and Ca are now matrices of size (NCa,Ncycles)
+p_OME12point5_3bar_17               = reshape(dataIn_OME12point5_3bar_17(:,2),[],Ncycles_OME12point5_3bar_17)*bara; %Pascals
 
 %To plot PV diagram
-V_diesel_3bar_17 = CylinderVolume(Ca_diesel_3bar_17(:,iselect),Cyl);
+V_OME12point5_3bar_17 = CylinderVolume(Ca_OME12point5_3bar_17(:,iselect),Cyl);
 
-p_plot_3bar_17 = p_diesel_3bar_17(:,iselect)/bara;
+p_plot_3bar_17 = p_OME12point5_3bar_17(:,iselect)/bara;
 
-V_plot_3bar_17 = V_diesel_3bar_17/dm^3;
+V_plot_3bar_17 = V_OME12point5_3bar_17/dm^3;
 
 
 f5 = figure(5);
@@ -234,36 +234,36 @@ title({'pV-diagram'})
 
 
 %Work done 
-W_diesel_3bar_17 = trapz(V_diesel_3bar_17,p_diesel_3bar_17(:,iselect))*200; %Basically integration, in Joules units I think
+W_OME12point5_3bar_17 = trapz(V_OME12point5_3bar_17,p_OME12point5_3bar_17(:,iselect))*200; %Basically integration, in Joules units I think
 
 
 %Load the slow data file 
-Diesel_3bar_17_slow        = fullfile('Data','20261201_0000007_OME12.5_1500RPM_IMEP3_SOI17_sdaq.txt'); 
-dataIn_diesel_3bar_17_slow          = table2array(readtable(Diesel_3bar_17_slow));
-mflow_diesel_3bar_17               = dataIn_diesel_3bar_17_slow(:,1);
-m_diesel_3bar_17 = sum(mflow_diesel_3bar_17)*0.08/1000;
+OME12point5_3bar_17_slow        = fullfile('Data','20261201_0000007_OME12.5_1500RPM_IMEP3_SOI17_sdaq.txt'); 
+dataIn_OME12point5_3bar_17_slow          = table2array(readtable(OME12point5_3bar_17_slow));
+mflow_OME12point5_3bar_17               = dataIn_OME12point5_3bar_17_slow(:,1);
+m_OME12point5_3bar_17 = sum(mflow_OME12point5_3bar_17)*0.08/1000;
 
-eta_diesel_3bar_17 = efficiency(m_diesel_3bar_17, 42.5e6, W_diesel_3bar_17);
-
-
-%% PV diagram Diesel B7 (87,5%) - OME3 (12,5%) 1.5 bar 14 
+eta_OME12point5_3bar_17 = efficiency(m_OME12point5_3bar_17, 42.5e6, W_OME12point5_3bar_17);
 
 
-%load data for diesel 1.5 bar, 14
-Diesel_1point5bar_14        = fullfile('Data','20261201_0000001_OME12.5_1500RPM_IMEP1.5_SOI14_fdaq.txt'); 
-dataIn_diesel_1point5bar_14          = table2array(readtable(Diesel_1point5bar_14));
-[Nrows_diesel_1point5bar_14,Ncols_diesel_1point5bar_14]   = size(dataIn_diesel_1point5bar_14);                    % Determine size of array
-NdatapointsperCycle_diesel_1point5bar_14 = 720/0.2;                     % Nrows is a multitude of NdatapointsperCycle
-Ncycles_diesel_1point5bar_14         = Nrows_diesel_1point5bar_14/NdatapointsperCycle_diesel_1point5bar_14;       % This must be an integer. If not checkwhat is going on
-Ca_diesel_1point5bar_14              = reshape(dataIn_diesel_1point5bar_14(:,1),[],Ncycles_diesel_1point5bar_14); % Both p and Ca are now matrices of size (NCa,Ncycles)
-p_diesel_1point5bar_14               = reshape(dataIn_diesel_1point5bar_14(:,2),[],Ncycles_diesel_1point5bar_14)*bara;
+%% PV diagram OME12point5 B7 (87,5%) - OME3 (12,5%) 1.5 bar 14 
+
+
+%load data for OME12point5 1.5 bar, 14
+OME12point5_1point5bar_14        = fullfile('Data','20261201_0000001_OME12.5_1500RPM_IMEP1.5_SOI14_fdaq.txt'); 
+dataIn_OME12point5_1point5bar_14          = table2array(readtable(OME12point5_1point5bar_14));
+[Nrows_OME12point5_1point5bar_14,Ncols_OME12point5_1point5bar_14]   = size(dataIn_OME12point5_1point5bar_14);                    % Determine size of array
+NdatapointsperCycle_OME12point5_1point5bar_14 = 720/0.2;                     % Nrows is a multitude of NdatapointsperCycle
+Ncycles_OME12point5_1point5bar_14         = Nrows_OME12point5_1point5bar_14/NdatapointsperCycle_OME12point5_1point5bar_14;       % This must be an integer. If not checkwhat is going on
+Ca_OME12point5_1point5bar_14              = reshape(dataIn_OME12point5_1point5bar_14(:,1),[],Ncycles_OME12point5_1point5bar_14); % Both p and Ca are now matrices of size (NCa,Ncycles)
+p_OME12point5_1point5bar_14               = reshape(dataIn_OME12point5_1point5bar_14(:,2),[],Ncycles_OME12point5_1point5bar_14)*bara;
 
 %To plot PV diagram
-V_diesel_1point5bar_14 = CylinderVolume(Ca_diesel_1point5bar_14(:,iselect),Cyl);
+V_OME12point5_1point5bar_14 = CylinderVolume(Ca_OME12point5_1point5bar_14(:,iselect),Cyl);
 
-p_plot_1point5bar_14 = p_diesel_1point5bar_14(:,iselect)/bara;
+p_plot_1point5bar_14 = p_OME12point5_1point5bar_14(:,iselect)/bara;
 
-V_plot_1point5bar_14 = V_diesel_1point5bar_14/dm^3;
+V_plot_1point5bar_14 = V_OME12point5_1point5bar_14/dm^3;
 
 
 f7 = figure(7);
@@ -284,38 +284,38 @@ title({'pV-diagram'})
 
 
 %Work done 
-W_diesel_1point5bar_14 = trapz(V_diesel_1point5bar_14,p_diesel_1point5bar_14(:,iselect))*200; %Basically integration, in Joules units I think
+W_OME12point5_1point5bar_14 = trapz(V_OME12point5_1point5bar_14,p_OME12point5_1point5bar_14(:,iselect))*200; %Basically integration, in Joules units I think
 
 
 
 %Load the slow data file 
-Diesel_1point5bar_14_slow        = fullfile('Data','20261201_0000001_OME12.5_1500RPM_IMEP1.5_SOI14_sdaq.txt'); 
-dataIn_diesel_1point5bar_14_slow          = table2array(readtable(Diesel_1point5bar_14_slow));
-mflow_diesel_1point5bar_14               = dataIn_diesel_1point5bar_14_slow(:,1);
-m_diesel_1point5bar_14 = sum(mflow_diesel_1point5bar_14)*0.08/1000;
+OME12point5_1point5bar_14_slow        = fullfile('Data','20261201_0000001_OME12.5_1500RPM_IMEP1.5_SOI14_sdaq.txt'); 
+dataIn_OME12point5_1point5bar_14_slow          = table2array(readtable(OME12point5_1point5bar_14_slow));
+mflow_OME12point5_1point5bar_14               = dataIn_OME12point5_1point5bar_14_slow(:,1);
+m_OME12point5_1point5bar_14 = sum(mflow_OME12point5_1point5bar_14)*0.08/1000;
 
-eta_diesel_1point5bar_14 = efficiency(m_diesel_1point5bar_14, 42.5e6, W_diesel_1point5bar_14);
-
-
-
-%% PV diagram Diesel B7 (87,5%) - OME3 (12,5%) 1.5 bar 17 
+eta_OME12point5_1point5bar_14 = efficiency(m_OME12point5_1point5bar_14, 42.5e6, W_OME12point5_1point5bar_14);
 
 
-%load data for diesel 1.5 bar, 17
-Diesel_1point5bar_17        = fullfile('Data','20261201_0000003_OME12.5_1500RPM_IMEP1.5_SOI17_fdaq.txt'); 
-dataIn_diesel_1point5bar_17          = table2array(readtable(Diesel_1point5bar_17));
-[Nrows_diesel_1point5bar_17,Ncols_diesel_1point5bar_17]   = size(dataIn_diesel_1point5bar_17);                    % Determine size of array
-NdatapointsperCycle_diesel_1point5bar_17 = 720/0.2;                     % Nrows is a multitude of NdatapointsperCycle
-Ncycles_diesel_1point5bar_17         = Nrows_diesel_1point5bar_17/NdatapointsperCycle_diesel_1point5bar_17;       % This must be an integer. If not checkwhat is going on
-Ca_diesel_1point5bar_17              = reshape(dataIn_diesel_1point5bar_17(:,1),[],Ncycles_diesel_1point5bar_17); % Both p and Ca are now matrices of size (NCa,Ncycles)
-p_diesel_1point5bar_17               = reshape(dataIn_diesel_1point5bar_17(:,2),[],Ncycles_diesel_1point5bar_17)*bara;
+
+%% PV diagram OME12point5 B7 (87,5%) - OME3 (12,5%) 1.5 bar 17 
+
+
+%load data for OME12point5 1.5 bar, 17
+OME12point5_1point5bar_17        = fullfile('Data','20261201_0000003_OME12.5_1500RPM_IMEP1.5_SOI17_fdaq.txt'); 
+dataIn_OME12point5_1point5bar_17          = table2array(readtable(OME12point5_1point5bar_17));
+[Nrows_OME12point5_1point5bar_17,Ncols_OME12point5_1point5bar_17]   = size(dataIn_OME12point5_1point5bar_17);                    % Determine size of array
+NdatapointsperCycle_OME12point5_1point5bar_17 = 720/0.2;                     % Nrows is a multitude of NdatapointsperCycle
+Ncycles_OME12point5_1point5bar_17         = Nrows_OME12point5_1point5bar_17/NdatapointsperCycle_OME12point5_1point5bar_17;       % This must be an integer. If not checkwhat is going on
+Ca_OME12point5_1point5bar_17              = reshape(dataIn_OME12point5_1point5bar_17(:,1),[],Ncycles_OME12point5_1point5bar_17); % Both p and Ca are now matrices of size (NCa,Ncycles)
+p_OME12point5_1point5bar_17               = reshape(dataIn_OME12point5_1point5bar_17(:,2),[],Ncycles_OME12point5_1point5bar_17)*bara;
 
 %To plot PV diagram
-V_diesel_1point5bar_17 = CylinderVolume(Ca_diesel_1point5bar_17(:,iselect),Cyl);
+V_OME12point5_1point5bar_17 = CylinderVolume(Ca_OME12point5_1point5bar_17(:,iselect),Cyl);
 
-p_plot_1point5bar_17 = p_diesel_1point5bar_17(:,iselect)/bara;
+p_plot_1point5bar_17 = p_OME12point5_1point5bar_17(:,iselect)/bara;
 
-V_plot_1point5bar_17 = V_diesel_1point5bar_17/dm^3;
+V_plot_1point5bar_17 = V_OME12point5_1point5bar_17/dm^3;
 
 
 f8 = figure(8);
@@ -336,38 +336,38 @@ title({'pV-diagram'})
 
 
 %Work done 
-W_diesel_1point5bar_17 = trapz(V_diesel_1point5bar_17,p_diesel_1point5bar_17(:,iselect))*200; %Basically integration, in Joules units I think
+W_OME12point5_1point5bar_17 = trapz(V_OME12point5_1point5bar_17,p_OME12point5_1point5bar_17(:,iselect))*200; %Basically integration, in Joules units I think
 
 
 
 %Load the slow data file 
-Diesel_1point5bar_17_slow        = fullfile('Data','20261201_0000003_OME12.5_1500RPM_IMEP1.5_SOI17_sdaq.txt'); 
-dataIn_diesel_1point5bar_17_slow          = table2array(readtable(Diesel_1point5bar_17_slow));
-mflow_diesel_1point5bar_17               = dataIn_diesel_1point5bar_17_slow(:,1);
-m_diesel_1point5bar_17 = sum(mflow_diesel_1point5bar_17)*0.08/1000;
+OME12point5_1point5bar_17_slow        = fullfile('Data','20261201_0000003_OME12.5_1500RPM_IMEP1.5_SOI17_sdaq.txt'); 
+dataIn_OME12point5_1point5bar_17_slow          = table2array(readtable(OME12point5_1point5bar_17_slow));
+mflow_OME12point5_1point5bar_17               = dataIn_OME12point5_1point5bar_17_slow(:,1);
+m_OME12point5_1point5bar_17 = sum(mflow_OME12point5_1point5bar_17)*0.08/1000;
 
-eta_diesel_1point5bar_17 = efficiency(m_diesel_1point5bar_17, 42.5e6, W_diesel_1point5bar_17);
-
-
-
-%% PV diagram Diesel B7 (87,5%) - OME3 (12,5%) 1.5 bar 19
+eta_OME12point5_1point5bar_17 = efficiency(m_OME12point5_1point5bar_17, 42.5e6, W_OME12point5_1point5bar_17);
 
 
-%load data for diesel 1.5 bar, 19
-Diesel_1point5bar_19        = fullfile('Data','20261201_0000004_OME12.5_1500RPM_IMEP1.5_SOI19_fdaq.txt'); 
-dataIn_diesel_1point5bar_19          = table2array(readtable(Diesel_1point5bar_19));
-[Nrows_diesel_1point5bar_19,Ncols_diesel_1point5bar_19]   = size(dataIn_diesel_1point5bar_19);                    % Determine size of array
-NdatapointsperCycle_diesel_1point5bar_19 = 720/0.2;                     % Nrows is a multitude of NdatapointsperCycle
-Ncycles_diesel_1point5bar_19         = Nrows_diesel_1point5bar_19/NdatapointsperCycle_diesel_1point5bar_19;       % This must be an integer. If not checkwhat is going on
-Ca_diesel_1point5bar_19              = reshape(dataIn_diesel_1point5bar_19(:,1),[],Ncycles_diesel_1point5bar_19); % Both p and Ca are now matrices of size (NCa,Ncycles)
-p_diesel_1point5bar_19               = reshape(dataIn_diesel_1point5bar_19(:,2),[],Ncycles_diesel_1point5bar_19)*bara;
+
+%% PV diagram OME12point5 B7 (87,5%) - OME3 (12,5%) 1.5 bar 19
+
+
+%load data for OME12point5 1.5 bar, 19
+OME12point5_1point5bar_19        = fullfile('Data','20261201_0000004_OME12.5_1500RPM_IMEP1.5_SOI19_fdaq.txt'); 
+dataIn_OME12point5_1point5bar_19          = table2array(readtable(OME12point5_1point5bar_19));
+[Nrows_OME12point5_1point5bar_19,Ncols_OME12point5_1point5bar_19]   = size(dataIn_OME12point5_1point5bar_19);                    % Determine size of array
+NdatapointsperCycle_OME12point5_1point5bar_19 = 720/0.2;                     % Nrows is a multitude of NdatapointsperCycle
+Ncycles_OME12point5_1point5bar_19         = Nrows_OME12point5_1point5bar_19/NdatapointsperCycle_OME12point5_1point5bar_19;       % This must be an integer. If not checkwhat is going on
+Ca_OME12point5_1point5bar_19              = reshape(dataIn_OME12point5_1point5bar_19(:,1),[],Ncycles_OME12point5_1point5bar_19); % Both p and Ca are now matrices of size (NCa,Ncycles)
+p_OME12point5_1point5bar_19               = reshape(dataIn_OME12point5_1point5bar_19(:,2),[],Ncycles_OME12point5_1point5bar_19)*bara;
 
 %To plot PV diagram
-V_diesel_1point5bar_19 = CylinderVolume(Ca_diesel_1point5bar_19(:,iselect),Cyl);
+V_OME12point5_1point5bar_19 = CylinderVolume(Ca_OME12point5_1point5bar_19(:,iselect),Cyl);
 
-p_plot_1point5bar_19 = p_diesel_1point5bar_19(:,iselect)/bara;
+p_plot_1point5bar_19 = p_OME12point5_1point5bar_19(:,iselect)/bara;
 
-V_plot_1point5bar_19 = V_diesel_1point5bar_19/dm^3;
+V_plot_1point5bar_19 = V_OME12point5_1point5bar_19/dm^3;
 
 f9 = figure(9);
 set(f9,'Position',[ 200 400 600 800]);              % Just a size I like. Your choice
@@ -387,38 +387,38 @@ title({'pV-diagram'})
 
 
 %Work done 
-W_diesel_1point5bar_19 = trapz(V_diesel_1point5bar_19,p_diesel_1point5bar_19(:,iselect))*200; %Basically integration, in Joules units I think
+W_OME12point5_1point5bar_19 = trapz(V_OME12point5_1point5bar_19,p_OME12point5_1point5bar_19(:,iselect))*200; %Basically integration, in Joules units I think
 
 
 
 %Load the slow data file 
-Diesel_1point5bar_19_slow        = fullfile('Data','20261201_0000004_OME12.5_1500RPM_IMEP1.5_SOI19_sdaq.txt'); 
-dataIn_diesel_1point5bar_19_slow          = table2array(readtable(Diesel_1point5bar_19_slow));
-mflow_diesel_1point5bar_19               = dataIn_diesel_1point5bar_19_slow(:,1);
-m_diesel_1point5bar_19 = (sum(mflow_diesel_1point5bar_19))*0.08/1000;
+OME12point5_1point5bar_19_slow        = fullfile('Data','20261201_0000004_OME12.5_1500RPM_IMEP1.5_SOI19_sdaq.txt'); 
+dataIn_OME12point5_1point5bar_19_slow          = table2array(readtable(OME12point5_1point5bar_19_slow));
+mflow_OME12point5_1point5bar_19               = dataIn_OME12point5_1point5bar_19_slow(:,1);
+m_OME12point5_1point5bar_19 = (sum(mflow_OME12point5_1point5bar_19))*0.08/1000;
 
-eta_diesel_1point5bar_19 = efficiency(m_diesel_1point5bar_19, 42.5e6, W_diesel_1point5bar_19);
-
-
+eta_OME12point5_1point5bar_19 = efficiency(m_OME12point5_1point5bar_19, 42.5e6, W_OME12point5_1point5bar_19);
 
 
-%% PV diagram Diesel B7 (87,5%) - OME3 (12,5%) 1.5 bar 21 
 
-%load data for diesel 1.5 bar, 21
-Diesel_1point5bar_21        = fullfile('Data','20261201_0000005_OME12.5_1500RPM_IMEP1.5_SOI21_fdaq.txt'); 
-dataIn_diesel_1point5bar_21          = table2array(readtable(Diesel_1point5bar_21));
-[Nrows_diesel_1point5bar_21,Ncols_diesel_1point5bar_21]   = size(dataIn_diesel_1point5bar_21);                    % Determine size of array
-NdatapointsperCycle_diesel_1point5bar_21 = 720/0.2;                     % Nrows is a multitude of NdatapointsperCycle
-Ncycles_diesel_1point5bar_21         = Nrows_diesel_1point5bar_21/NdatapointsperCycle_diesel_1point5bar_21;       % This must be an integer. If not checkwhat is going on
-Ca_diesel_1point5bar_21              = reshape(dataIn_diesel_1point5bar_21(:,1),[],Ncycles_diesel_1point5bar_21); % Both p and Ca are now matrices of size (NCa,Ncycles)
-p_diesel_1point5bar_21               = reshape(dataIn_diesel_1point5bar_21(:,2),[],Ncycles_diesel_1point5bar_21)*bara;
+
+%% PV diagram OME12point5 B7 (87,5%) - OME3 (12,5%) 1.5 bar 21 
+
+%load data for OME12point5 1.5 bar, 21
+OME12point5_1point5bar_21        = fullfile('Data','20261201_0000005_OME12.5_1500RPM_IMEP1.5_SOI21_fdaq.txt'); 
+dataIn_OME12point5_1point5bar_21          = table2array(readtable(OME12point5_1point5bar_21));
+[Nrows_OME12point5_1point5bar_21,Ncols_OME12point5_1point5bar_21]   = size(dataIn_OME12point5_1point5bar_21);                    % Determine size of array
+NdatapointsperCycle_OME12point5_1point5bar_21 = 720/0.2;                     % Nrows is a multitude of NdatapointsperCycle
+Ncycles_OME12point5_1point5bar_21         = Nrows_OME12point5_1point5bar_21/NdatapointsperCycle_OME12point5_1point5bar_21;       % This must be an integer. If not checkwhat is going on
+Ca_OME12point5_1point5bar_21              = reshape(dataIn_OME12point5_1point5bar_21(:,1),[],Ncycles_OME12point5_1point5bar_21); % Both p and Ca are now matrices of size (NCa,Ncycles)
+p_OME12point5_1point5bar_21               = reshape(dataIn_OME12point5_1point5bar_21(:,2),[],Ncycles_OME12point5_1point5bar_21)*bara;
 
 %To plot PV diagram
-V_diesel_1point5bar_21 = CylinderVolume(Ca_diesel_1point5bar_19(:,iselect),Cyl);
+V_OME12point5_1point5bar_21 = CylinderVolume(Ca_OME12point5_1point5bar_19(:,iselect),Cyl);
 
-p_plot_1point5bar_21 = p_diesel_1point5bar_21(:,iselect)/bara;
+p_plot_1point5bar_21 = p_OME12point5_1point5bar_21(:,iselect)/bara;
 
-V_plot_1point5bar_21 = V_diesel_1point5bar_21/dm^3;
+V_plot_1point5bar_21 = V_OME12point5_1point5bar_21/dm^3;
 
 
 f10 = figure(10);
@@ -439,39 +439,39 @@ title({'pV-diagram'})
 
 
 %Work done 
-W_diesel_1point5bar_21 = trapz(V_diesel_1point5bar_21,p_diesel_1point5bar_21(:,iselect))*200; %Basically integration, in Joules units I think
+W_OME12point5_1point5bar_21 = trapz(V_OME12point5_1point5bar_21,p_OME12point5_1point5bar_21(:,iselect))*200; %Basically integration, in Joules units I think
 
 
 
 %Load the slow data file 
-Diesel_1point5bar_21_slow        = fullfile('Data','20261201_0000005_OME12.5_1500RPM_IMEP1.5_SOI21_sdaq.txt'); 
-dataIn_diesel_1point5bar_21_slow          = table2array(readtable(Diesel_1point5bar_21_slow));
-mflow_diesel_1point5bar_21               = dataIn_diesel_1point5bar_21_slow(:,1);
-m_diesel_1point5bar_21 = (sum(mflow_diesel_1point5bar_21))*0.08/1000; %divide by 1000 for kg per second, %times 0.08 for total time. 
+OME12point5_1point5bar_21_slow        = fullfile('Data','20261201_0000005_OME12.5_1500RPM_IMEP1.5_SOI21_sdaq.txt'); 
+dataIn_OME12point5_1point5bar_21_slow          = table2array(readtable(OME12point5_1point5bar_21_slow));
+mflow_OME12point5_1point5bar_21               = dataIn_OME12point5_1point5bar_21_slow(:,1);
+m_OME12point5_1point5bar_21 = (sum(mflow_OME12point5_1point5bar_21))*0.08/1000; %divide by 1000 for kg per second, %times 0.08 for total time. 
 
-eta_diesel_1point5bar_21 = efficiency(m_diesel_1point5bar_21, 42.5e6, W_diesel_1point5bar_21);
+eta_OME12point5_1point5bar_21 = efficiency(m_OME12point5_1point5bar_21, 42.5e6, W_OME12point5_1point5bar_21);
 
 
 
 %% Work done and efficiency outputs: 
 
 fprintf("Work done: \n");
-fprintf("4.5 bar, 14 CA: " + W_diesel_4point5bar_14 + "\n");
-fprintf("3.0 bar, 14 CA: " + W_diesel_3bar_14 + "\n");
-fprintf("3.0 bar, 17 CA: " + W_diesel_3bar_17 + "\n");
-fprintf("1.5 bar, 14 CA: " + W_diesel_1point5bar_14 + "\n");
-fprintf("1.5 bar, 17 CA: " + W_diesel_1point5bar_17 + "\n");
-fprintf("1.5 bar, 19 CA: " + W_diesel_1point5bar_19 + "\n");
-fprintf("1.5 bar, 21 CA: " + W_diesel_1point5bar_21 + "\n");
+fprintf("4.5 bar, 14 CA: " + W_OME12point5_4point5bar_14 + "\n");
+fprintf("3.0 bar, 14 CA: " + W_OME12point5_3bar_14 + "\n");
+fprintf("3.0 bar, 17 CA: " + W_OME12point5_3bar_17 + "\n");
+fprintf("1.5 bar, 14 CA: " + W_OME12point5_1point5bar_14 + "\n");
+fprintf("1.5 bar, 17 CA: " + W_OME12point5_1point5bar_17 + "\n");
+fprintf("1.5 bar, 19 CA: " + W_OME12point5_1point5bar_19 + "\n");
+fprintf("1.5 bar, 21 CA: " + W_OME12point5_1point5bar_21 + "\n");
 
 fprintf("Efficiencies: \n");
-fprintf("4.5 bar, 14 CA: " + eta_diesel_4point5bar_14 + "\n");
-fprintf("3.0 bar, 14 CA: " + eta_diesel_3bar_14 + "\n");
-fprintf("3.0 bar, 17 CA: " + eta_diesel_3bar_17 + "\n");
-fprintf("1.5 bar, 14 CA: " + eta_diesel_1point5bar_14 + "\n");
-fprintf("1.5 bar, 17 CA: " + eta_diesel_1point5bar_17 + "\n");
-fprintf("1.5 bar, 19 CA: " + eta_diesel_1point5bar_19 + "\n");
-fprintf("1.5 bar, 21 CA: " + eta_diesel_1point5bar_21 + "\n");
+fprintf("4.5 bar, 14 CA: " + eta_OME12point5_4point5bar_14 + "\n");
+fprintf("3.0 bar, 14 CA: " + eta_OME12point5_3bar_14 + "\n");
+fprintf("3.0 bar, 17 CA: " + eta_OME12point5_3bar_17 + "\n");
+fprintf("1.5 bar, 14 CA: " + eta_OME12point5_1point5bar_14 + "\n");
+fprintf("1.5 bar, 17 CA: " + eta_OME12point5_1point5bar_17 + "\n");
+fprintf("1.5 bar, 19 CA: " + eta_OME12point5_1point5bar_19 + "\n");
+fprintf("1.5 bar, 21 CA: " + eta_OME12point5_1point5bar_21 + "\n");
 
 
 
@@ -481,7 +481,7 @@ fprintf("1.5 bar, 21 CA: " + eta_diesel_1point5bar_21 + "\n");
 %4.5 bar, 14
 
 figure;
-plot(Ca_diesel_4point5bar_14(:,iselect),p_diesel_4point5bar_14(:,iselect)/bara);
+plot(Ca_OME12point5_4point5bar_14(:,iselect),p_OME12point5_4point5bar_14(:,iselect)/bara);
 xlabel('Crank angle [deg]'); ylabel('Pressure [bar]');
 grid on; title('Crankshaft angle 4.5 bar 14');
 
@@ -489,21 +489,21 @@ grid on; title('Crankshaft angle 4.5 bar 14');
 %3.0 bar, 14
 
 figure;
-plot(Ca_diesel_3bar_14(:,iselect),p_diesel_3bar_14(:,iselect)/bara);
+plot(Ca_OME12point5_3bar_14(:,iselect),p_OME12point5_3bar_14(:,iselect)/bara);
 xlabel('Crank angle [deg]'); ylabel('Pressure [bar]');
 grid on; title('Crankshaft angle 3 bar 14');
 
 %3.0 bar, 16
 
 figure;
-plot(Ca_diesel_3bar_17(:,iselect),p_diesel_3bar_17(:,iselect)/bara);
+plot(Ca_OME12point5_3bar_17(:,iselect),p_OME12point5_3bar_17(:,iselect)/bara);
 xlabel('Crank angle [deg]'); ylabel('Pressure [bar]');
 grid on; title('Crankshaft angle 3 bar 17');
 
 %1.5 bar, 14
 
 figure;
-plot(Ca_diesel_1point5bar_14(:,iselect),p_diesel_1point5bar_14(:,iselect)/bara);
+plot(Ca_OME12point5_1point5bar_14(:,iselect),p_OME12point5_1point5bar_14(:,iselect)/bara);
 xlabel('Crank angle [deg]'); ylabel('Pressure [bar]');
 grid on; title('Crankshaft angle 1.5 bar 14');
 
@@ -511,34 +511,34 @@ grid on; title('Crankshaft angle 1.5 bar 14');
 %1.5 bar, 17
 
 figure;
-plot(Ca_diesel_1point5bar_17(:,iselect),p_diesel_1point5bar_17(:,iselect)/bara);
+plot(Ca_OME12point5_1point5bar_17(:,iselect),p_OME12point5_1point5bar_17(:,iselect)/bara);
 xlabel('Crank angle [deg]'); ylabel('Pressure [bar]');
 grid on; title('Crankshaft angle 1.5 bar 17');
 
 %1.5 bar, 19
 
 figure;
-plot(Ca_diesel_1point5bar_19(:,iselect),p_diesel_1point5bar_19(:,iselect)/bara);
+plot(Ca_OME12point5_1point5bar_19(:,iselect),p_OME12point5_1point5bar_19(:,iselect)/bara);
 xlabel('Crank angle [deg]'); ylabel('Pressure [bar]');
 grid on; title('Crankshaft angle 1.5 bar 19');
 
 %1.5 bar, 21
 
 figure;
-plot(Ca_diesel_1point5bar_21(:,iselect),p_diesel_1point5bar_21(:,iselect)/bara);
+plot(Ca_OME12point5_1point5bar_21(:,iselect),p_OME12point5_1point5bar_21(:,iselect)/bara);
 xlabel('Crank angle [deg]'); ylabel('Pressure [bar]');
 grid on; title('Crankshaft angle 1.5 bar 21');
 
 %% Gas analyser readings
 % Enter the average readings from the analyser during stable engine operation.
 
-% 1 = Diesel 4.5 bar, 14 SOI
-% 2 = Diesel 3.0 bar, 14 SOI
-% 3 = Diesel 3.0 bar, 17 SOI
-% 4 = Diesel 1.5 bar, 14 SOI
-% 5 = Diesel 1.5 bar, 17 SOI
-% 6 = Diesel 1.5 bar, 19 SOI
-% 7 = Diesel 1.5 bar, 21 SOI
+% 1 = OME12point5 4.5 bar, 14 SOI
+% 2 = OME12point5 3.0 bar, 14 SOI
+% 3 = OME12point5 3.0 bar, 17 SOI
+% 4 = OME12point5 1.5 bar, 14 SOI
+% 5 = OME12point5 1.5 bar, 17 SOI
+% 6 = OME12point5 1.5 bar, 19 SOI
+% 7 = OME12point5 1.5 bar, 21 SOI
 
 lambda_measured = [3.052; 4.594; 4.594; 7.563; 8.236; 7.786; 7.75];           % Measured excess-air ratio [-]
 CO2_measured_vol_pct = [4.57; 3.03; 3.04; 1.83; 1.69; 1.78; 1.79];              % Measured CO concentration [vol-%]
@@ -550,13 +550,13 @@ NOx_measured_ppm = [429; 251; 360; 104; 146; 194; 224];                         
 %% THEORETICAL EMISSION CALCULATIONS
 
 mflow_all = {
-    mflow_diesel_4point5bar_14
-    mflow_diesel_3bar_14
-    mflow_diesel_3bar_17
-    mflow_diesel_1point5bar_14
-    mflow_diesel_1point5bar_17
-    mflow_diesel_1point5bar_19
-    mflow_diesel_1point5bar_21
+    mflow_OME12point5_4point5bar_14
+    mflow_OME12point5_3bar_14
+    mflow_OME12point5_3bar_17
+    mflow_OME12point5_1point5bar_14
+    mflow_OME12point5_1point5bar_17
+    mflow_OME12point5_1point5bar_19
+    mflow_OME12point5_1point5bar_21
 };
 
 % Assumption: blend proportions are mass fractions
@@ -642,6 +642,46 @@ end
 
 % Theoretical CO is assumed to be zero for complete combustion
 CO_theoretical_vol_pct = zeros(7,1);
+
+
+ %% BSCO2 and BSNOx
+
+X_NOx = 1 - CO2_measured_vol_pct - O2_measured_vol_pct;
+
+M_exhaust=CO2_measured_vol_pct*44.01 + O2_measured_vol_pct*32.00 + X_NOx*28.01; %Based on NO2 
+
+w_CO2 = 44.01*CO2_measured_vol_pct/M_exhaust;
+
+w_CO2 = w_CO2(:,1)
+
+% Convert CO2 mass fraction and fuel flow to CO2 mass flow
+m_CO2 = w_CO2 .* mdot_exhaust_g_s
+
+% CO2 mass emitted during 200 cycles (g)
+m_CO2 = m_CO2 * 0.08 * 200
+
+
+
+W=[ W_OME12point5_4point5bar_14;
+    W_OME12point5_3bar_14;
+    W_OME12point5_3bar_17;
+    W_OME12point5_1point5bar_14;
+    W_OME12point5_1point5bar_17;
+    W_OME12point5_1point5bar_19;
+    W_OME12point5_1point5bar_21];  %Work done is for 200 cycles. 
+
+m_NOx=mdot_NOx_mg_s*0.08*200/1000 %total mass of NOx used (g) (200 cycles). 
+
+BSNOx = m_NOx/W;
+
+BSNOx = BSNOx(:,1)
+
+
+BSCO2 = m_CO2/W; 
+
+BSCO2 = BSCO2(:,1)
+
+
 
 %% Emission overview table
 
