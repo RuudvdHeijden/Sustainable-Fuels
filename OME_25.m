@@ -742,7 +742,7 @@ x_OME3_vol = 0.25;
 
 % Densities at the same reference temperature [kg/m^3] of 15 degrees celsius during mixing. 
 rho_B7 = 835;
-rho_OME3 = 1057;
+rho_OME3 = 1035;
 
 % Convert volume fractions to mass fractions
 x_B7_mass = x_B7_vol * rho_B7 / ...

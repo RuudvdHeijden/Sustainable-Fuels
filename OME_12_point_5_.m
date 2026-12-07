@@ -559,9 +559,20 @@ mflow_all = {
     mflow_OME12point5_1point5bar_21
 };
 
-% Assumption: blend proportions are mass fractions
-x_B7_mass = 0.875;
-x_OME3_mass = 0.125;
+% Blend proportions by volume
+x_B7_vol = 0.75;
+x_OME3_vol = 0.25;
+
+% Densities at the same reference temperature [kg/m^3] of 15 degrees celsius during mixing. 
+rho_B7 = 835;
+rho_OME3 = 1035;
+
+% Convert volume fractions to mass fractions
+x_B7_mass = x_B7_vol * rho_B7 / ...
+    (x_B7_vol * rho_B7 + x_OME3_vol * rho_OME3);
+
+x_OME3_mass = x_OME3_vol * rho_OME3 / ...
+    (x_B7_vol * rho_B7 + x_OME3_vol * rho_OME3);
 
 u_NOx_B7 = 0.001586;
 u_NOx_OME = 0.001596;
