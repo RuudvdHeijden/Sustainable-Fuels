@@ -560,8 +560,8 @@ mflow_all = {
 };
 
 % Blend proportions by volume
-x_B7_vol = 0.75;
-x_OME3_vol = 0.25;
+x_B7_vol = 0.875;
+x_OME3_vol = 0.125;
 
 % Densities at the same reference temperature [kg/m^3] of 15 degrees celsius during mixing. 
 rho_B7 = 835;
