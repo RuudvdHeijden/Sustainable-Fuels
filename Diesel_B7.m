@@ -2,7 +2,7 @@
 % Toerental: 1500 RPM
 % SOA van 4.2º voor TDC
 % Resolutie van 0.2º CA
-% Data voor 69 cycles (maximale van de Smetec, de OGO gensets kunnen in principe “onbeperkt” aan)
+% Data voor 69 cycles (maximale van de Smetec, de OGO gensets kunnen in principe "onbeperkt" aan)
 % 
 %% init
 clear all; clc;close all;
@@ -131,7 +131,7 @@ title({'pV-diagram'})
 
 %Work done 
 
-W_diesel_4point5bar_14 = trapz(V_diesel_4point5bar_14,p_diesel_4point5bar_14(:,iselect))*200;  %trapz function is integrating area under graph, *100 for joules and *2 for 720 degrees, *200 for 200 cycles
+W_diesel_4point5bar_14 = mean(trapz(V_diesel_4point5bar_14,p_diesel_4point5bar_14(:,iselect)));  %trapz function is integrating area under graph, *100 for joules and *2 for 720 degrees, *200 for 200 cycles
 
 
 
@@ -142,7 +142,7 @@ W_diesel_4point5bar_14 = trapz(V_diesel_4point5bar_14,p_diesel_4point5bar_14(:,i
 Diesel_4point5bar_14_slow        = fullfile('Data','20261124_0000017_group41_diesel_4.5_14_sdaq.txt'); 
 dataIn_diesel_4point5bar_14_slow          = table2array(readtable(Diesel_4point5bar_14_slow));
 mflow_diesel_4point5bar_14               = dataIn_diesel_4point5bar_14_slow(:,1);
-m_diesel_4point5bar_14 = sum(mflow_diesel_4point5bar_14)*0.08/1000;
+m_diesel_4point5bar_14 = mean(mflow_diesel_4point5bar_14)/1000*120/1500;
 
 eta_diesel_4point5bar_14 = efficiency(m_diesel_4point5bar_14, 42.5e6, W_diesel_4point5bar_14);
 
@@ -185,7 +185,7 @@ set(gca,'XTick',[0.02 0.05 0.1 0.2 0.5 0.8],...
 title({'pV-diagram'})
 
 %Work done 
-W_diesel_3bar_14 = trapz(V_diesel_3bar_14,p_diesel_3bar_14(:,iselect))*200; %Basically integration, units in J
+W_diesel_3bar_14 = mean(trapz(V_diesel_3bar_14,p_diesel_3bar_14(:,iselect))); %Basically integration, units in J
 
 
 
@@ -193,7 +193,7 @@ W_diesel_3bar_14 = trapz(V_diesel_3bar_14,p_diesel_3bar_14(:,iselect))*200; %Bas
 Diesel_3bar_14_slow        = fullfile('Data','20261124_0000018_group41_diesel_3.0_14_sdaq.txt'); 
 dataIn_diesel_3bar_14_slow          = table2array(readtable(Diesel_3bar_14_slow));
 mflow_diesel_3bar_14               = dataIn_diesel_3bar_14_slow(:,1);
-m_diesel_3bar_14 = sum(mflow_diesel_3bar_14)*0.08/1000;
+m_diesel_3bar_14 = mean(mflow_diesel_3bar_14)/1000*120/1500;
 
 eta_diesel_3bar_14 = efficiency(m_diesel_3bar_14, 42.5e6, W_diesel_3bar_14);
 
@@ -237,14 +237,14 @@ title({'pV-diagram'})
 
 
 %Work done 
-W_diesel_3bar_16 = trapz(V_diesel_3bar_16,p_diesel_3bar_16(:,iselect))*200; %Basically integration, in Joules units I think
+W_diesel_3bar_16 = mean(trapz(V_diesel_3bar_16,p_diesel_3bar_16(:,iselect))); %Basically integration, in Joules units I think
 
 
 %Load the slow data file 
 Diesel_3bar_16_slow        = fullfile('Data','20261124_0000019_group41_diesel_3.0_16_sdaq.txt'); 
 dataIn_diesel_3bar_16_slow          = table2array(readtable(Diesel_3bar_16_slow));
 mflow_diesel_3bar_16               = dataIn_diesel_3bar_16_slow(:,1);
-m_diesel_3bar_16 = sum(mflow_diesel_3bar_16)*0.08/1000;
+m_diesel_3bar_16 = mean(mflow_diesel_3bar_16)/1000*120/1500;
 
 eta_diesel_3bar_16 = efficiency(m_diesel_3bar_16, 42.5e6, W_diesel_3bar_16);
 
@@ -289,7 +289,7 @@ title({'pV-diagram'})
 
 
 %Work done 
-W_diesel_3bar_18 = trapz(V_diesel_3bar_18,p_diesel_3bar_18(:,iselect))*200; %Basically integration, in Joules units I think
+W_diesel_3bar_18 = mean(trapz(V_diesel_3bar_18,p_diesel_3bar_18(:,iselect))); %Basically integration, in Joules units I think
 
 
 
@@ -297,7 +297,7 @@ W_diesel_3bar_18 = trapz(V_diesel_3bar_18,p_diesel_3bar_18(:,iselect))*200; %Bas
 Diesel_3bar_18_slow        = fullfile('Data','20261124_0000020_group41_diesel_3.0_18_sdaq.txt'); 
 dataIn_diesel_3bar_18_slow          = table2array(readtable(Diesel_3bar_18_slow));
 mflow_diesel_3bar_18               = dataIn_diesel_3bar_18_slow(:,1);
-m_diesel_3bar_18 = sum(mflow_diesel_3bar_18)*0.08/1000;
+m_diesel_3bar_18 = mean(mflow_diesel_3bar_18)/1000*120/1500;
 
 eta_diesel_3bar_18 = efficiency(m_diesel_3bar_18, 42.5e6, W_diesel_3bar_18);
 
@@ -341,7 +341,7 @@ title({'pV-diagram'})
 
 
 %Work done 
-W_diesel_1point5bar_14 = trapz(V_diesel_1point5bar_14,p_diesel_1point5bar_14(:,iselect))*200; %Basically integration, in Joules units I think
+W_diesel_1point5bar_14 = mean(trapz(V_diesel_1point5bar_14,p_diesel_1point5bar_14(:,iselect))); %Basically integration, in Joules units I think
 
 
 
@@ -349,7 +349,7 @@ W_diesel_1point5bar_14 = trapz(V_diesel_1point5bar_14,p_diesel_1point5bar_14(:,i
 Diesel_1point5bar_14_slow        = fullfile('Data','20261124_0000021_group41_diesel_1.5_14_sdaq.txt'); 
 dataIn_diesel_1point5bar_14_slow          = table2array(readtable(Diesel_1point5bar_14_slow));
 mflow_diesel_1point5bar_14               = dataIn_diesel_1point5bar_14_slow(:,1);
-m_diesel_1point5bar_14 = sum(mflow_diesel_1point5bar_14)*0.08/1000;
+m_diesel_1point5bar_14 = mean(mflow_diesel_1point5bar_14)/1000*120/1500;
 
 eta_diesel_1point5bar_14 = efficiency(m_diesel_1point5bar_14, 42.5e6, W_diesel_1point5bar_14);
 
@@ -393,7 +393,7 @@ title({'pV-diagram'})
 
 
 %Work done 
-W_diesel_1point5bar_17 = trapz(V_diesel_1point5bar_17,p_diesel_1point5bar_17(:,iselect))*200; %Basically integration, in Joules units I think
+W_diesel_1point5bar_17 = mean(trapz(V_diesel_1point5bar_17,p_diesel_1point5bar_17(:,iselect))); %Basically integration, in Joules units I think
 
 
 
@@ -401,7 +401,7 @@ W_diesel_1point5bar_17 = trapz(V_diesel_1point5bar_17,p_diesel_1point5bar_17(:,i
 Diesel_1point5bar_17_slow        = fullfile('Data','20261124_0000022_group41_diesel_1.5_17_sdaq.txt'); 
 dataIn_diesel_1point5bar_17_slow          = table2array(readtable(Diesel_1point5bar_17_slow));
 mflow_diesel_1point5bar_17               = dataIn_diesel_1point5bar_17_slow(:,1);
-m_diesel_1point5bar_17 = sum(mflow_diesel_1point5bar_17)*0.08/1000;
+m_diesel_1point5bar_17 = mean(mflow_diesel_1point5bar_17)/1000*120/1500;
 
 eta_diesel_1point5bar_17 = efficiency(m_diesel_1point5bar_17, 42.5e6, W_diesel_1point5bar_17);
 
@@ -444,7 +444,7 @@ title({'pV-diagram'})
 
 
 %Work done 
-W_diesel_1point5bar_19 = trapz(V_diesel_1point5bar_19,p_diesel_1point5bar_19(:,iselect))*200; %Basically integration, in Joules units I think
+W_diesel_1point5bar_19 = mean(trapz(V_diesel_1point5bar_19,p_diesel_1point5bar_19(:,iselect))); %Basically integration, in Joules units I think
 
 
 
@@ -452,7 +452,7 @@ W_diesel_1point5bar_19 = trapz(V_diesel_1point5bar_19,p_diesel_1point5bar_19(:,i
 Diesel_1point5bar_19_slow        = fullfile('Data','20261124_0000023_group41_diesel_1.5_19_sdaq.txt'); 
 dataIn_diesel_1point5bar_19_slow          = table2array(readtable(Diesel_1point5bar_19_slow));
 mflow_diesel_1point5bar_19               = dataIn_diesel_1point5bar_19_slow(:,1);
-m_diesel_1point5bar_19 = (sum(mflow_diesel_1point5bar_19))*0.08/1000;
+m_diesel_1point5bar_19 = mean(mflow_diesel_1point5bar_19)/1000*120/1500;
 
 eta_diesel_1point5bar_19 = efficiency(m_diesel_1point5bar_19, 42.5e6, W_diesel_1point5bar_19);
 
@@ -471,7 +471,7 @@ Ca_diesel_1point5bar_21              = reshape(dataIn_diesel_1point5bar_21(:,1),
 p_diesel_1point5bar_21               = reshape(dataIn_diesel_1point5bar_21(:,2),[],Ncycles_diesel_1point5bar_21)*bara;
 
 %To plot PV diagram
-V_diesel_1point5bar_21 = CylinderVolume(Ca_diesel_1point5bar_19(:,iselect),Cyl);
+V_diesel_1point5bar_21 = CylinderVolume(Ca_diesel_1point5bar_21(:,iselect),Cyl);
 
 p_plot_1point5bar_21 = p_diesel_1point5bar_21(:,iselect)/bara;
 
@@ -496,7 +496,7 @@ title({'pV-diagram'})
 
 
 %Work done 
-W_diesel_1point5bar_21 = trapz(V_diesel_1point5bar_21,p_diesel_1point5bar_21(:,iselect))*200; %Basically integration, in Joules units I think
+W_diesel_1point5bar_21 = mean(trapz(V_diesel_1point5bar_21,p_diesel_1point5bar_21(:,iselect))); %Basically integration, in Joules units I think
 
 
 
@@ -504,7 +504,7 @@ W_diesel_1point5bar_21 = trapz(V_diesel_1point5bar_21,p_diesel_1point5bar_21(:,i
 Diesel_1point5bar_21_slow        = fullfile('Data','20261124_0000024_group41_diesel_1.5_21_sdaq.txt'); 
 dataIn_diesel_1point5bar_21_slow          = table2array(readtable(Diesel_1point5bar_21_slow));
 mflow_diesel_1point5bar_21               = dataIn_diesel_1point5bar_21_slow(:,1);
-m_diesel_1point5bar_21 = (sum(mflow_diesel_1point5bar_21))*0.08/1000; %divide by 1000 for kg per second, %times 0.08 for total time. 
+m_diesel_1point5bar_21 = mean(mflow_diesel_1point5bar_21)/1000*120/1500;
 
 eta_diesel_1point5bar_21 = efficiency(m_diesel_1point5bar_21, 42.5e6, W_diesel_1point5bar_21);
 
@@ -640,15 +640,15 @@ mdot_exhaust_kg_s = NaN(8,1);
 mdot_NOx_g_s = NaN(8,1);
 
 % Fuel composition of B7 diesel
-wC = 0.858;
+wC = 0.858;  %mass fractions
 wH = 0.136;
 wO = 0.006;
 
-M_C = 12.011;
+M_C = 12.011;  %molar masses
 M_H = 1.008;
 M_O = 15.999;
 
-nC = wC * 1000 / M_C;
+nC = wC * 1000 / M_C;   %mole fractions 
 nH = wH * 1000 / M_H;
 nO = wO * 1000 / M_O;
 
@@ -719,17 +719,19 @@ mdot_NOx_mg_s = mdot_NOx_mg_s(:);
 
  %% BSCO2 and BSNOx
 
-X_NOx = 1 - CO2_measured_vol_pct - O2_measured_vol_pct;
 
-M_exhaust=CO2_measured_vol_pct*44.01 + O2_measured_vol_pct*32.00 + X_NOx*28.01; %Based on NO2 
 
-w_CO2 = 44.01*CO2_measured_vol_pct/M_exhaust;
+X_NOx = 1 - CO2_measured_vol_pct/100 - O2_measured_vol_pct/100;  %divide by 100 for fractions
+
+M_exhaust=CO2_measured_vol_pct*44.01/100 + O2_measured_vol_pct*32.00/100 + X_NOx*28.01; %Based on NO2 
+
+w_CO2 = 44.01/100*CO2_measured_vol_pct/M_exhaust;
 
 % Convert CO2 mass fraction and fuel flow to CO2 mass flow
 m_CO2 = w_CO2 * mdot_exhaust_g_s;
 
 % CO2 mass emitted during 200 cycles (g)
-m_CO2 = m_CO2 * 0.08 * 200;
+m_CO2 = m_CO2 * 0.08;
 
 W=[ W_diesel_4point5bar_14;
     W_diesel_3bar_14;
@@ -738,18 +740,13 @@ W=[ W_diesel_4point5bar_14;
     W_diesel_1point5bar_14;
     W_diesel_1point5bar_17;
     W_diesel_1point5bar_19;
-    W_diesel_1point5bar_21];  %Work done is for 200 cycles. 
+    W_diesel_1point5bar_21];  %Work done is average per cycle. 
 
-m_NOx=mdot_NOx_mg_s*0.08*200/1000; %total mass of NOx used (g) (200 cycles). 
+P_kW  = W*1500/120/1000;                 % indicated power [kW] (1 cycle = 2 revolutions)
+BSFC  = mdot_fuel_g_s ./ P_kW * 3600    % [g/kWh]
+BSCO2 = BSFC*wC*44.01/12.01       %[g/kWh]
 
-BSNOx = m_NOx/W;
-
-BSNOx = BSNOx(:,1)
-
-
-BSCO2 = m_CO2/W  ;
-
-BSCO2 = BSCO2(:,1)
+BSNOx = mdot_NOx_mg_s/1000 ./ P_kW * 3600   % [g/kWh]
 
 
 
@@ -802,7 +799,6 @@ function eta = efficiency(m_fuel, QLHV, W) %Work in j and LHV in j/kg, m_fuel in
     
     Q_in = m_fuel*QLHV;
     
-    eta=abs(W/Q_in); %efficiency
+    eta=W/Q_in; %efficiency
 
 end
-
