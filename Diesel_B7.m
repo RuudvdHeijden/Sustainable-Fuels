@@ -720,19 +720,6 @@ mdot_NOx_mg_s = mdot_NOx_mg_s(:);
  %% BSCO2 and BSNOx
 
 
-
-X_NOx = 1 - CO2_measured_vol_pct/100 - O2_measured_vol_pct/100;  %divide by 100 for fractions
-
-M_exhaust=CO2_measured_vol_pct*44.01/100 + O2_measured_vol_pct*32.00/100 + X_NOx*28.01; %Based on NO2 
-
-w_CO2 = 44.01/100*CO2_measured_vol_pct/M_exhaust;
-
-% Convert CO2 mass fraction and fuel flow to CO2 mass flow
-m_CO2 = w_CO2 * mdot_exhaust_g_s;
-
-% CO2 mass emitted during 200 cycles (g)
-m_CO2 = m_CO2 * 0.08;
-
 W=[ W_diesel_4point5bar_14;
     W_diesel_3bar_14;
     W_diesel_3bar_16;

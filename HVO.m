@@ -130,7 +130,7 @@ title({'pV-diagram'})
 
 %Work done 
 
-W_HVO_4point5bar_14 = trapz(V_HVO_4point5bar_14,p_HVO_4point5bar_14(:,iselect))*200;  %trapz function is integrating area under graph, *100 for joules and *2 for 720 degrees, *200 for 200 cycles
+W_HVO_4point5bar_14 = mean(trapz(V_HVO_4point5bar_14,p_HVO_4point5bar_14(:,iselect)));  %trapz function is integrating area under graph, *100 for joules and *2 for 720 degrees, *200 for 200 cycles
 
 
 
@@ -141,7 +141,7 @@ W_HVO_4point5bar_14 = trapz(V_HVO_4point5bar_14,p_HVO_4point5bar_14(:,iselect))*
 HVO_4point5bar_14_slow        = fullfile('Data','20261127_0000008_HVO_1500RPM_IMEP2_4,5P_14a_sdaq.txt'); 
 dataIn_HVO_4point5bar_14_slow          = table2array(readtable(HVO_4point5bar_14_slow));
 mflow_HVO_4point5bar_14               = dataIn_HVO_4point5bar_14_slow(:,1);
-m_HVO_4point5bar_14 = sum(mflow_HVO_4point5bar_14)*0.08/1000;
+m_HVO_4point5bar_14 = mean((mflow_HVO_4point5bar_14))/1000*120/1500;
 
 eta_HVO_4point5bar_14 = efficiency(m_HVO_4point5bar_14, 44e6, W_HVO_4point5bar_14);
 
@@ -191,7 +191,7 @@ title({'pV-diagram'})
 
 %Work done 
 
-W_HVO_4point5bar_17 = trapz(V_HVO_4point5bar_17,p_HVO_4point5bar_17(:,iselect))*200;  %trapz function is integrating area under graph, *100 for joules and *2 for 720 degrees, *200 for 200 cycles
+W_HVO_4point5bar_17 = mean(trapz(V_HVO_4point5bar_17,p_HVO_4point5bar_17(:,iselect)));  %trapz function is integrating area under graph, *100 for joules and *2 for 720 degrees, *200 for 200 cycles
 
 
 
@@ -199,7 +199,7 @@ W_HVO_4point5bar_17 = trapz(V_HVO_4point5bar_17,p_HVO_4point5bar_17(:,iselect))*
 HVO_4point5bar_17_slow        = fullfile('Data','20261127_0000009_HVO_1500RPM_IMEP2_4,5P_17a_sdaq.txt'); 
 dataIn_HVO_4point5bar_17_slow          = table2array(readtable(HVO_4point5bar_17_slow));
 mflow_HVO_4point5bar_17               = dataIn_HVO_4point5bar_17_slow(:,1);
-m_HVO_4point5bar_17 = sum(mflow_HVO_4point5bar_17)*0.08/1000;
+m_HVO_4point5bar_17 = mean((mflow_HVO_4point5bar_17))/1000*120/1500;
 
 eta_HVO_4point5bar_17 = efficiency(m_HVO_4point5bar_17, 44e6, W_HVO_4point5bar_17);
 
@@ -248,7 +248,7 @@ title({'pV-diagram'})
 
 %Work done 
 
-W_HVO_4point5bar_19 = trapz(V_HVO_4point5bar_19,p_HVO_4point5bar_19(:,iselect))*200;  %trapz function is integrating area under graph, *100 for joules and *2 for 720 degrees, *200 for 200 cycles
+W_HVO_4point5bar_19 = mean(trapz(V_HVO_4point5bar_19,p_HVO_4point5bar_19(:,iselect)));  %trapz function is integrating area under graph, *100 for joules and *2 for 720 degrees, *200 for 200 cycles
 
 
 
@@ -256,7 +256,7 @@ W_HVO_4point5bar_19 = trapz(V_HVO_4point5bar_19,p_HVO_4point5bar_19(:,iselect))*
 HVO_4point5bar_19_slow        = fullfile('Data','20261127_0000010_HVO_1500RPM_IMEP2_4,5P_19a_sdaq.txt'); 
 dataIn_HVO_4point5bar_19_slow          = table2array(readtable(HVO_4point5bar_19_slow));
 mflow_HVO_4point5bar_19               = dataIn_HVO_4point5bar_19_slow(:,1);
-m_HVO_4point5bar_19 = sum(mflow_HVO_4point5bar_19)*0.08/1000;
+m_HVO_4point5bar_19 = mean((mflow_HVO_4point5bar_19))/1000*120/1500;
 
 eta_HVO_4point5bar_19 = efficiency(m_HVO_4point5bar_19, 44e6, W_HVO_4point5bar_19);
 
@@ -299,7 +299,7 @@ title({'pV-diagram'})
 
 
 %Work done 
-W_HVO_3bar_14 = trapz(V_HVO_3bar_14,p_HVO_3bar_14(:,iselect))*200; %Basically integration, in Joules units I think
+W_HVO_3bar_14 = mean(trapz(V_HVO_3bar_14,p_HVO_3bar_14(:,iselect))); %Basically integration, in Joules units I think
 
 
 
@@ -307,7 +307,7 @@ W_HVO_3bar_14 = trapz(V_HVO_3bar_14,p_HVO_3bar_14(:,iselect))*200; %Basically in
 HVO_3bar_14_slow        = fullfile('Data','20261127_0000004_HVO_1500RPM_IMEP2_3.0P_14a_sdaq.txt'); 
 dataIn_HVO_3bar_14_slow          = table2array(readtable(HVO_3bar_14_slow));
 mflow_HVO_3bar_14               = dataIn_HVO_3bar_14_slow(:,1);
-m_HVO_3bar_14 = sum(mflow_HVO_3bar_14)*0.08/1000;
+m_HVO_3bar_14 = mean((mflow_HVO_3bar_14))/1000*120/1500;
 
 eta_HVO_3bar_14 = efficiency(m_HVO_3bar_14, 44e6, W_HVO_3bar_14);
 
@@ -352,7 +352,7 @@ title({'pV-diagram'})
 
 
 %Work done 
-W_HVO_3bar_17 = trapz(V_HVO_3bar_17,p_HVO_3bar_17(:,iselect))*200; %Basically integration, in Joules units I think
+W_HVO_3bar_17 = mean(trapz(V_HVO_3bar_17,p_HVO_3bar_17(:,iselect))); %Basically integration, in Joules units I think
 
 
 
@@ -360,7 +360,7 @@ W_HVO_3bar_17 = trapz(V_HVO_3bar_17,p_HVO_3bar_17(:,iselect))*200; %Basically in
 HVO_3bar_17_slow        = fullfile('Data','20261127_0000005_HVO_1500RPM_IMEP2_3.0P_17a_sdaq.txt'); 
 dataIn_HVO_3bar_17_slow          = table2array(readtable(HVO_3bar_17_slow));
 mflow_HVO_3bar_17               = dataIn_HVO_3bar_17_slow(:,1);
-m_HVO_3bar_17 = sum(mflow_HVO_3bar_17)*0.08/1000;
+m_HVO_3bar_17 = mean((mflow_HVO_3bar_17))/1000*120/1500;
 
 eta_HVO_3bar_17 = efficiency(m_HVO_3bar_17, 44e6, W_HVO_3bar_17);
 
@@ -403,7 +403,7 @@ title({'pV-diagram'})
 
 
 %Work done 
-W_HVO_3bar_19 = trapz(V_HVO_3bar_19,p_HVO_3bar_19(:,iselect))*200; %Basically integration, in Joules units I think
+W_HVO_3bar_19 = mean(trapz(V_HVO_3bar_19,p_HVO_3bar_19(:,iselect))); %Basically integration, in Joules units I think
 
 
 
@@ -411,7 +411,7 @@ W_HVO_3bar_19 = trapz(V_HVO_3bar_19,p_HVO_3bar_19(:,iselect))*200; %Basically in
 HVO_3bar_19_slow        = fullfile('Data','20261127_0000006_HVO_1500RPM_IMEP2_3.0P_19A_sdaq.txt'); 
 dataIn_HVO_3bar_19_slow          = table2array(readtable(HVO_3bar_19_slow));
 mflow_HVO_3bar_19               = dataIn_HVO_3bar_19_slow(:,1);
-m_HVO_3bar_19 = sum(mflow_HVO_3bar_19)*0.08/1000;
+m_HVO_3bar_19 = mean((mflow_HVO_3bar_19))/1000*120/1500;
 
 eta_HVO_3bar_19 = efficiency(m_HVO_3bar_19, 44e6, W_HVO_3bar_19);
 
@@ -453,7 +453,7 @@ title({'pV-diagram'})
 
 
 %Work done 
-W_HVO_3bar_21 = trapz(V_HVO_3bar_21,p_HVO_3bar_21(:,iselect))*200; %Basically integration, in Joules units I think
+W_HVO_3bar_21 = mean(trapz(V_HVO_3bar_21,p_HVO_3bar_21(:,iselect))); %Basically integration, in Joules units I think
 
 
 
@@ -461,7 +461,7 @@ W_HVO_3bar_21 = trapz(V_HVO_3bar_21,p_HVO_3bar_21(:,iselect))*200; %Basically in
 HVO_3bar_21_slow        = fullfile('Data','20261127_0000007_HVO_1500RPM_IMEP2_3.0P_21a_sdaq.txt'); 
 dataIn_HVO_3bar_21_slow          = table2array(readtable(HVO_3bar_21_slow));
 mflow_HVO_3bar_21               = dataIn_HVO_3bar_21_slow(:,1);
-m_HVO_3bar_21 = sum(mflow_HVO_3bar_21)*0.08/1000;
+m_HVO_3bar_21 = mean((mflow_HVO_3bar_21))/1000*120/1500;
 
 eta_HVO_3bar_21 = efficiency(m_HVO_3bar_21, 44e6, W_HVO_3bar_21);
 
@@ -507,7 +507,7 @@ title({'pV-diagram'})
 
 
 %Work done 
-W_HVO_1point5bar_14 = trapz(V_HVO_1point5bar_14,p_HVO_1point5bar_14(:,iselect))*200; %Basically integration, in Joules units I think
+W_HVO_1point5bar_14 = mean(trapz(V_HVO_1point5bar_14,p_HVO_1point5bar_14(:,iselect))); %Basically integration, in Joules units I think
 
 
 
@@ -515,7 +515,7 @@ W_HVO_1point5bar_14 = trapz(V_HVO_1point5bar_14,p_HVO_1point5bar_14(:,iselect))*
 HVO_1point5bar_14_slow        = fullfile('Data','20261127_0000000_HVO_1500RPM_IMEP2_1.5P_14a_sdaq.txt'); 
 dataIn_HVO_1point5bar_14_slow          = table2array(readtable(HVO_1point5bar_14_slow));
 mflow_HVO_1point5bar_14               = dataIn_HVO_1point5bar_14_slow(:,1);
-m_HVO_1point5bar_14 = sum(mflow_HVO_1point5bar_14)*0.08/1000;
+m_HVO_1point5bar_14 = mean((mflow_HVO_1point5bar_14))/1000*120/1500;
 
 eta_HVO_1point5bar_14 = efficiency(m_HVO_1point5bar_14, 44e6, W_HVO_1point5bar_14);
 
@@ -559,7 +559,7 @@ title({'pV-diagram'})
 
 
 %Work done 
-W_HVO_1point5bar_17 = trapz(V_HVO_1point5bar_17,p_HVO_1point5bar_17(:,iselect))*200; %Basically integration, in Joules units I think
+W_HVO_1point5bar_17 = mean(trapz(V_HVO_1point5bar_17,p_HVO_1point5bar_17(:,iselect))); %Basically integration, in Joules units I think
 
 
 
@@ -567,7 +567,7 @@ W_HVO_1point5bar_17 = trapz(V_HVO_1point5bar_17,p_HVO_1point5bar_17(:,iselect))*
 HVO_1point5bar_17_slow        = fullfile('Data','20261127_0000001_HVO_1500RPM_IMEP2_1.5P_17a_sdaq.txt'); 
 dataIn_HVO_1point5bar_17_slow          = table2array(readtable(HVO_1point5bar_17_slow));
 mflow_HVO_1point5bar_17              = dataIn_HVO_1point5bar_17_slow(:,1);
-m_HVO_1point5bar_17 = sum(mflow_HVO_1point5bar_17)*0.08/1000;
+m_HVO_1point5bar_17 = mean((mflow_HVO_1point5bar_17))/1000*120/1500;
 
 eta_HVO_1point5bar_17 = efficiency(m_HVO_1point5bar_17, 44e6, W_HVO_1point5bar_17);
 
@@ -609,7 +609,7 @@ title({'pV-diagram'})
 
 
 %Work done 
-W_HVO_1point5bar_19 = trapz(V_HVO_1point5bar_19,p_HVO_1point5bar_19(:,iselect))*200; %Basically integration, in Joules units I think
+W_HVO_1point5bar_19 = mean(trapz(V_HVO_1point5bar_19,p_HVO_1point5bar_19(:,iselect))); %Basically integration, in Joules units I think
 
 
 
@@ -617,7 +617,7 @@ W_HVO_1point5bar_19 = trapz(V_HVO_1point5bar_19,p_HVO_1point5bar_19(:,iselect))*
 HVO_1point5bar_19_slow        = fullfile('Data','20261127_0000002_HVO_1500RPM_IMEP2_1.5P_19a_sdaq.txt'); 
 dataIn_HVO_1point5bar_19_slow          = table2array(readtable(HVO_1point5bar_19_slow));
 mflow_HVO_1point5bar_19              = dataIn_HVO_1point5bar_19_slow(:,1);
-m_HVO_1point5bar_19 = sum(mflow_HVO_1point5bar_19)*0.08/1000;
+m_HVO_1point5bar_19 = mean((mflow_HVO_1point5bar_19))/1000*120/1500;
 
 eta_HVO_1point5bar_19 = efficiency(m_HVO_1point5bar_19, 44e6, W_HVO_1point5bar_19);
 
@@ -662,7 +662,7 @@ title({'pV-diagram'})
 
 
 %Work done 
-W_HVO_1point5bar_21 = trapz(V_HVO_1point5bar_21,p_HVO_1point5bar_21(:,iselect))*200; %Basically integration, in Joules units I think
+W_HVO_1point5bar_21 = mean(trapz(V_HVO_1point5bar_21,p_HVO_1point5bar_21(:,iselect))); %Basically integration, in Joules units I think
 
 
 
@@ -670,7 +670,7 @@ W_HVO_1point5bar_21 = trapz(V_HVO_1point5bar_21,p_HVO_1point5bar_21(:,iselect))*
 HVO_1point5bar_21_slow        = fullfile('Data','20261127_0000003_HVO_1500RPM_IMEP2_1.5P_21a_sdaq.txt'); 
 dataIn_HVO_1point5bar_21_slow          = table2array(readtable(HVO_1point5bar_21_slow));
 mflow_HVO_1point5bar_21              = dataIn_HVO_1point5bar_21_slow(:,1);
-m_HVO_1point5bar_21 = sum(mflow_HVO_1point5bar_21)*0.08/1000;
+m_HVO_1point5bar_21 = mean((mflow_HVO_1point5bar_21))/1000*120/1500;
 
 eta_HVO_1point5bar_21 = efficiency(m_HVO_1point5bar_21, 44e6, W_HVO_1point5bar_21);
 
@@ -873,7 +873,7 @@ for i = 1:11
         O2_theoretical_dry_vol_pct(i) = 100 * nO2_excess / nDry;
 
         % Calculate average fuel mass flow (g/s)
-        mdot_fuel_g_s(i) = mean(mflow_all{i}, 'omitnan');
+        mdot_fuel_g_s(i) = mean(mflow_all{i}, 'omitnan')
 
         % Calculate air mass flow (g/s)
         mdot_air_g_s(i) = lambda_measured(i) * ...
@@ -886,7 +886,7 @@ for i = 1:11
         % Calculate NOx mass flow (mg/s)
         mdot_NOx_mg_s(i) = u_NOx_HVO * ...
                            NOx_measured_ppm(i) * ...
-                           mdot_exhaust_g_s(i);
+                           mdot_exhaust_g_s(i)
 
     end
 end
@@ -896,21 +896,6 @@ CO_theoretical_vol_pct = zeros(11,1);
 
 
  %% BSCO2 and BSNOx
-
-X_NOx = 1 - CO2_measured_vol_pct - O2_measured_vol_pct;
-
-M_exhaust=CO2_measured_vol_pct*44.01 + O2_measured_vol_pct*32.00 + X_NOx*28.01; %Based on NO2 
-
-w_CO2 = 44.01*CO2_measured_vol_pct/M_exhaust;
-
-w_CO2 = w_CO2(:,1)
-
-% Convert CO2 mass fraction and fuel flow to CO2 mass flow
-m_CO2 = w_CO2 * mdot_exhaust_g_s
-
-% CO2 mass emitted during 200 cycles (g)
-m_CO2 = diag(m_CO2) * 0.08 * 200
-
 
 
 W=[ W_HVO_4point5bar_14;
@@ -925,16 +910,12 @@ W=[ W_HVO_4point5bar_14;
     W_HVO_1point5bar_19;
     W_HVO_1point5bar_21];  %Work done is for 200 cycles. 
 
-m_NOx=transpose(mdot_NOx_mg_s)*0.08*200/1000; %total mass of NOx used (g) (200 cycles). 
 
-BSNOx = m_NOx/W;
+P_kW  = W*1500/120/1000                 % indicated power [kW] (1 cycle = 2 revolutions)
+BSFC  = transpose(mdot_fuel_g_s) ./ P_kW * 3600    % [g/kWh]
+BSCO2 = BSFC*wC*44.01/12.01       %[g/kWh]
 
-BSNOx = BSNOx(:,1)
-
-
-BSCO2 = m_CO2/W; 
-
-BSCO2 = BSCO2(:,1)
+BSNOx = transpose(mdot_NOx_mg_s)/1000 ./ P_kW * 3600   % [g/kWh]
 
 
 %% Emission overview table
@@ -1006,6 +987,6 @@ function eta = efficiency(m_fuel, QLHV, W) %Work in j and LHV in j/kg, m_fuel in
     
     Q_in = m_fuel*QLHV;
     
-    eta=abs(W/Q_in); %efficiency
+    eta=W/Q_in; %efficiency
 
 end
