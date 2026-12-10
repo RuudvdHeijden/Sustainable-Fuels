@@ -60,7 +60,7 @@ ds(3).name         = 'Diesel/HVO 25';
 ds(3).folder       = 'Data';
 ds(3).pattern      = '*HVO*_fdaq.txt';
 ds(3).LHV_J_per_kg = LHV_HVO;
-ds(3).emis         = '';      % no gas-analyser or soot readings for HVO
+ds(3).emis = 'emissions_HVO25.csv';
 ds(3).style        = ':';
 ds(3).marker       = '^';
 ds(3).CHO          = CHO_HVO;
@@ -72,14 +72,14 @@ fuelsToPlot = [1 2 3];
 %   'together' = all selected fuels in the same figures
 %   'separate' = one set of figures per fuel
 %   'both'     = the combined figures first, then one set per fuel
-plotMode = 'separate';
+plotMode = 'together';
 
 % Load shown in Figures 1, 2 and 5 [bar]
 plotLoad_bar = 3.0;
 
 % SOI shown in Figures 1, 2 and 5 [deg bTDC]. [] = all SOIs at plotLoad_bar.
 % Example: plotSOI_deg = 14; shows one line per fuel (easier to compare fuels).
-plotSOI_deg = [];
+plotSOI_deg = [14];
 
 % Loads and their colours in Figures 3 and 4 (blue, orange, green)
 loads_bar  = [1.5, 3.0, 4.5];
