@@ -140,7 +140,7 @@ NdatapointsperCycle_diesel_1point5bar_21 = 720/0.2;                     % Nrows 
 Ncycles_diesel_1point5bar_21         = Nrows_diesel_1point5bar_21/NdatapointsperCycle_diesel_1point5bar_21;       % This must be an integer. If not checkwhat is going on
 Ca_diesel_1point5bar_21              = reshape(dataIn_diesel_1point5bar_21(:,1),[],Ncycles_diesel_1point5bar_21); % Both p and Ca are now matrices of size (NCa,Ncycles)
 p_diesel_1point5bar_21               = reshape(dataIn_diesel_1point5bar_21(:,2),[],Ncycles_diesel_1point5bar_21)*bara;
-V_diesel_1point5bar_21 = CylinderVolume(Ca_diesel_1point5bar_19(:,iselect),Cyl);
+V_diesel_1point5bar_21 = CylinderVolume(Ca_diesel_1point5bar_21(:,iselect),Cyl);
 
 
 dataIn_HVO_4point5bar_14          = table2array(readtable(HVO_4point5bar_14));
@@ -239,7 +239,7 @@ NdatapointsperCycle_HVO_1point5bar_21 = 720/0.2;                     % Nrows is 
 Ncycles_HVO_1point5bar_21         = Nrows_HVO_1point5bar_21/NdatapointsperCycle_HVO_1point5bar_21;       % This must be an integer. If not checkwhat is going on
 Ca_HVO_1point5bar_21              = reshape(dataIn_HVO_1point5bar_21(:,1),[],Ncycles_HVO_1point5bar_21); % Both p and Ca are now matrices of size (NCa,Ncycles)
 p_HVO_1point5bar_21               = reshape(dataIn_HVO_1point5bar_21(:,2),[],Ncycles_HVO_1point5bar_21)*bara;
-V_HVO_1point5bar_21 = CylinderVolume(Ca_HVO_1point5bar_17(:,iselect),Cyl);
+V_HVO_1point5bar_21 = CylinderVolume(Ca_HVO_1point5bar_21(:,iselect),Cyl);
 
 
 dataIn_OME12point5_4point5bar_14          = table2array(readtable(OME12point5_4point5bar_14));
@@ -302,7 +302,7 @@ NdatapointsperCycle_OME12point5_1point5bar_21 = 720/0.2;                     % N
 Ncycles_OME12point5_1point5bar_21         = Nrows_OME12point5_1point5bar_21/NdatapointsperCycle_OME12point5_1point5bar_21;       % This must be an integer. If not checkwhat is going on
 Ca_OME12point5_1point5bar_21              = reshape(dataIn_OME12point5_1point5bar_21(:,1),[],Ncycles_OME12point5_1point5bar_21); % Both p and Ca are now matrices of size (NCa,Ncycles)
 p_OME12point5_1point5bar_21               = reshape(dataIn_OME12point5_1point5bar_21(:,2),[],Ncycles_OME12point5_1point5bar_21)*bara;
-V_OME12point5_1point5bar_21 = CylinderVolume(Ca_OME12point5_1point5bar_19(:,iselect),Cyl);
+V_OME12point5_1point5bar_21 = CylinderVolume(Ca_OME12point5_1point5bar_21(:,iselect),Cyl);
 
 
 dataIn_OME25_4point5bar_14          = table2array(readtable(OME25_4point5bar_14));
@@ -392,7 +392,7 @@ NdatapointsperCycle_OME25_1point5bar_21 = 720/0.2;                     % Nrows i
 Ncycles_OME25_1point5bar_21         = Nrows_OME25_1point5bar_21/NdatapointsperCycle_OME25_1point5bar_21;       % This must be an integer. If not checkwhat is going on
 Ca_OME25_1point5bar_21              = reshape(dataIn_OME25_1point5bar_21(:,1),[],Ncycles_OME25_1point5bar_21); % Both p and Ca are now matrices of size (NCa,Ncycles)
 p_OME25_1point5bar_21               = reshape(dataIn_OME25_1point5bar_21(:,2),[],Ncycles_OME25_1point5bar_21)*bara;
-V_OME25_1point5bar_21 = CylinderVolume(Ca_OME25_1point5bar_19(:,iselect),Cyl);
+V_OME25_1point5bar_21 = CylinderVolume(Ca_OME25_1point5bar_21(:,iselect),Cyl);
 
 
 
