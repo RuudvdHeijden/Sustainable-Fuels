@@ -6,7 +6,7 @@
 % 
 %% init
 clear all; clc;close all;
-set(0,'DefaultFigureVisible','off');
+set(0,'DefaultFigureVisible','on');
 addpath( "Functions","Nasa");
 %% Units
 mm      = 1e-3;dm=0.1;
@@ -112,13 +112,13 @@ idx = (Ca_plot >= -180) & (Ca_plot <= 180);  %Filter for the cycle.
 
 f3 = figure(3);
 set(f3,'Position',[ 200 400 600 800]);              % Just a size I like. Your choice
-subplot(3,1,1)
+subplot(2,1,1)
 plot(V_plot_4point5bar_14(idx),p_plot_4point5bar_14(idx));
 xlabel('V [dm^3]');ylabel('p [bar]');               % Always add axis labels
 xlim([0 0.8]);ylim([0.5 50]);                      % Matter of taste
 set(gca,'XTick',[0:0.1:0.8],'XGrid','on','YGrid','on');        % I like specific axis labels. Matter of taste
 title({'pV-diagram'})
-subplot(3,1,2)
+subplot(2,1,2)
 loglog(V_plot_4point5bar_14(idx),p_plot_4point5bar_14(idx));
 xlabel('V [dm^3]');ylabel('p [bar]');               % Always add axis labels
 xlim([0.02 0.8]);ylim([0 50]);                      % Matter of taste
@@ -173,13 +173,13 @@ V_plot_4point5bar_17 = V_HVO_4point5bar_17/dm^3;
 
 f12 = figure(12);
 set(f12,'Position',[ 200 400 600 800]);              % Just a size I like. Your choice
-subplot(12,1,1)
+subplot(2,1,1)
 plot(V_plot_4point5bar_17(idx),p_plot_4point5bar_17(idx));
 xlabel('V [dm^3]');ylabel('p [bar]');               % Always add axis labels
 xlim([0 0.8]);ylim([0.5 50]);                      % Matter of taste
 set(gca,'XTick',[0:0.1:0.8],'XGrid','on','YGrid','on');        % I like specific axis labels. Matter of taste
 title({'pV-diagram'})
-subplot(12,1,2)
+subplot(2,1,2)
 loglog(V_plot_4point5bar_17(idx),p_plot_4point5bar_17(idx));
 xlabel('V [dm^3]');ylabel('p [bar]');               % Always add axis labels
 xlim([0.02 0.8]);ylim([0 50]);                      % Matter of taste
@@ -230,13 +230,13 @@ V_plot_4point5bar_19 = V_HVO_4point5bar_19/dm^3;
 
 f13 = figure(13);
 set(f13,'Position',[ 200 400 600 800]);              % Just a size I like. Your choice
-subplot(13,1,1)
+subplot(2,1,1)
 plot(V_plot_4point5bar_19(idx),p_plot_4point5bar_19(idx));
 xlabel('V [dm^3]');ylabel('p [bar]');               % Always add axis labels
 xlim([0 0.8]);ylim([0.5 50]);                      % Matter of taste
 set(gca,'XTick',[0:0.1:0.8],'XGrid','on','YGrid','on');        % I like specific axis labels. Matter of taste
 title({'pV-diagram'})
-subplot(13,1,2)
+subplot(2,1,2)
 loglog(V_plot_4point5bar_19(idx),p_plot_4point5bar_19(idx));
 xlabel('V [dm^3]');ylabel('p [bar]');               % Always add axis labels
 xlim([0.02 0.8]);ylim([0 50]);                      % Matter of taste
@@ -283,13 +283,13 @@ V_plot_3bar_14 = V_HVO_3bar_14/dm^3;
 
 f4 = figure(4);
 set(f4,'Position',[ 200 400 600 800]);              % Just a size I like. Your choice
-subplot(4,1,1)
+subplot(2,1,1)
 plot(V_plot_3bar_14(idx),p_plot_3bar_14(idx));
 xlabel('V [dm^3]');ylabel('p [bar]');               % Always add axis labels
 xlim([0 0.8]);ylim([0.5 50]);                      % Matter of taste
 set(gca,'XTick',[0:0.1:0.8],'XGrid','on','YGrid','on');        % I like specific axis labels. Matter of taste
 title({'pV-diagram'})
-subplot(4,1,2)
+subplot(2,1,2)
 loglog(V_plot_3bar_14(idx),p_plot_3bar_14(idx));
 xlabel('V [dm^3]');ylabel('p [bar]');               % Always add axis labels
 xlim([0.02 0.8]);ylim([0 50]);                      % Matter of taste
@@ -336,13 +336,13 @@ V_plot_3bar_17 = V_HVO_3bar_17/dm^3;
 
 f5 = figure(5);
 set(f5,'Position',[ 200 400 600 800]);              % Just a size I like. Your choice
-subplot(5,1,1)
+subplot(2,1,1)
 plot(V_plot_3bar_17(idx),p_plot_3bar_17(idx));
 xlabel('V [dm^3]');ylabel('p [bar]');               % Always add axis labels
 xlim([0 0.8]);ylim([0.5 50]);                      % Matter of taste
 set(gca,'XTick',[0:0.1:0.8],'XGrid','on','YGrid','on');        % I like specific axis labels. Matter of taste
 title({'pV-diagram'})
-subplot(4,1,2)
+subplot(2,1,2)
 loglog(V_plot_3bar_17(idx),p_plot_3bar_17(idx));
 xlabel('V [dm^3]');ylabel('p [bar]');               % Always add axis labels
 xlim([0.02 0.8]);ylim([0 50]);                      % Matter of taste
@@ -387,13 +387,13 @@ V_plot_3bar_19 = V_HVO_3bar_19/dm^3;
 
 f6 = figure(6);
 set(f6,'Position',[ 200 400 600 800]);              % Just a size I like. Your choice
-subplot(6,1,1)
+subplot(2,1,1)
 plot(V_plot_3bar_19(idx),p_plot_3bar_19(idx));
 xlabel('V [dm^3]');ylabel('p [bar]');               % Always add axis labels
 xlim([0 0.8]);ylim([0.5 50]);                      % Matter of taste
 set(gca,'XTick',[0:0.1:0.8],'XGrid','on','YGrid','on');        % I like specific axis labels. Matter of taste
 title({'pV-diagram'})
-subplot(6,1,2)
+subplot(2,1,2)
 loglog(V_plot_3bar_19(idx),p_plot_3bar_19(idx));
 xlabel('V [dm^3]');ylabel('p [bar]');               % Always add axis labels
 xlim([0.02 0.8]);ylim([0 50]);                      % Matter of taste
@@ -437,13 +437,13 @@ V_plot_3bar_21 = V_HVO_3bar_21/dm^3;
 
 f11 = figure(11);
 set(f11,'Position',[ 200 400 600 800]);              % Just a size I like. Your choice
-subplot(11,1,1)
+subplot(2,1,1)
 plot(V_plot_3bar_21(idx),p_plot_3bar_21(idx));
 xlabel('V [dm^3]');ylabel('p [bar]');               % Always add axis labels
 xlim([0 0.8]);ylim([0.5 50]);                      % Matter of taste
 set(gca,'XTick',[0:0.1:0.8],'XGrid','on','YGrid','on');        % I like specific axis labels. Matter of taste
 title({'pV-diagram'})
-subplot(11,1,2)
+subplot(2,1,2)
 loglog(V_plot_3bar_21(idx),p_plot_3bar_21(idx));
 xlabel('V [dm^3]');ylabel('p [bar]');               % Always add axis labels
 xlim([0.02 0.8]);ylim([0 50]);                      % Matter of taste
@@ -491,13 +491,13 @@ V_plot_1point5bar_14 = V_HVO_1point5bar_14/dm^3;
 
 f7 = figure(7);
 set(f7,'Position',[ 200 400 600 800]);              % Just a size I like. Your choice
-subplot(7,1,1)
+subplot(2,1,1)
 plot(V_plot_1point5bar_14(idx),p_plot_1point5bar_14(idx));
 xlabel('V [dm^3]');ylabel('p [bar]');               % Always add axis labels
 xlim([0 0.8]);ylim([0.5 50]);                      % Matter of taste
 set(gca,'XTick',[0:0.1:0.8],'XGrid','on','YGrid','on');        % I like specific axis labels. Matter of taste
 title({'pV-diagram'})
-subplot(7,1,2)
+subplot(2,1,2)
 loglog(V_plot_1point5bar_14(idx),p_plot_1point5bar_14(idx));
 xlabel('V [dm^3]');ylabel('p [bar]');               % Always add axis labels
 xlim([0.02 0.8]);ylim([0 50]);                      % Matter of taste
@@ -543,13 +543,13 @@ V_plot_1point5bar_17 = V_HVO_1point5bar_17/dm^3;
 
 f8 = figure(8);
 set(f8,'Position',[ 200 400 600 800]);              % Just a size I like. Your choice
-subplot(8,1,1)
+subplot(2,1,1)
 plot(V_plot_1point5bar_17(idx),p_plot_1point5bar_17(idx));
 xlabel('V [dm^3]');ylabel('p [bar]');               % Always add axis labels
 xlim([0 0.8]);ylim([0.5 50]);                      % Matter of taste
 set(gca,'XTick',[0:0.1:0.8],'XGrid','on','YGrid','on');        % I like specific axis labels. Matter of taste
 title({'pV-diagram'})
-subplot(8,1,2)
+subplot(2,1,2)
 loglog(V_plot_1point5bar_17(idx),p_plot_1point5bar_17(idx));
 xlabel('V [dm^3]');ylabel('p [bar]');               % Always add axis labels
 xlim([0.02 0.8]);ylim([0 50]);                      % Matter of taste
@@ -593,13 +593,13 @@ V_plot_1point5bar_19 = V_HVO_1point5bar_19/dm^3;
 
 f9 = figure(9);
 set(f9,'Position',[ 200 400 600 800]);              % Just a size I like. Your choice
-subplot(9,1,1)
+subplot(2,1,1)
 plot(V_plot_1point5bar_19(idx),p_plot_1point5bar_19(idx));
 xlabel('V [dm^3]');ylabel('p [bar]');               % Always add axis labels
 xlim([0 0.8]);ylim([0.5 50]);                      % Matter of taste
 set(gca,'XTick',[0:0.1:0.8],'XGrid','on','YGrid','on');        % I like specific axis labels. Matter of taste
 title({'pV-diagram'})
-subplot(9,1,2)
+subplot(2,1,2)
 loglog(V_plot_1point5bar_19(idx),p_plot_1point5bar_19(idx));
 xlabel('V [dm^3]');ylabel('p [bar]');               % Always add axis labels
 xlim([0.02 0.8]);ylim([0 50]);                      % Matter of taste
@@ -646,13 +646,13 @@ V_plot_1point5bar_21 = V_HVO_1point5bar_21/dm^3;
 
 f10 = figure(10);
 set(f10,'Position',[ 200 400 600 800]);              % Just a size I like. Your choice
-subplot(10,1,1)
+subplot(2,1,1)
 plot(V_plot_1point5bar_21(idx),p_plot_1point5bar_21(idx));
 xlabel('V [dm^3]');ylabel('p [bar]');               % Always add axis labels
 xlim([0 0.8]);ylim([0.5 50]);                      % Matter of taste
 set(gca,'XTick',[0:0.1:0.8],'XGrid','on','YGrid','on');        % I like specific axis labels. Matter of taste
 title({'pV-diagram'})
-subplot(10,1,2)
+subplot(2,1,2)
 loglog(V_plot_1point5bar_21(idx),p_plot_1point5bar_21(idx));
 xlabel('V [dm^3]');ylabel('p [bar]');               % Always add axis labels
 xlim([0.02 0.8]);ylim([0 50]);                      % Matter of taste
