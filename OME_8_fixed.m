@@ -21,11 +21,8 @@ s       = 1;
 % Global (for the Nasa database in case you wish to use it).
 global Runiv
 Runiv = 8.314;
-<<<<<<< HEAD
 [SpS,El]        = myload(fullfile('Nasa','NasaThermalDatabase.mat'),{'Diesel','O2','N2','CO2','H2O'});
-=======
-[SpS,El]        = myload('Nasa\NasaThermalDatabase.mat',{'Diesel','O2','N2','CO2','H2O'});
->>>>>>> 913582a4d10d11981f01ae384934cb57016eac74
+
 %% Engine geom data (check if these are correct)
 Cyl.Bore                = 104*mm;
 Cyl.Stroke              = 85*mm;
@@ -41,7 +38,6 @@ CaEVC = -344;
 CaSOI = -3.2;
 % Write a function [V] = CylinderVolume(Ca,Cyl) that will give you Volume
 % for the given Cyl geometry. If you can do that you can create pV-diagrams
-<<<<<<< HEAD
 %% Fuel properties of the blend
 x_OME3_vol = 0.08;      % OME3 share of the blend BY VOLUME (minutes meeting 7)
 x_B7_vol   = 1 - x_OME3_vol;
@@ -60,8 +56,7 @@ wC_blend    = x_B7_mass*wC_B7  + x_OME3_mass*wC_OME3_ECN;   % [-]
 fprintf('OME8: OME3 %.1f wt%%, LHV %.1f MJ/kg, carbon %.1f wt%%\n', ...
         100*x_OME3_mass, LHV_blend/1e6, 100*wC_blend);
 
-=======
->>>>>>> 913582a4d10d11981f01ae384934cb57016eac74
+
 %% Load data (if txt file)
 FullName        = fullfile('Data','ExampleDataSet.txt');
 dataIn          = table2array(readtable(FullName));
@@ -150,26 +145,18 @@ title({'pV-diagram'})
 
 %Work done 
 
-<<<<<<< HEAD
 W_OME8_4point5bar_14 = mean(trapz(V_OME8_4point5bar_14,p_OME8_4point5bar_14));   % work per cycle [J], mean of all cycles
-=======
-W_OME8_4point5bar_14 = trapz(V_OME8_4point5bar_14,p_OME8_4point5bar_14(:,iselect))*200;  %trapz function is integrating area under graph, *100 for joules and *2 for 720 degrees, *200 for 200 cycles
->>>>>>> 913582a4d10d11981f01ae384934cb57016eac74
+
 
 
 %Load the slow data file 
 OME8_4point5bar_14_slow        = fullfile('Data','20261208_0000009_OME_8_1500RPM_IMEP4.5_14d_sdaq.txt'); 
 dataIn_OME8_4point5bar_14_slow          = table2array(readtable(OME8_4point5bar_14_slow));
 mflow_OME8_4point5bar_14               = dataIn_OME8_4point5bar_14_slow(:,1);
-<<<<<<< HEAD
 m_OME8_4point5bar_14 = mean(mflow_OME8_4point5bar_14)/1000 * 120/1500;   % fuel per cycle [kg] = mean flow [g/s] / 1000 x time per cycle (120/1500 s)
 
 eta_OME8_4point5bar_14 = efficiency(m_OME8_4point5bar_14, LHV_blend, W_OME8_4point5bar_14);
-=======
-m_OME8_4point5bar_14 = sum(mflow_OME8_4point5bar_14)*0.08/1000;
 
-eta_OME8_4point5bar_14 = efficiency(m_OME8_4point5bar_14, 42.5e6, W_OME8_4point5bar_14);
->>>>>>> 913582a4d10d11981f01ae384934cb57016eac74
 
 %% PV Diagram OME8 B7 (92%) - OME3 (8%) 4.5 bar 17 
 
@@ -216,26 +203,18 @@ title({'pV-diagram'})
 
 %Work done 
 
-<<<<<<< HEAD
 W_OME8_4point5bar_17 = mean(trapz(V_OME8_4point5bar_17,p_OME8_4point5bar_17));   % work per cycle [J], mean of all cycles
-=======
-W_OME8_4point5bar_17 = trapz(V_OME8_4point5bar_17,p_OME8_4point5bar_17(:,iselect))*200;  %trapz function is integrating area under graph, *100 for joules and *2 for 720 degrees, *200 for 200 cycles
->>>>>>> 913582a4d10d11981f01ae384934cb57016eac74
+
 
 
 %Load the slow data file 
 OME8_4point5bar_17_slow        = fullfile('Data','20261208_0000010_OME_8_1500RPM_IMEP4.5_17d_sdaq.txt'); 
 dataIn_OME8_4point5bar_17_slow          = table2array(readtable(OME8_4point5bar_17_slow));
 mflow_OME8_4point5bar_17               = dataIn_OME8_4point5bar_17_slow(:,1);
-<<<<<<< HEAD
 m_OME8_4point5bar_17 = mean(mflow_OME8_4point5bar_17)/1000 * 120/1500;   % fuel per cycle [kg] = mean flow [g/s] / 1000 x time per cycle (120/1500 s)
 
 eta_OME8_4point5bar_17 = efficiency(m_OME8_4point5bar_17, LHV_blend, W_OME8_4point5bar_17);
-=======
-m_OME8_4point5bar_17 = sum(mflow_OME8_4point5bar_17)*0.08/1000;
 
-eta_OME8_4point5bar_17 = efficiency(m_OME8_4point5bar_17, 42.5e6, W_OME8_4point5bar_17);
->>>>>>> 913582a4d10d11981f01ae384934cb57016eac74
 
 
 %% PV diagram OME8 B7 (92%) - OME3 (8%) 3.0 bar 14 
@@ -274,27 +253,17 @@ set(gca,'XTick',[0.02 0.05 0.1 0.2 0.5 0.8],...
 title({'pV-diagram'})
 
 %Work done 
-<<<<<<< HEAD
 W_OME8_3bar_14 = mean(trapz(V_OME8_3bar_14,p_OME8_3bar_14));   % work per cycle [J], mean of all cycles
-=======
-W_OME8_3bar_14 = trapz(V_OME8_3bar_14,p_OME8_3bar_14(:,iselect))*200; %Basically integration, units in J
->>>>>>> 913582a4d10d11981f01ae384934cb57016eac74
-
 
 
 %Load the slow data file 
 OME8_3bar_14_slow        = fullfile('Data','20261208_0000005_OME_8_1500RPM_IMEP3_14d_sdaq.txt'); 
 dataIn_OME8_3bar_14_slow          = table2array(readtable(OME8_3bar_14_slow));
 mflow_OME8_3bar_14               = dataIn_OME8_3bar_14_slow(:,1);
-<<<<<<< HEAD
 m_OME8_3bar_14 = mean(mflow_OME8_3bar_14)/1000 * 120/1500;   % fuel per cycle [kg] = mean flow [g/s] / 1000 x time per cycle (120/1500 s)
 
 eta_OME8_3bar_14 = efficiency(m_OME8_3bar_14, LHV_blend, W_OME8_3bar_14);
-=======
-m_OME8_3bar_14 = sum(mflow_OME8_3bar_14)*0.08/1000;
 
-eta_OME8_3bar_14 = efficiency(m_OME8_3bar_14, 42.5e6, W_OME8_3bar_14);
->>>>>>> 913582a4d10d11981f01ae384934cb57016eac74
 
 
 
@@ -336,26 +305,16 @@ title({'pV-diagram'})
 
 
 %Work done 
-<<<<<<< HEAD
 W_OME8_3bar_17 = mean(trapz(V_OME8_3bar_17,p_OME8_3bar_17));   % work per cycle [J], mean of all cycles
-=======
-W_OME8_3bar_17 = trapz(V_OME8_3bar_17,p_OME8_3bar_17(:,iselect))*200; %Basically integration, in Joules units I think
->>>>>>> 913582a4d10d11981f01ae384934cb57016eac74
-
 
 %Load the slow data file 
 OME8_3bar_17_slow        = fullfile('Data','20261208_0000006_OME_8_1500RPM_IMEP3_17d_sdaq.txt'); 
 dataIn_OME8_3bar_17_slow          = table2array(readtable(OME8_3bar_17_slow));
 mflow_OME8_3bar_17               = dataIn_OME8_3bar_17_slow(:,1);
-<<<<<<< HEAD
 m_OME8_3bar_17 = mean(mflow_OME8_3bar_17)/1000 * 120/1500;   % fuel per cycle [kg] = mean flow [g/s] / 1000 x time per cycle (120/1500 s)
 
 eta_OME8_3bar_17 = efficiency(m_OME8_3bar_17, LHV_blend, W_OME8_3bar_17);
-=======
-m_OME8_3bar_17 = sum(mflow_OME8_3bar_17)*0.08/1000;
 
-eta_OME8_3bar_17 = efficiency(m_OME8_3bar_17, 42.5e6, W_OME8_3bar_17);
->>>>>>> 913582a4d10d11981f01ae384934cb57016eac74
 
 %% PV diagram OME8 B7 (92%) - OME3 (8%) 3.0 bar 19 
 
@@ -364,13 +323,9 @@ eta_OME8_3bar_17 = efficiency(m_OME8_3bar_17, 42.5e6, W_OME8_3bar_17);
 OME8_3bar_19        = fullfile('Data','20261208_0000007_OME_8_1500RPM_IMEP3_19d_fdaq.txt'); 
 dataIn_OME8_3bar_19          = table2array(readtable(OME8_3bar_19));
 [Nrows_OME8_3bar_19,Ncols_OME8_3bar_19]   = size(dataIn_OME8_3bar_19);                    % Determine size of array
-<<<<<<< HEAD
 NdatapointsperCycle_OME8_3bar_19 = 720/0.2;                     % Nrows is a multitude of NdatapointsperCycle
 Ncycles_OME8_3bar_19         = Nrows_OME8_3bar_19/NdatapointsperCycle_OME8_3bar_19;       % This must be an integer. If not checkwhat is going on
-=======
-NdatapointsperCycle_OME25_3bar_19 = 720/0.2;                     % Nrows is a multitude of NdatapointsperCycle
-Ncycles_OME8_3bar_19         = Nrows_OME8_3bar_19/NdatapointsperCycle_OME25_3bar_19;       % This must be an integer. If not checkwhat is going on
->>>>>>> 913582a4d10d11981f01ae384934cb57016eac74
+
 Ca_OME8_3bar_19              = reshape(dataIn_OME8_3bar_19(:,1),[],Ncycles_OME8_3bar_19); % Both p and Ca are now matrices of size (NCa,Ncycles)
 p_OME8_3bar_19               = reshape(dataIn_OME8_3bar_19(:,2),[],Ncycles_OME8_3bar_19)*bara; %Pascals
 
@@ -400,26 +355,17 @@ title({'pV-diagram'})
 
 
 %Work done 
-<<<<<<< HEAD
 W_OME8_3bar_19 = mean(trapz(V_OME8_3bar_19,p_OME8_3bar_19));   % work per cycle [J], mean of all cycles
-=======
-W_OME8_3bar_19 = trapz(V_OME8_3bar_19,p_OME8_3bar_19(:,iselect))*200; %Basically integration, in Joules units I think
->>>>>>> 913582a4d10d11981f01ae384934cb57016eac74
+
 
 
 %Load the slow data file 
 OME8_3bar_19_slow        = fullfile('Data','20261208_0000007_OME_8_1500RPM_IMEP3_19d_sdaq.txt'); 
 dataIn_OME8_3bar_19_slow          = table2array(readtable(OME8_3bar_19_slow));
 mflow_OME8_3bar_19               = dataIn_OME8_3bar_19_slow(:,1);
-<<<<<<< HEAD
 m_OME8_3bar_19 = mean(mflow_OME8_3bar_19)/1000 * 120/1500;   % fuel per cycle [kg] = mean flow [g/s] / 1000 x time per cycle (120/1500 s)
 
 eta_OME8_3bar_19 = efficiency(m_OME8_3bar_19, LHV_blend, W_OME8_3bar_19);
-=======
-m_OME8_3bar_19 = sum(mflow_OME8_3bar_19)*0.08/1000;
-
-eta_OME8_3bar_19 = efficiency(m_OME8_3bar_19, 42.5e6, W_OME8_3bar_19);
->>>>>>> 913582a4d10d11981f01ae384934cb57016eac74
 
 %% PV diagram OME8 B7 (92%) - OME3 (8%) 3.0 bar 21 
 
@@ -459,26 +405,16 @@ title({'pV-diagram'})
 
 
 %Work done 
-<<<<<<< HEAD
 W_OME8_3bar_21 = mean(trapz(V_OME8_3bar_21,p_OME8_3bar_21));   % work per cycle [J], mean of all cycles
-=======
-W_OME8_3bar_21 = trapz(V_OME8_3bar_21,p_OME8_3bar_21(:,iselect))*200; %Basically integration, in Joules units I think
->>>>>>> 913582a4d10d11981f01ae384934cb57016eac74
 
 
 %Load the slow data file 
 OME8_3bar_21_slow        = fullfile('Data','20261208_0000008_OME_8_1500RPM_IMEP3_21d_sdaq.txt'); 
 dataIn_OME8_3bar_21_slow          = table2array(readtable(OME8_3bar_21_slow));
 mflow_OME8_3bar_21               = dataIn_OME8_3bar_21_slow(:,1);
-<<<<<<< HEAD
 m_OME8_3bar_21 = mean(mflow_OME8_3bar_21)/1000 * 120/1500;   % fuel per cycle [kg] = mean flow [g/s] / 1000 x time per cycle (120/1500 s)
 
 eta_OME8_3bar_21 = efficiency(m_OME8_3bar_21, LHV_blend, W_OME8_3bar_21);
-=======
-m_OME8_3bar_21 = sum(mflow_OME8_3bar_21)*0.08/1000;
-
-eta_OME8_3bar_21 = efficiency(m_OME8_3bar_21, 42.5e6, W_OME8_3bar_21);
->>>>>>> 913582a4d10d11981f01ae384934cb57016eac74
 
 %% PV diagram OME8 B7 (92%) - OME3 (8%) 1.5 bar 14 
 
@@ -518,27 +454,16 @@ title({'pV-diagram'})
 
 
 %Work done 
-<<<<<<< HEAD
 W_OME8_1point5bar_14 = mean(trapz(V_OME8_1point5bar_14,p_OME8_1point5bar_14));   % work per cycle [J], mean of all cycles
-=======
-W_OME8_1point5bar_14 = trapz(V_OME8_1point5bar_14,p_OME8_1point5bar_14(:,iselect))*200; %Basically integration, in Joules units I think
->>>>>>> 913582a4d10d11981f01ae384934cb57016eac74
-
-
 
 %Load the slow data file 
 OME8_1point5bar_14_slow        = fullfile('Data','20261208_0000001_OME_8_1500RPM_IMEP1.5_14d_sdaq.txt'); 
 dataIn_OME8_1point5bar_14_slow          = table2array(readtable(OME8_1point5bar_14_slow));
 mflow_OME8_1point5bar_14               = dataIn_OME8_1point5bar_14_slow(:,1);
-<<<<<<< HEAD
 m_OME8_1point5bar_14 = mean(mflow_OME8_1point5bar_14)/1000 * 120/1500;   % fuel per cycle [kg] = mean flow [g/s] / 1000 x time per cycle (120/1500 s)
 
 eta_OME8_1point5bar_14 = efficiency(m_OME8_1point5bar_14, LHV_blend, W_OME8_1point5bar_14);
-=======
-m_OME8_1point5bar_14 = sum(mflow_OME8_1point5bar_14)*0.08/1000;
 
-eta_OME8_1point5bar_14 = efficiency(m_OME8_1point5bar_14, 42.5e6, W_OME8_1point5bar_14);
->>>>>>> 913582a4d10d11981f01ae384934cb57016eac74
 
 
 
@@ -580,11 +505,7 @@ title({'pV-diagram'})
 
 
 %Work done 
-<<<<<<< HEAD
 W_OME8_1point5bar_17 = mean(trapz(V_OME8_1point5bar_17,p_OME8_1point5bar_17));   % work per cycle [J], mean of all cycles
-=======
-W_OME8_1point5bar_17 = trapz(V_OME8_1point5bar_17,p_OME8_1point5bar_17(:,iselect))*200; %Basically integration, in Joules units I think
->>>>>>> 913582a4d10d11981f01ae384934cb57016eac74
 
 
 
@@ -592,15 +513,9 @@ W_OME8_1point5bar_17 = trapz(V_OME8_1point5bar_17,p_OME8_1point5bar_17(:,iselect
 OME8_1point5bar_17_slow        = fullfile('Data','20261208_0000002_OME_8_1500RPM_IMEP1.5_17d_sdaq.txt'); 
 dataIn_OME8_1point5bar_17_slow          = table2array(readtable(OME8_1point5bar_17_slow));
 mflow_OME8_1point5bar_17               = dataIn_OME8_1point5bar_17_slow(:,1);
-<<<<<<< HEAD
 m_OME8_1point5bar_17 = mean(mflow_OME8_1point5bar_17)/1000 * 120/1500;   % fuel per cycle [kg] = mean flow [g/s] / 1000 x time per cycle (120/1500 s)
 
 eta_OME8_1point5bar_17 = efficiency(m_OME8_1point5bar_17, LHV_blend, W_OME8_1point5bar_17);
-=======
-m_OME8_1point5bar_17 = sum(mflow_OME8_1point5bar_17)*0.08/1000;
-
-eta_OME8_1point5bar_17 = efficiency(m_OME8_1point5bar_17, 42.5e6, W_OME8_1point5bar_17);
->>>>>>> 913582a4d10d11981f01ae384934cb57016eac74
 
 
 
@@ -641,11 +556,7 @@ title({'pV-diagram'})
 
 
 %Work done 
-<<<<<<< HEAD
 W_OME8_1point5bar_19 = mean(trapz(V_OME8_1point5bar_19,p_OME8_1point5bar_19));   % work per cycle [J], mean of all cycles
-=======
-W_OME8_1point5bar_19 = trapz(V_OME8_1point5bar_19,p_OME8_1point5bar_19(:,iselect))*200; %Basically integration, in Joules units I think
->>>>>>> 913582a4d10d11981f01ae384934cb57016eac74
 
 
 
@@ -653,15 +564,10 @@ W_OME8_1point5bar_19 = trapz(V_OME8_1point5bar_19,p_OME8_1point5bar_19(:,iselect
 OME8_1point5bar_19_slow        = fullfile('Data','20261208_0000003_OME_8_1500RPM_IMEP1.5_19d_sdaq.txt'); 
 dataIn_OME8_1point5bar_19_slow          = table2array(readtable(OME8_1point5bar_19_slow));
 mflow_OME8_1point5bar_19               = dataIn_OME8_1point5bar_19_slow(:,1);
-<<<<<<< HEAD
 m_OME8_1point5bar_19 = mean(mflow_OME8_1point5bar_19)/1000 * 120/1500;   % fuel per cycle [kg] = mean flow [g/s] / 1000 x time per cycle (120/1500 s)
 
 eta_OME8_1point5bar_19 = efficiency(m_OME8_1point5bar_19, LHV_blend, W_OME8_1point5bar_19);
-=======
-m_OME8_1point5bar_19 = (sum(mflow_OME8_1point5bar_19))*0.08/1000;
 
-eta_OME8_1point5bar_19 = efficiency(m_OME8_1point5bar_19, 42.5e6, W_OME8_1point5bar_19);
->>>>>>> 913582a4d10d11981f01ae384934cb57016eac74
 
 
 %% PV diagram OME8 B7 (92%) - OME3 (8%) 1.5 bar 21 
@@ -676,11 +582,8 @@ Ca_OME8_1point5bar_21              = reshape(dataIn_OME8_1point5bar_21(:,1),[],N
 p_OME8_1point5bar_21               = reshape(dataIn_OME8_1point5bar_21(:,2),[],Ncycles_OME8_1point5bar_21)*bara;
 
 %To plot PV diagram
-<<<<<<< HEAD
 V_OME8_1point5bar_21 = CylinderVolume(Ca_OME8_1point5bar_21(:,iselect),Cyl);
-=======
-V_OME8_1point5bar_21 = CylinderVolume(Ca_OME8_1point5bar_19(:,iselect),Cyl);
->>>>>>> 913582a4d10d11981f01ae384934cb57016eac74
+
 
 p_plot_1point5bar_21 = p_OME8_1point5bar_21(:,iselect)/bara;
 
@@ -705,30 +608,18 @@ title({'pV-diagram'})
 
 
 %Work done 
-<<<<<<< HEAD
 W_OME8_1point5bar_21 = mean(trapz(V_OME8_1point5bar_21,p_OME8_1point5bar_21));   % work per cycle [J], mean of all cycles
-=======
-W_OME8_1point5bar_21 = trapz(V_OME8_1point5bar_21,p_OME8_1point5bar_21(:,iselect))*200; %Basically integration, in Joules units I think
->>>>>>> 913582a4d10d11981f01ae384934cb57016eac74
+
 
 
 
 %Load the slow data file 
-<<<<<<< HEAD
 OME8_1point5bar_21_slow        = fullfile('Data','20261208_0000004_OME_8_1500RPM_IMEP1.5_21d_sdaq.txt'); 
 dataIn_OME8_1point5bar_21_slow          = table2array(readtable(OME8_1point5bar_21_slow));
 mflow_OME8_1point5bar_21               = dataIn_OME8_1point5bar_21_slow(:,1);
 m_OME8_1point5bar_21 = mean(mflow_OME8_1point5bar_21)/1000 * 120/1500;   % fuel per cycle [kg] = mean flow [g/s] / 1000 x time per cycle (120/1500 s)
 
 eta_OME8_1point5bar_21 = efficiency(m_OME8_1point5bar_21, LHV_blend, W_OME8_1point5bar_21);
-=======
-OME8_1point5bar_21_slow        = fullfile('Data','20261204_0000003_OME25_1500RPM_IMEP2_1.5P_21A_sdaq.txt'); 
-dataIn_OME8_1point5bar_21_slow          = table2array(readtable(OME8_1point5bar_21_slow));
-mflow_OME8_1point5bar_21               = dataIn_OME8_1point5bar_21_slow(:,1);
-m_OME8_1point5bar_21 = (sum(mflow_OME8_1point5bar_21))*0.08/1000; %divide by 1000 for kg per second, %times 0.08 for total time. 
-
-eta_OME8_1point5bar_21 = efficiency(m_OME8_1point5bar_21, 42.5e6, W_OME8_1point5bar_21);
-
 
 
 %% Work done and efficiency outputs: 
@@ -757,7 +648,6 @@ fprintf("1.5 bar, 17 CA: " + eta_OME8_1point5bar_17 + "\n");
 fprintf("1.5 bar, 19 CA: " + eta_OME8_1point5bar_19 + "\n");
 fprintf("1.5 bar, 21 CA: " + eta_OME8_1point5bar_21 + "\n");
 
->>>>>>> 913582a4d10d11981f01ae384934cb57016eac74
 
 
 
@@ -841,33 +731,22 @@ grid on; title('Crankshaft angle 1.5 bar 21');
 % 2 = OME8 4.5 bar, 17 SOI
 % 3 = OME8 3.0 bar, 14 SOI
 % 4 = OME8 3.0 bar, 17 SOI
-<<<<<<< HEAD
 % 5 = OME8 3.0 bar, 19 SOI
 % 6 = OME8 3.0 bar, 21 SOI
-=======
-% 5 = OME8 3.0 bar, 14 SOI
-% 6 = OME8 3.0 bar, 17 SOI
->>>>>>> 913582a4d10d11981f01ae384934cb57016eac74
+
 % 7 = OME8 1.5 bar, 14 SOI
 % 8 = OME8 1.5 bar, 17 SOI
 % 9 = OME8 1.5 bar, 19 SOI
 % 10 = OME8 1.5 bar, 21 SOI
 
 lambda_measured = [4.078; 4.167; 6.38; 6.524; 6.221; 6.346; 0; 0; 0; 0];           % Measured excess-air ratio [-]
-<<<<<<< HEAD
 CO2_measured_vol_pct = [3.53; 3.44; 2.22; 2.17; 2.29; 2.24; 1.4; 1.25; 1.29; 1.28];              % Measured CO2 concentration [vol-%]
 CO_measured_vol_pct = [0.01; 0; 0.01; 0.01; 0.01; 0.01; 0.02; 0.01; 0.01; 0.01];              % Measured CO concentration [vol-%]
 O2_measured_vol_pct = [15.98; 15.97; 17.6; 17.67; 17.62; 17.65; 18.98; 18.93; 18.99; 18.96];       % Measured O2 concentration [vol-%]
 HC_measured_ppm = [4; 4; 4; 4; 5; 5; 5; 5; 5; 1];                          % Value shown on the HC display
 NOx_measured_ppm = [317; 410; 166; 212; 263; 312; 55; 79; 100; 132];                         % Measured NOx concentration [ppm]
 lambda_measured(lambda_measured == 0) = NaN;   % 0 = no lambda reading from the analyser
-=======
-CO2_measured_vol_pct = [3.53; 3.44; 2.22; 2.17; 2.29; 2.24; 1.4; 1.25; 1.29; 1.28];              % Measured CO concentration [vol-%]
-CO_measured_vol_pct = [0.01; 0; 0.01; 0.01; 0.01; 0.01; 0.02; 0.01; 0.01; 0.01];              % Measured CO2 concentration [vol-%]
-O2_measured_vol_pct = [15.98; 15.97; 17.6; 17.67; 17.62; 17.65; 18.98; 18.93; 18.99; 18.96];       % Measured O2 concentration [vol-%]
-HC_measured_ppm = [4; 4; 4; 4; 5; 5; 5; 5; 5; 1];                          % Value shown on the HC display
-NOx_measured_ppm = [317; 410; 166; 212; 263; 312; 55; 79; 100; 132];                         % Measured NOx concentration [ppm]
->>>>>>> 913582a4d10d11981f01ae384934cb57016eac74
+
 
 %% THEORETICAL EMISSION CALCULATIONS
 
@@ -884,24 +763,8 @@ mflow_all = {
     mflow_OME8_1point5bar_21
 };
 
-<<<<<<< HEAD
 % Blend proportions and densities: see the fuel properties block at the top
-=======
-% Blend proportions by volume
-x_B7_vol = 0.92;
-x_OME3_vol = 0.08;
 
-% Densities at the same reference temperature [kg/m^3] of 15 degrees celsius during mixing. 
-rho_B7 = 835;
-rho_OME3 = 1035;
-
-% Convert volume fractions to mass fractions
-x_B7_mass = x_B7_vol * rho_B7 / ...
-    (x_B7_vol * rho_B7 + x_OME3_vol * rho_OME3);
-
-x_OME3_mass = x_OME3_vol * rho_OME3 / ...
-    (x_B7_vol * rho_B7 + x_OME3_vol * rho_OME3);
->>>>>>> 913582a4d10d11981f01ae384934cb57016eac74
 
 u_NOx_B7 = 0.001586;
 u_NOx_OME = 0.001596;
@@ -955,11 +818,9 @@ O2_theoretical_dry_vol_pct = NaN(10,1);
 
 for i = 1:10
 
-<<<<<<< HEAD
     mdot_fuel_g_s(i) = mean(mflow_all{i}, 'omitnan');   % average fuel mass flow [g/s]
 
-=======
->>>>>>> 913582a4d10d11981f01ae384934cb57016eac74
+
     if ~isnan(lambda_measured(i))
 
         % Theoretical dry exhaust gas composition
