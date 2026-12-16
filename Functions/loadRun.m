@@ -22,13 +22,17 @@ run.p_intake_bar  = mean(sdaq(21:end, 4));
 end
 
 function [load_bar, SOI_deg] = loadAndSOIFromName(nameOnly)
-% Reads load [bar] and SOI [deg bTDC] from the file name. Three naming styles:
+% Reads load [bar] and SOI [deg bTDC] from the file name. Four naming styles:
 %   ..._diesel_1.5_14_fdaq          (B7, Group 41)
 %   ..._IMEP1.5_SOI14_fdaq          (OME12.5)
-%   ..._IMEP2_1.5P_14a_fdaq         (HVO25, comma allowed: 4,5P)
+%   ..._IMEP2_1.5P_14a_fdaq         (HVO and OME25, comma allowed: 4,5P)
+%   ..._IMEP1.5_14d_fdaq            (OME8)
 t = regexp(nameOnly, '_IMEP([\d.,]+)_SOI(\d+)_', 'tokens', 'once');
 if isempty(t)
     t = regexp(nameOnly, '_([\d.,]+)P_(\d+)[aA]_', 'tokens', 'once');
+end
+if isempty(t)
+    t = regexp(nameOnly, '_IMEP([\d.,]+)_(\d+)[a-zA-Z]_', 'tokens', 'once');
 end
 if isempty(t)
     tokens = strsplit(nameOnly, '_');

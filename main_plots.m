@@ -3,7 +3,8 @@
 % (2) pV diagram log-log, (3) efficiency vs SOI, (4) NOx vs soot,
 % (5) rate of heat release and (6) cumulative heat release (gamma from the NASA polynomials).
 % Helper functions are in the Functions folder.
-% Only edit SETTINGS. Three fuels are set up: B7 (ds 1), OME12.5 (ds 2), HVO25 (ds 3).
+% Only edit SETTINGS. Five fuels are set up: B7 (ds 1), OME12.5 (ds 2), HVO (ds 3),
+% OME8 (ds 4), OME25 (ds 5).
 % Choose the fuels with fuelsToPlot and how to show them with plotMode.
 
 clear; clc; close all;
@@ -41,9 +42,14 @@ ds(1).style        = '-';
 ds(1).marker       = 'o';
 ds(1).CHO          = CHO_B7;
 
-% Diesel/OME3 87.5/12.5 vol%. OME3 = C5H12O4, LHV 19.6 MJ/kg (Jono, SSA2),
-% density 1030 kg/m3 (ASSUMED - replace with a sourced value)
-[LHV_OME, CHO_OME] = blendFuel(0.125, rho_B7, 1030, LHV_B7, 19.6e6, CHO_B7, [5 12 4]);
+% OME3 (used in the blends): C5H12O4, LHV 19.6 MJ/kg (Jono, SSA2),
+% density 1057 kg/m3 (Sandia ECN, same value as the OME_*_fixed.m scripts)
+rho_OME3 = 1057;         % [kg/m3]
+LHV_OME3 = 19.6e6;       % [J/kg]
+CHO_OME3 = [5 12 4];
+
+% Diesel/OME3 87.5/12.5 vol%
+[LHV_OME, CHO_OME] = blendFuel(0.125, rho_B7, rho_OME3, LHV_B7, LHV_OME3, CHO_B7, CHO_OME3);
 ds(2).name         = 'Diesel/OME 12.5';
 ds(2).folder       = 'Data';
 ds(2).pattern      = '*OME12.5*_fdaq.txt';
@@ -53,20 +59,44 @@ ds(2).style        = '--';
 ds(2).marker       = 's';
 ds(2).CHO          = CHO_OME;
 
-% Diesel/HVO 75/25 vol%. HVO: LHV 43.3 MJ/kg (group value), density 780 kg/m3
-% (Neste spec 770-790), formula approx. C17H36 (paraffins)
-[LHV_HVO, CHO_HVO] = blendFuel(0.25, rho_B7, 780, LHV_B7, 43.3e6, CHO_B7, [17 36 0]);
-ds(3).name         = 'Diesel/HVO 25';
+% Pure HVO from used cooking oil (not a blend). LHV 44 MJ/kg (minutes meeting 10,
+% still to be verified), formula approx. C17H36 (paraffins)
+ds(3).name         = 'HVO';
 ds(3).folder       = 'Data';
 ds(3).pattern      = '*HVO*_fdaq.txt';
-ds(3).LHV_J_per_kg = LHV_HVO;
+ds(3).LHV_J_per_kg = 44e6;
 ds(3).emis = 'emissions_HVO25.csv';
 ds(3).style        = ':';
 ds(3).marker       = '^';
-ds(3).CHO          = CHO_HVO;
+ds(3).CHO          = [17 36 0];
 
-% Fuels to plot: numbers of the datasets above, e.g. [1 2 3], [1 3] or 2
-fuelsToPlot = [1 2 3];
+% Diesel/OME3 92/8 vol% (engine 2). Lambda at 1.5 bar is estimated in the CSV from O2 and
+% CO2 (the analyser showed 0.000 there), scaled to match the analyser at the other loads.
+[LHV_OME8, CHO_OME8] = blendFuel(0.08, rho_B7, rho_OME3, LHV_B7, LHV_OME3, CHO_B7, CHO_OME3);
+ds(4).name         = 'Diesel/OME 8';
+ds(4).folder       = 'Data';
+ds(4).pattern      = '*OME_8*_fdaq.txt';
+ds(4).LHV_J_per_kg = LHV_OME8;
+ds(4).emis         = 'emissions_OME8.csv';
+ds(4).style        = '-.';
+ds(4).marker       = 'd';
+ds(4).CHO          = CHO_OME8;
+
+% Diesel/OME3 75/25 vol% (engine 2). Lambda at 1.5 bar, SOI 17-21 is estimated in the
+% CSV in the same way. No data at 4.5 bar, SOI 19 and 21.
+[LHV_OME25, CHO_OME25] = blendFuel(0.25, rho_B7, rho_OME3, LHV_B7, LHV_OME3, CHO_B7, CHO_OME3);
+ds(5).name         = 'Diesel/OME 25';
+ds(5).folder       = 'Data';
+ds(5).pattern      = '*OME25*_fdaq.txt';
+ds(5).LHV_J_per_kg = LHV_OME25;
+ds(5).emis         = 'emissions_OME25.csv';
+ds(5).style        = '--';
+ds(5).marker       = 'v';
+ds(5).CHO          = CHO_OME25;
+
+% Fuels to plot: numbers of the datasets above, e.g. [1 2 3 4 5], [1 3] or 2
+% Per engine: engine 1 = [1 2], engine 2 = [3 4 5]
+fuelsToPlot = [1 2 3 4 5];
 
 % How to show the selected fuels:
 %   'together' = all selected fuels in the same figures
@@ -131,7 +161,7 @@ for k = 1:length(ds)
         else
             row = abs(emis.Load_bar - run.load_bar) < 0.05 & abs(emis.SOI_deg - run.SOI_deg) < 0.5;
         end
-        p_hr_bar = run.p_bar;   % replace with the filtered pressure once the filter is ready
+        p_hr_bar = smoothdata(run.p_bar, 'sgolay', 21);   % Savitzky-Golay filter, 21 points = 4 deg CA window
         if any(row)
             lambda = emis.Lambda(find(row, 1));
             run.hr = heatReleaseNasa(run.CA_deg, p_hr_bar, run.V_m3, run.mdot_fuel_gps, ...
