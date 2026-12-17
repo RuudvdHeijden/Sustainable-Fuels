@@ -541,7 +541,8 @@ CO_measured_vol_pct = [0.02; 0.02; 0.01; 0.03; 0.02; 0.02; 0.02];              %
 O2_measured_vol_pct = [13.83; 16.11; 16.08; 17.97; 18.17; 17.97; 17.98];       % Measured O2 concentration [vol-%]
 HC_measured_ppm = [9; 11; 5; 11; 5; 10; 11];                          % Value shown on the HC display
 NOx_measured_ppm = [429; 251; 360; 104; 146; 194; 224];                         % Measured NOx concentration [ppm]
-lambda_measured(lambda_measured == 0) = NaN;   % 0 = no lambda reading from the analyser
+lambda_measured(lambda_measured == 0) = NaN;                            % 0 = no lambda reading from the analyser
+FSN_measured = [0.11; 0.07; 0.04; 0.11; 0.11; 0.09; 0.06];                      % Measured Soots
 
 %% THEORETICAL EMISSION CALCULATIONS
 
@@ -553,6 +554,16 @@ mflow_all = {
     mflow_OME12point5_1point5bar_17
     mflow_OME12point5_1point5bar_19
     mflow_OME12point5_1point5bar_21
+};
+
+sdaq_all = {
+    dataIn_OME12point5_4point5bar_14_slow
+    dataIn_OME12point5_3bar_14_slow
+    dataIn_OME12point5_3bar_17_slow
+    dataIn_OME12point5_1point5bar_14_slow
+    dataIn_OME12point5_1point5bar_17_slow
+    dataIn_OME12point5_1point5bar_19_slow
+    dataIn_OME12point5_1point5bar_21_slow
 };
 
 % Blend proportions and densities: see the fuel properties block at the top
@@ -636,7 +647,6 @@ end
 % Theoretical CO is assumed to be zero for complete combustion
 CO_theoretical_vol_pct = zeros(7,1);
 
-
 %% KPIs: IMEP, power, efficiency, BSFC, BSCO2, BSNOx
 % All values come from the cylinder pressure, so they are indicated values.
 % Rows are in the same order as the gas analyser readings above.
@@ -667,6 +677,91 @@ BSFC  = mdot_fuel_g_s ./ P_kW * 3600;    % [g/kWh]
 
 % CO2 by carbon balance: all carbon in the fuel leaves as CO2 (CO and HC are tiny).
 BSCO2 = BSFC * wC_blend * 44.01/12.011; % [g/kWh]
+
+%% Soot / eBC and exploratory CO2-equivalent calculation
+
+nExp = numel(FSN_measured);
+FSN = FSN_measured(:);
+
+% Check that FSN readings and SlowDAQ files have matching lengths
+if numel(sdaq_all) ~= nExp
+    error('The number of SlowDAQ files must match the number of FSN readings.');
+end
+
+% SlowDAQ column averages
+fuelFlow_SDAQ_g_s = NaN(nExp,1);
+airFlow_SDAQ_g_s  = NaN(nExp,1);
+T_exhaust_C       = NaN(nExp,1);
+
+for k = 1:nExp
+    fuelFlow_SDAQ_g_s(k) = mean(sdaq_all{k}(:,1), 'omitnan');
+    T_exhaust_C(k)       = mean(sdaq_all{k}(:,3), 'omitnan');
+    airFlow_SDAQ_g_s(k)  = mean(sdaq_all{k}(:,5), 'omitnan');
+end
+
+% Exhaust mass flow estimated from measured air and fuel flows
+mdot_exhaust_soot_g_s = fuelFlow_SDAQ_g_s + airFlow_SDAQ_g_s;
+
+% Exhaust pressure was not measured.
+% Atmospheric absolute pressure is assumed as a first estimate.
+p_exhaust_abs_Pa = 101325;
+M_exhaust_kg_mol = 0.029; % approximate exhaust-gas molar mass
+R_univ = 8.314;           % universal gas constant [J/(mol K)]
+
+T_exhaust_K = T_exhaust_C + 273.15;
+
+% Calculate only where all required values are valid
+validSoot = isfinite(FSN) & ...
+            isfinite(T_exhaust_K) & ...
+            isfinite(mdot_exhaust_soot_g_s) & ...
+            isfinite(P_kW(:)) & ...
+            FSN >= 0 & ...
+            T_exhaust_K > 0 & ...
+            mdot_exhaust_soot_g_s > 0 & ...
+            P_kW(:) > 0;
+
+rho_exhaust_kg_m3 = NaN(nExp,1);
+Vdot_exhaust_m3_s = NaN(nExp,1);
+eBC_mg_m3 = NaN(nExp,1);
+mdot_eBC_mg_s = NaN(nExp,1);
+
+rho_exhaust_kg_m3(validSoot) = ...
+    p_exhaust_abs_Pa * M_exhaust_kg_mol ./ ...
+    (R_univ .* T_exhaust_K(validSoot));
+
+Vdot_exhaust_m3_s(validSoot) = ...
+    (mdot_exhaust_soot_g_s(validSoot) ./ 1000) ./ ...
+    rho_exhaust_kg_m3(validSoot);
+
+% Convert FSN to estimated equivalent black carbon concentration [mg/m^3]
+eBC_mg_m3(validSoot) = ...
+    (5.32 / 0.405) .* FSN(validSoot) .* ...
+    exp(0.3062 .* FSN(validSoot));
+
+% Estimated eBC mass flow [mg/s]
+mdot_eBC_mg_s(validSoot) = ...
+    eBC_mg_m3(validSoot) .* Vdot_exhaust_m3_s(validSoot);
+
+% Exploratory CO2-equivalent emission rates [g CO2-eq/s]
+% Literature-based GWP100 values for black carbon: central 900, range 100--1700
+GWP100_low = 100;
+GWP100_central = 900;
+GWP100_high = 1700;
+
+CO2eq_soot_low_g_s = mdot_eBC_mg_s ./ 1000 .* GWP100_low;
+CO2eq_soot_central_g_s = mdot_eBC_mg_s ./ 1000 .* GWP100_central;
+CO2eq_soot_high_g_s = mdot_eBC_mg_s ./ 1000 .* GWP100_high;
+
+% Normalize by the indicated engine power already calculated in this script
+IS_CO2eq_soot_low_g_kWh = ...
+    CO2eq_soot_low_g_s .* 3600 ./ P_kW(:);
+
+IS_CO2eq_soot_central_g_kWh = ...
+    CO2eq_soot_central_g_s .* 3600 ./ P_kW(:);
+
+IS_CO2eq_soot_high_g_kWh = ...
+    CO2eq_soot_high_g_s .* 3600 ./ P_kW(:);
+
 
 % NOx: lambda route from the loop above where lambda was measured.
 % Where lambda is missing (NaN), a carbon balance: mol exhaust per kg fuel follows from the
@@ -761,6 +856,20 @@ EmissieTabel = table( ...
     'NOx_Mass_Flow_mg_s'});
 
 disp(EmissieTabel);
+
+SootTable = table( ...
+    (1:nExp)', FSN, T_exhaust_C, ...
+    IS_CO2eq_soot_low_g_kWh, ...
+    IS_CO2eq_soot_central_g_kWh, ...
+    IS_CO2eq_soot_high_g_kWh, ...
+    'VariableNames', { ...
+    'Experiment', 'FSN', 'ExhaustTemp_C', ...
+    'IS_CO2eqLow_g_kWh', ...
+    'IS_CO2eqCentral_g_kWh', ...
+    'IS_CO2eqHigh_g_kWh'});
+
+disp(SootTable)
+writetable(SootTable, 'Soot_Overview_OME12.5.xlsx');
 
 %% EXPORT TABLE TO EXCEL
 
